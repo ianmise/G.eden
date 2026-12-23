@@ -96,6 +96,7 @@ h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin:0 0 18px;font-weig
 #bx .chk input{width:auto;margin:3px 0 0}
 .pw{position:relative}#bx .pw input{padding-right:48px}
 #bx .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:6px 8px;background:none;border:0;font-size:1.15rem;cursor:pointer;color:#fff;opacity:.9}
+#bx .bad{border-color:#ff6b81!important;box-shadow:0 0 0 2px rgba(255,107,129,.5)}.fe{margin:-4px 0 8px}
 .good{color:#b6f5c4}.fair{color:#ffe08a}.poor{color:#ffb0b0}
 nav button.solid{background:linear-gradient(90deg,#ff4f81,#e53935);border:0}
 .lnk2{background:none;border:0;color:#ffd0e2;text-decoration:underline;cursor:pointer;font:inherit;display:block;margin:10px auto 0;padding:4px}
@@ -208,24 +209,29 @@ function soc(){var c=D.cfg,P=[['Facebook','fb'],['Instagram','ig'],['TikTok','tt
   h+=EM.test(c.em||'')?'<a href="mailto:'+E(c.em)+'">Email · '+E(c.em)+'</a>':'<span>Email · coming soon</span>';
   $('soc').innerHTML=h}
 /* ---- customer sign up / verify / login ---- */
-async function signup(){var un=$('un').value.trim().toLowerCase(),n=$('fn').value.trim(),e=$('email').value.trim().toLowerCase(),ph=$('ph').value.trim(),p=$('pw').value,m=$('cm');
-  function er(t){m.className='msg err';m.textContent=t}
-  if(!/^[a-z0-9._]{3,20}$/.test(un))return er('Choose a username: 3 to 20 letters, numbers, dots or underscores.');if(Object.keys(D.users).some(function(k){return D.users[k].un==un&&k!=e}))return er('That username is taken. Try another.');if(!n)return er('Please enter your first name.');if(!EM.test(e))return er('Please enter a valid email.');
-  ph=np(ph);if(!/^\d{9,15}$/.test(ph))return er('Enter your phone number, for example 0712 345 678. It is required.');
-  if(!pwok(p,8))return er('Password needs 8+ characters with upper case, lower case and a number.');
-  if(!$('ag').checked)return er('You must be 18 or older and accept the terms.');
-  if(D.users[e]&&D.users[e].ok)return er('This email already has an account. Please log in.');
-  var sl=salt(),sel=bx.querySelectorAll('select');
-  D.users[e]={un:un,name:n,phone:ph,salt:sl,hash:await H(p,sl),ok:false,photo:'',bio:'',plan:'free',iam:sel[0].selectedIndex?sel[0].value:'',want:sel[1].selectedIndex?sel[1].value:''};sv();
-  $('pw').value='';m.textContent='';vf(e)}
+function fe(id,t){document.querySelectorAll('#bx .fe').forEach(function(x){x.remove()});document.querySelectorAll('#bx .bad').forEach(function(x){x.classList.remove('bad')});var f=$(id);if(!f)return;var d=document.createElement('div');d.className='msg err fe';d.textContent=t;var a=f.type=='checkbox'?f.parentNode:(f.closest('.pw')||f);f.classList.add('bad');a.parentNode.insertBefore(d,a.nextSibling);a.scrollIntoView({behavior:'smooth',block:'center'});if(f.focus)f.focus()}
+function have(t){op('<h3>You already have an account</h3><p>'+E(t)+' Please log in instead.</p><button class="cta" id="gl">Go to log in</button>',true);$('gl').onclick=lg}
+async function signup(){var g=function(i){return $(i).value.trim()},un=g('un').toLowerCase(),n=g('fn'),e=g('email').toLowerCase(),ph=np(g('ph')),p=$('pw').value;
+  if(!/^[a-z0-9._]{3,20}$/.test(un))return fe('un','Choose a username: 3 to 20 letters, numbers, dots or underscores.');
+  if(!n)return fe('fn','Please enter your first name.');
+  if(!EM.test(e))return fe('email','Please enter a valid email.');
+  if(!/^\d{9,15}$/.test(ph))return fe('ph','Enter your phone number, for example 0712 345 678. It is required.');
+  if(!pwok(p,8))return fe('pw','Password needs 8+ characters with upper case, lower case and a number.');
+  if($('sg_i').selectedIndex<1)return fe('sg_i','Please choose who you are.');
+  if($('sg_w').selectedIndex<1)return fe('sg_w','Please choose what you are looking for.');
+  if(!$('ag').checked)return fe('ag','You must be 18 or older and accept the terms.');
+  if(D.users[e]&&D.users[e].ok)return have('This email already has a g.eden account.');
+  for(var k in D.users){if(k==e)continue;if(D.users[k].un==un)return fe('un','That username is taken. Try another.');if(D.users[k].ok&&D.users[k].phone==ph)return have('This phone number already has a g.eden account.')}
+  var sl=salt();D.users[e]={un:un,name:n,phone:ph,salt:sl,hash:await H(p,sl),ok:false,photo:'',bio:'',plan:'free',iam:$('sg_i').value,want:$('sg_w').value};sv();vf(e)}
 function np(x){x=String(x).replace(/[\s\-]/g,'').replace(/^\+/,'');if(/^0[17]\d{8}$/.test(x))x='254'+x.slice(1);return x}
-function su(){op('<h3>Join g.eden</h3><p>Sign up is free. You only pay after we find you a match.</p><input id="un" placeholder="Choose a username" maxlength="20" autocomplete="username"><input id="fn" placeholder="First name" maxlength="40" autocomplete="given-name"><input id="email" type="email" placeholder="Email" autocomplete="email"><input id="ph" type="tel" placeholder="Phone number (required)" autocomplete="tel"><input id="pw" type="password" placeholder="Password (8+ chars, Aa1)" autocomplete="new-password"><label>I am a</label><select><option>Choose</option><option>Woman</option><option>Man</option><option>Non-binary</option></select><label>Looking for</label><select><option>Choose</option><option>Love</option><option>Dating</option><option>Friendship first</option></select><label class="chk"><input type="checkbox" id="ag"> I am 18 or older and accept the Terms and Privacy Policy</label><div class="msg" id="cm"></div><button class="cta" id="join">Create my g.eden account</button><button class="lnk" id="toLogin">Already have an account? Log in</button>',true);$('join').onclick=signup;$('toLogin').onclick=lg}
+function su(){op('<h3>Join g.eden</h3><p>Sign up is free. You only pay after we find you a match.</p><input id="un" placeholder="Choose a username" maxlength="20" autocomplete="username"><input id="fn" placeholder="First name" maxlength="40" autocomplete="given-name"><input id="email" type="email" placeholder="Email" autocomplete="email"><input id="ph" type="tel" placeholder="Phone number (required)" autocomplete="tel"><input id="pw" type="password" placeholder="Password (8+ chars, Aa1)" autocomplete="new-password"><label>I am a</label><select id="sg_i"><option>Choose</option><option>Woman</option><option>Man</option><option>Non-binary</option></select><label>Looking for</label><select id="sg_w"><option>Choose</option><option>Love</option><option>Dating</option><option>Friendship first</option></select><label class="chk"><input type="checkbox" id="ag"> I am 18 or older and accept the Terms and Privacy Policy</label><button class="cta" id="join">Create my g.eden account</button><button class="lnk" id="toLogin">Already have an account? Log in</button>',true);$('join').onclick=signup;$('toLogin').onclick=lg}
 function vf(e){op('<h3>Confirm your email</h3>'+demo(code('v:'+e),e)+'<p>Enter the 6-digit code to confirm this email is yours.</p><input id="vc" inputmode="numeric" maxlength="6" placeholder="123456"><div class="msg" id="m"></div><button class="cta" id="vb">Confirm email</button><button class="lnk" id="vr">Send a new code</button>');
   $('vb').onclick=function(){if(chk('v:'+e,$('vc').value)){D.users[e].eok=true;sv();vo(e)}else msg('Wrong or expired code.')};$('vr').onclick=function(){vf(e)}}
+function done(e){var u=D.users[e];op('<h3>Sign up successful ♥</h3><p>Welcome to g.eden, '+E(u.name)+'. Your account is ready. Please log in to continue.</p><button class="cta" id="gl">Go to log in</button>',true);$('gl').onclick=function(){lg();$('le').value=u.un;$('lp').focus()}}
 function vo(e){op('<h3>Confirm your phone</h3>'+demo(code('o:'+e),e)+'<p>Enter the OTP sent to +'+E(D.users[e].phone)+'.</p><input id="vc" inputmode="numeric" maxlength="6" placeholder="123456"><div class="msg" id="m"></div><button class="cta" id="vb">Confirm phone</button><button class="lnk" id="vr">Send a new OTP</button>');
-  $('vb').onclick=function(){if(chk('o:'+e,$('vc').value)){D.users[e].ok=true;sv();ses=e;pf()}else msg('Wrong or expired OTP.')};$('vr').onclick=function(){vo(e)}}
+  $('vb').onclick=function(){if(chk('o:'+e,$('vc').value)){D.users[e].ok=true;sv();done(e)}else msg('Wrong or expired OTP.')};$('vr').onclick=function(){vo(e)}}
 function lg(){op('<h3>Welcome back</h3><input id="le" placeholder="Username or email" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><div class="msg" id="m"></div><button class="cta" id="lb">Log in</button><button class="lnk" id="lf">Forgot password?</button><button class="lnk" id="lc">Create an account</button>');
-  $('lf').onclick=fg;$('lc').onclick=function(){cl();$('fn').focus()};
+  $('lf').onclick=fg;$('lc').onclick=su;
   $('lb').onclick=async function(){var id=$('le').value.trim().toLowerCase(),e=D.users[id]?id:(Object.keys(D.users).filter(function(k){return D.users[k].un==id})[0]||id),f=lock(id);if(Date.now()<f.t)return msg('Too many attempts. Try again in a minute.');
     var u=D.users[e];if(!(u&&await H($('lp').value,u.salt)==u.hash)){f.n++;if(f.n>=5){f.t=Date.now()+60000;f.n=0}fails[id]=f;return msg('Wrong username/email or password.')}
     if(!u.ok)return u.eok?vo(e):vf(e);ses=e;pf()}}
