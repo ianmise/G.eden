@@ -1,526 +1,717 @@
-<style>
-  /* ===== ROTATING BELT (RIGHT TO LEFT) ===== */
-  .geden-belt-section {
-    width: 100%;
-    overflow: hidden;
-    padding: 18px 0 12px;
-    position: relative;
-  }
-
-  .geden-belt-viewport {
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-  }
-
-  .geden-belt-track {
-    display: flex;
-    gap: 16px;
-    width: max-content;
-    animation: gedenScrollRTL 48s linear infinite;
-    will-change: transform;
-  }
-
-  .geden-belt-viewport:hover .geden-belt-track,
-  .geden-belt-track.paused {
-    animation-play-state: paused;
-  }
-
-  @keyframes gedenScrollRTL {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  .geden-slide {
-    flex: 0 0 280px;
-    height: 360px;
-    border-radius: 22px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
-
-  .geden-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* "About" card inside the rotating belt */
-  .geden-about-card {
-    background: linear-gradient(160deg, #e11d48 0%, #881337 55%, #3b0724 100%);
-    color: #fff;
-    padding: 26px 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .geden-about-card h2 {
-    margin: 0;
-    font-size: 1.75rem;
-    line-height: 1.15;
-    font-family: Georgia, serif;
-  }
-
-  .geden-about-card h2 em {
-    font-style: italic;
-  }
-
-  .geden-about-card p {
-    margin: 0;
-    font-size: 0.96rem;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.92);
-  }
-
-  .geden-belt-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    margin-top: 14px;
-    flex-wrap: wrap;
-  }
-
-  .geden-pause-btn {
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    backdrop-filter: blur(6px);
-  }
-
-  .geden-pause-btn:active {
-    transform: scale(0.96);
-  }
-
-  .geden-cta-btn {
-    display: inline-block;
-    background: linear-gradient(90deg, #ff4f7b, #ff6a5b);
-    color: #fff;
-    text-decoration: none;
-    padding: 12px 26px;
-    border-radius: 999px;
-    font-size: 1rem;
-    font-weight: 600;
-    box-shadow: 0 8px 20px rgba(255, 79, 123, 0.35);
-    border: none;
-    cursor: pointer;
-  }
-
-  /* ===== BOTTOM BOX: VISION / MISSION / MOTTO / DISCLAIMERS ===== */
-  .geden-info-box {
-    max-width: 520px;
-    margin: 22px auto 32px;
-    padding: 26px 20px;
-    border-radius: 24px;
-    background: linear-gradient(155deg, #c81d4e 0%, #9b1c48 45%, #e14949 100%);
-    color: #fff;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
-    text-align: center;
-  }
-
-  .geden-info-title {
-    margin: 0 0 18px;
-    font-size: 1.35rem;
-    font-family: Georgia, serif;
-    letter-spacing: 0.3px;
-  }
-
-  .geden-hearts-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-bottom: 18px;
-  }
-
-  .geden-heart-btn {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    padding: 6px;
-    color: #fff;
-    transition: transform 0.18s ease;
-  }
-
-  .geden-heart-btn:hover,
-  .geden-heart-btn:active {
-    transform: scale(1.08);
-  }
-
-  .geden-heart-shape {
-    position: relative;
-    width: 78px;
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .geden-heart-shape svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: #e50914;
-    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
-    transition: fill 0.18s ease;
-  }
-
-  .geden-heart-btn.active .geden-heart-shape svg {
-    fill: #ff1e38;
-    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.55));
-  }
-
-  .geden-heart-label {
-    position: relative;
-    z-index: 2;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #fff;
-    text-align: center;
-    margin-top: -6px;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-    pointer-events: none;
-  }
-
-  .geden-inline-panel {
-    background: rgba(20, 4, 14, 0.48);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 16px;
-    padding: 16px 18px;
-    text-align: left;
-    min-height: 76px;
-    backdrop-filter: blur(6px);
-  }
-
-  .geden-inline-panel h3 {
-    margin: 0 0 6px;
-    font-size: 1.05rem;
-    color: #ffd1dc;
-  }
-
-  .geden-inline-panel p {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: #fff;
-  }
-
-  /* ===== FULL-SCREEN SCROLLABLE DISCLAIMERS POP-UP ===== */
-  .geden-modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(15, 3, 10, 0.88);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    backdrop-filter: blur(6px);
-  }
-
-  .geden-modal-overlay.open {
-    display: flex;
-  }
-
-  .geden-modal-box {
-    width: 96vw;
-    height: 92vh;
-    max-width: 680px;
-    background: linear-gradient(180deg, #2b0618 0%, #16020c 100%);
-    border: 1px solid rgba(255, 79, 123, 0.4);
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-  }
-
-  .geden-modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 20px;
-    background: rgba(225, 29, 72, 0.2);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  }
-
-  .geden-modal-header h2 {
-    margin: 0;
-    font-size: 1.25rem;
-    color: #fff;
-    font-family: Georgia, serif;
-  }
-
-  .geden-modal-close {
-    background: #e50914;
-    color: #fff;
-    border: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    font-size: 1.35rem;
-    line-height: 1;
-    cursor: pointer;
-    font-weight: bold;
-  }
-
-  .geden-modal-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 18px 20px 28px;
-    color: #f8e8ee;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .geden-disclaimer-item {
-    margin-bottom: 16px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .geden-disclaimer-item:last-child {
-    border-bottom: none;
-  }
-
-  .geden-disclaimer-item h4 {
-    margin: 0 0 5px;
-    font-size: 0.98rem;
-    color: #ff8fa3;
-  }
-
-  .geden-disclaimer-item p {
-    margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.52;
-    color: rgba(255, 255, 255, 0.9);
-  }
-</style>
-
-<!-- ===== 1. TOP ROTATING BELT (RIGHT TO LEFT) ===== -->
-<section class="geden-belt-section" aria-label="About and community gallery">
-  <div class="geden-belt-viewport" id="gedenBeltViewport">
-    <div class="geden-belt-track" id="gedenBeltTrack">
-      <!-- Original Set -->
-      <div class="geden-slide geden-about-card">
-        <h2>Where two <em>worlds</em> find the same sky.</h2>
-        <p>Where two people meet, find love, unique friendship, or dating according to their own preferences.</p>
-      </div>
-      <div class="geden-slide"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="Smiling couple close together"></div>
-      <div class="geden-slide"><img src="images/pexels-tim-samuel-5845304.jpg" alt="Two hands clasped together"></div>
-      <div class="geden-slide"><img src="images/pexels-silverkblack-39219352.jpg" alt="Couple holding a red paper heart"></div>
-      <div class="geden-slide"><img src="images/pexels-ron-lach-9586538.jpg" alt="Friends running through a green field"></div>
-      <div class="geden-slide"><img src="images/pexels-rebornfilmes-34572489.jpg" alt="Couple touching foreheads outdoors"></div>
-      <div class="geden-slide"><img src="images/pexels-rdne-5637806.jpg" alt="Older couple holding hands on a walk"></div>
-      <div class="geden-slide"><img src="images/pexels-megan-ruth-192440753-11494612.jpg" alt="Couple relaxing on a picnic blanket"></div>
-      <div class="geden-slide"><img src="images/pexels-manish-art-2037501865-29139044.jpg" alt="Couple silhouette against a glowing red heart"></div>
-      <div class="geden-slide"><img src="images/pexels-luis-delgado-1453683203-34639852.jpg" alt="Couple laughing together outdoors"></div>
-      <div class="geden-slide"><img src="images/pexels-king-shooter-664873673-29645794.jpg" alt="Smiling couple embracing in white shirts"></div>
-
-      <!-- Duplicate Set for Seamless Infinite Loop -->
-      <div class="geden-slide geden-about-card" aria-hidden="true">
-        <h2>Where two <em>worlds</em> find the same sky.</h2>
-        <p>Where two people meet, find love, unique friendship, or dating according to their own preferences.</p>
-      </div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-tim-samuel-5845304.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-silverkblack-39219352.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-ron-lach-9586538.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-rebornfilmes-34572489.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-rdne-5637806.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-megan-ruth-192440753-11494612.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-manish-art-2037501865-29139044.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-luis-delgado-1453683203-34639852.jpg" alt=""></div>
-      <div class="geden-slide" aria-hidden="true"><img src="images/pexels-king-shooter-664873673-29645794.jpg" alt=""></div>
-    </div>
-  </div>
-
-  <div class="geden-belt-controls">
-    <button type="button" class="geden-pause-btn" id="gedenPauseBtn">⏸ Pause Belt</button>
-    <!-- Hook this button to your existing signup trigger if needed -->
-    <a href="#signup" class="geden-cta-btn">Begin your story</a>
-  </div>
-</section>
-
-<!-- ===== 2. BOTTOM BOX: RED HEART BUTTONS ===== -->
-<section class="geden-info-box" aria-label="g.eden information">
-  <h2 class="geden-info-title">About g.eden</h2>
-
-  <div class="geden-hearts-grid">
-    <button type="button" class="geden-heart-btn active" data-tab="vision">
-      <span class="geden-heart-shape">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <span class="geden-heart-label">Vision</span>
-      </span>
-    </button>
-
-    <button type="button" class="geden-heart-btn" data-tab="mission">
-      <span class="geden-heart-shape">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <span class="geden-heart-label">Mission</span>
-      </span>
-    </button>
-
-    <button type="button" class="geden-heart-btn" data-tab="motto">
-      <span class="geden-heart-shape">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <span class="geden-heart-label">Motto</span>
-      </span>
-    </button>
-
-    <button type="button" class="geden-heart-btn" data-tab="disclaimers" id="openDisclaimersBtn">
-      <span class="geden-heart-shape">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <span class="geden-heart-label">Disclaimers</span>
-      </span>
-    </button>
-  </div>
-
-  <div class="geden-inline-panel" id="gedenInlinePanel">
-    <h3 id="gedenPanelTitle">Vision</h3>
-    <p id="gedenPanelText">To make genuine, lasting human connection effortless and accessible to everyone.</p>
-  </div>
-</section>
-
-<!-- ===== 3. NEAR-FULL-SCREEN DISCLAIMERS POP-UP ===== -->
-<div class="geden-modal-overlay" id="gedenDisclaimersModal" role="dialog" aria-modal="true" aria-labelledby="disclaimersModalTitle">
-  <div class="geden-modal-box">
-    <div class="geden-modal-header">
-      <h2 id="disclaimersModalTitle">g.eden Disclaimers</h2>
-      <button type="button" class="geden-modal-close" id="closeDisclaimersBtn" aria-label="Close disclaimers">&times;</button>
-    </div>
-    <div class="geden-modal-body">
-      <div class="geden-disclaimer-item">
-        <h4>1. Age &amp; Eligibility Disclaimer</h4>
-        <p>Access to and use of <strong>g.eden</strong> is strictly limited to individuals who meet or exceed the legally required age of majority in their country, state, or jurisdiction. Any account found to belong to an underage user or someone not legally permitted to use the platform will be immediately blocked and reported. Users who bypass or misrepresent their age bear full responsibility for any resulting consequences; <strong>g.eden</strong> assumes no liability for unauthorized or underage access.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>2. General / Platform Disclaimer</h4>
-        <p>g.eden provides a platform for users to discover and communicate with one another. We do not guarantee matches, relationship outcomes, or the accuracy of user-submitted profile information. Always exercise personal judgment when interacting online or meeting in person.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>3. Safety &amp; Verification Disclaimer</h4>
-        <p>g.eden does not conduct criminal background checks on all members by default. Please protect your personal details (such as home address, financial information, and verification codes), meet in public places, and report suspicious behavior immediately.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>4. Privacy &amp; Data Note</h4>
-        <p>Profile visibility, messaging permissions, and safety reports are governed by our Terms of Service and Privacy Policy. Content you share may be reviewed when necessary to enforce community guidelines or comply with applicable law.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>5. No Financial or Loan Soliciting</h4>
-        <p>Never send money, cryptocurrency, gift cards, loans, or travel funds to another user—even if they claim to be in an emergency. g.eden does not endorse or facilitate financial transfers between members.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>6. Catfishing &amp; Impersonation</h4>
-        <p>Profiles, photos, bios, and voice/video claims may be fake, AI-generated, or outdated. Treat early online personas as unverified until you have reason to trust them.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>7. Off-Platform Communication</h4>
-        <p>Moving chats to external messaging apps, email, or phone numbers removes g.eden's in-app safety tools and moderation visibility. Proceed at your own discretion.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>8. Compatibility &amp; Algorithms</h4>
-        <p>Recommendations, filters, and visibility rankings are automated signals based on preferences and activity—not promises of romantic compatibility or mutual interest.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>9. Service Availability &amp; Bugs</h4>
-        <p>Features, feeds, 3D visuals, and messaging may experience downtime, delays, data sync gaps, or unannounced changes during maintenance or updates.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>10. User-Generated Content &amp; IP</h4>
-        <p>Members are responsible for having rights to the photos, text, and media they upload. g.eden is not liable for third-party copyright or publicity claims arising from user posts.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>11. Consent &amp; Harassment</h4>
-        <p>Unsolicited explicit media, coercion, doxxing, or harassment violates platform standards. Use block and report tools immediately, and contact local authorities if you feel threatened.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>12. Third-Party Links &amp; Integrations</h4>
-        <p>External links, embedded media, payment rails, or map/auth providers operate under their own terms and privacy practices, outside g.eden's direct control.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>13. Account Suspension &amp; Moderation</h4>
-        <p>g.eden may limit, suspend, or remove accounts—and retain limited safety records where permitted—if automated checks, reports, or policy reviews indicate abuse.</p>
-      </div>
-      <div class="geden-disclaimer-item">
-        <h4>14. Local Laws &amp; Relationship Norms</h4>
-        <p>Users are solely responsible for complying with local laws, consent standards, marital/relationship disclosures, and tax or consumer rules where they live.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  // Pause / Resume Belt
-  const beltTrack = document.getElementById('gedenBeltTrack');
-  const pauseBtn = document.getElementById('gedenPauseBtn');
-  pauseBtn.addEventListener('click', () => {
-    const isPaused = beltTrack.classList.toggle('paused');
-    pauseBtn.textContent = isPaused ? '▶ Resume Belt' : '⏸ Pause Belt';
-  });
-
-  // Vision / Mission / Motto Data
-  const gedenCopy = {
-    vision: {
-      title: 'Vision',
-      text: 'To make genuine, lasting human connection effortless and accessible to everyone.'
-    },
-    mission: {
-      title: 'Mission',
-      text: 'To create a safe, transparent digital platform where individuals can introduce themselves honestly and build real-world companionship, love, or friendship.'
-    },
-    motto: {
-      title: 'Motto',
-      text: 'A platform where someone finds love, affection, friendship, or a person who you can date with.'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>g.eden — Find your person</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
-  };
 
-  const heartBtns = document.querySelectorAll('.geden-heart-btn');
-  const panelTitle = document.getElementById('gedenPanelTitle');
-  const panelText = document.getElementById('gedenPanelText');
-  const modal = document.getElementById('gedenDisclaimersModal');
-  const closeModalBtn = document.getElementById('closeDisclaimersBtn');
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+      min-height: 100dvh;
+      background-color: #6b0724;
+    }
 
-  heartBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tab = btn.dataset.tab;
-      if (tab === 'disclaimers') {
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        return;
-      }
-      heartBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      panelTitle.textContent = gedenCopy[tab].title;
-      panelText.textContent = gedenCopy[tab].text;
+    /* Fixed Red & Pink Animated Background Layer */
+    .geden-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, #59051d, #b80d38, #ff2e63, #ff7597, #c9184a, #4a0418);
+      background-size: 350% 350%;
+      animation: gedenBgShift 10s ease-in-out infinite;
+    }
+
+    @keyframes gedenBgShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Hearts (Red, Pink, and a touch of Green) */
+    .geden-float-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .geden-float-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0;
+      animation: gedenFloatUp linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    .geden-float-heart.red   { color: #ff1e42; left: 8%;  animation-duration: 9s;  animation-delay: 0s;   font-size: 20px; }
+    .geden-float-heart.pink  { color: #ff9ebb; left: 22%; animation-duration: 11s; animation-delay: 2s;   font-size: 24px; }
+    .geden-float-heart.green { color: #6ee7b7; left: 36%; animation-duration: 12s; animation-delay: 4s;   font-size: 16px; }
+    .geden-float-heart.red2  { color: #ff335c; left: 52%; animation-duration: 10s; animation-delay: 1s;   font-size: 22px; }
+    .geden-float-heart.pink2 { color: #ffb3c6; left: 68%; animation-duration: 13s; animation-delay: 3s;   font-size: 18px; }
+    .geden-float-heart.green2{ color: #34d399; left: 81%; animation-duration: 11s; animation-delay: 5s;   font-size: 15px; }
+    .geden-float-heart.red3  { color: #e11d48; left: 92%; animation-duration: 9.5s;animation-delay: 2.5s; font-size: 21px; }
+
+    @keyframes gedenFloatUp {
+      0%   { transform: translateY(0) scale(0.85); opacity: 0; }
+      15%  { opacity: 0.85; }
+      85%  { opacity: 0.75; }
+      100% { transform: translateY(-115vh) scale(1.15); opacity: 0; }
+    }
+
+    .geden-page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    /* ===== TOP HEADER ===== */
+    .geden-header {
+      width: 100%;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(36, 4, 18, 0.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .geden-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .geden-brand-heart {
+      width: 24px;
+      height: 24px;
+      animation: gedenHeartShift 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gedenHeartShift {
+      0%, 100% { fill: #ff1e42; transform: scale(1); }
+      50%      { fill: #ff9ebb; transform: scale(1.16); }
+    }
+
+    .geden-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .geden-btn-login {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .geden-btn-signup {
+      background: linear-gradient(90deg, #ff1e42, #ff7597);
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(255, 30, 66, 0.45);
+    }
+
+    /* ===== ROTATING BELT (SHIFTED LOWER BELOW HEADER) ===== */
+    .geden-belt-section {
+      width: 100%;
+      overflow: hidden;
+      padding: 26px 0 12px;
+      position: relative;
+    }
+
+    .geden-belt-viewport {
+      width: 100%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    }
+
+    .geden-belt-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: gedenScrollRTL 55s linear infinite;
+      will-change: transform;
+    }
+
+    .geden-belt-viewport:hover .geden-belt-track,
+    .geden-belt-track.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes gedenScrollRTL {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .geden-slide {
+      flex: 0 0 245px;
+      height: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: rgba(40, 6, 20, 0.65);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .geden-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .geden-about-card {
+      background: linear-gradient(160deg, #ff2e63 0%, #9b0c2e 55%, #3b0724 100%);
+      color: #fff;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .geden-about-card h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      font-family: Georgia, serif;
+    }
+
+    .geden-about-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .geden-belt-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .geden-pause-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .geden-cta-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff1e42, #ff7597);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(255, 30, 66, 0.4);
+    }
+
+    /* ===== ABOUT G.EDEN BOX ===== */
+    .geden-info-wrap {
+      width: 100%;
+      padding: 18px 14px 10px;
+    }
+
+    .geden-info-box {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 22px 16px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(200, 29, 78, 0.92), rgba(136, 19, 55, 0.94), rgba(255, 79, 123, 0.88));
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      text-align: center;
+    }
+
+    .geden-info-title {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+      font-family: Georgia, serif;
+    }
+
+    .geden-hearts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .geden-heart-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px;
+      transition: transform 0.18s ease;
+    }
+
+    .geden-heart-btn:active {
+      transform: scale(1.06);
+    }
+
+    .geden-heart-shape {
+      position: relative;
+      width: 78px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .geden-heart-shape svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: #e50914;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+    }
+
+    .geden-heart-btn.active .geden-heart-shape svg {
+      fill: #ff1e38;
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.65));
+    }
+
+    .geden-heart-label {
+      position: relative;
+      z-index: 2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: -6px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .geden-inline-panel {
+      background: rgba(20, 4, 14, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 15px 16px;
+      text-align: left;
+      min-height: 76px;
+    }
+
+    .geden-inline-panel h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: #ffd1dc;
+    }
+
+    .geden-inline-panel p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    /* ===== WHERE TO FIND US FOOTER ===== */
+    .geden-footer {
+      width: 100%;
+      margin-top: auto;
+      padding: 16px 14px 28px;
+      text-align: center;
+    }
+
+    .geden-footer-box {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: rgba(25, 4, 14, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .geden-footer-box h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-family: Georgia, serif;
+      color: #ffd1dc;
+    }
+
+    .geden-socials {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .geden-social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .geden-social-link.full-row {
+      grid-column: 1 / -1;
+    }
+
+    .geden-copy {
+      margin: 14px 0 0;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    /* ===== FULL-SCREEN SCROLLABLE DISCLAIMERS POP-UP ===== */
+    .geden-modal-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9999;
+      background: rgba(15, 3, 10, 0.92);
+      display: none;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .geden-modal-overlay.open {
+      display: flex;
+    }
+
+    .geden-modal-box {
+      width: 100vw;
+      height: 100dvh;
+      background: linear-gradient(180deg, #3b0724 0%, #16020c 100%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .geden-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: rgba(225, 29, 72, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .geden-modal-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-family: Georgia, serif;
+    }
+
+    .geden-modal-close {
+      background: #e50914;
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .geden-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px 32px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .geden-disclaimer-item {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .geden-disclaimer-item h4 {
+      margin: 0 0 5px;
+      font-size: 0.96rem;
+      color: #ff9ebb;
+    }
+
+    .geden-disclaimer-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+  </style>
+</head>
+<body>
+  <div class="geden-bg" aria-hidden="true"></div>
+
+  <div class="geden-float-layer" aria-hidden="true">
+    <span class="geden-float-heart red">&#10084;</span>
+    <span class="geden-float-heart pink">&#128150;</span>
+    <span class="geden-float-heart green">&#128154;</span>
+    <span class="geden-float-heart red2">&#10084;</span>
+    <span class="geden-float-heart pink2">&#128150;</span>
+    <span class="geden-float-heart green2">&#128154;</span>
+    <span class="geden-float-heart red3">&#10084;</span>
+  </div>
+
+  <div class="geden-page">
+    <header class="geden-header">
+      <a href="#" class="geden-brand">
+        <svg class="geden-brand-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>g.eden</span>
+      </a>
+      <nav class="geden-nav-actions" aria-label="Account actions">
+        <a href="#login" class="geden-btn-login">Log in</a>
+        <a href="#signup" class="geden-btn-signup">Sign up</a>
+      </nav>
+    </header>
+
+    <section class="geden-belt-section" aria-label="About and community gallery">
+      <div class="geden-belt-viewport">
+        <div class="geden-belt-track" id="gedenBeltTrack">
+          <div class="geden-slide geden-about-card">
+            <h2>Where two <em>worlds</em> find the same sky.</h2>
+            <p>Where two people meet, find love, unique friendship, or dating according to their own preferences.</p>
+          </div>
+          <div class="geden-slide"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="Smiling couple close together"></div>
+          <div class="geden-slide"><img src="images/pexels-tim-samuel-5845304.jpg" alt="Two hands clasped together"></div>
+          <div class="geden-slide"><img src="images/pexels-silverkblack-39219352.jpg" alt="Couple holding a red paper heart"></div>
+          <div class="geden-slide"><img src="images/pexels-ron-lach-9586538.jpg" alt="Friends running through a green field"></div>
+          <div class="geden-slide"><img src="images/pexels-rebornfilmes-34572489.jpg" alt="Couple touching foreheads outdoors"></div>
+          <div class="geden-slide"><img src="images/pexels-rdne-5637806.jpg" alt="Older couple holding hands on a walk"></div>
+          <div class="geden-slide"><img src="images/pexels-megan-ruth-192440753-11494612.jpg" alt="Couple relaxing on a picnic blanket"></div>
+          <div class="geden-slide"><img src="images/pexels-manish-art-2037501865-29139044.jpg" alt="Couple silhouette against a glowing red heart"></div>
+          <div class="geden-slide"><img src="images/pexels-luis-delgado-1453683203-34639852.jpg" alt="Couple laughing together outdoors"></div>
+          <div class="geden-slide"><img src="images/pexels-king-shooter-664873673-29645794.jpg" alt="Smiling couple embracing in white shirts"></div>
+          <div class="geden-slide"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="Couple holding a red rose"></div>
+          <div class="geden-slide"><img src="images/pexels-kekremsi-14435707.jpg" alt="Warm autumn walk"></div>
+          <div class="geden-slide"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="Couple smiling together in pink"></div>
+          <div class="geden-slide"><img src="images/pexels-bonaventure-fernandez-744363-27946348.jpg" alt="Close smiling couple holding hands"></div>
+          <div class="geden-slide"><img src="images/pexels-angela-roma-7479899.jpg" alt="Hands gently resting together"></div>
+
+          <div class="geden-slide geden-about-card" aria-hidden="true">
+            <h2>Where two <em>worlds</em> find the same sky.</h2>
+            <p>Where two people meet, find love, unique friendship, or dating according to their own preferences.</p>
+          </div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-tim-samuel-5845304.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-silverkblack-39219352.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-ron-lach-9586538.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-rebornfilmes-34572489.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-rdne-5637806.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-megan-ruth-192440753-11494612.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-manish-art-2037501865-29139044.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-luis-delgado-1453683203-34639852.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-king-shooter-664873673-29645794.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-kekremsi-14435707.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-bonaventure-fernandez-744363-27946348.jpg" alt=""></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-angela-roma-7479899.jpg" alt=""></div>
+        </div>
+      </div>
+
+      <div class="geden-belt-controls">
+        <button type="button" class="geden-pause-btn" id="gedenPauseBtn">Pause Belt</button>
+        <a href="#signup" class="geden-cta-btn">Begin your story</a>
+      </div>
+    </section>
+
+    <div class="geden-info-wrap">
+      <section class="geden-info-box" aria-label="g.eden information">
+        <h2 class="geden-info-title">About g.eden</h2>
+
+        <div class="geden-hearts-grid">
+          <button type="button" class="geden-heart-btn active" data-tab="vision">
+            <span class="geden-heart-shape">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="geden-heart-label">Vision</span>
+            </span>
+          </button>
+
+          <button type="button" class="geden-heart-btn" data-tab="mission">
+            <span class="geden-heart-shape">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="geden-heart-label">Mission</span>
+            </span>
+          </button>
+
+          <button type="button" class="geden-heart-btn" data-tab="motto">
+            <span class="geden-heart-shape">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="geden-heart-label">Motto</span>
+            </span>
+          </button>
+
+          <button type="button" class="geden-heart-btn" data-tab="disclaimers">
+            <span class="geden-heart-shape">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="geden-heart-label">Disclaimers</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="geden-inline-panel">
+          <h3 id="gedenPanelTitle">Vision</h3>
+          <p id="gedenPanelText">To make genuine, lasting human connection effortless and accessible to everyone.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="geden-footer">
+      <div class="geden-footer-box">
+        <h3>Where to find us</h3>
+        <div class="geden-socials">
+          <a href="mailto:g.eden@gmail.com" class="geden-social-link full-row">g.eden@gmail.com</a>
+          <a href="https://wa.me/254700000000" target="_blank" rel="noopener" class="geden-social-link full-row">WhatsApp: +254700000000</a>
+          <a href="#" target="_blank" rel="noopener" class="geden-social-link">Facebook</a>
+          <a href="#" target="_blank" rel="noopener" class="geden-social-link">Snapchat</a>
+          <a href="#" target="_blank" rel="noopener" class="geden-social-link">X (Twitter)</a>
+          <a href="#" target="_blank" rel="noopener" class="geden-social-link">TikTok</a>
+        </div>
+        <p class="geden-copy">&copy; 2026 g.eden. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="geden-modal-overlay" id="gedenDisclaimersModal" role="dialog" aria-modal="true" aria-labelledby="disclaimersModalTitle">
+    <div class="geden-modal-box">
+      <div class="geden-modal-header">
+        <h2 id="disclaimersModalTitle">g.eden Disclaimers</h2>
+        <button type="button" class="geden-modal-close" id="closeDisclaimersBtn" aria-label="Close disclaimers">&times;</button>
+      </div>
+      <div class="geden-modal-body">
+        <div class="geden-disclaimer-item"><h4>1. Age &amp; Eligibility Disclaimer</h4><p>Access to and use of <strong>g.eden</strong> is strictly limited to individuals who meet or exceed the legally required age of majority in their country, state, or jurisdiction. Any account found to belong to an underage user or someone not legally permitted to use the platform will be immediately blocked and reported. Users who bypass or misrepresent their age bear full responsibility for any resulting consequences; <strong>g.eden</strong> assumes no liability for unauthorized or underage access.</p></div>
+        <div class="geden-disclaimer-item"><h4>2. General / Platform Disclaimer</h4><p>g.eden provides a platform for users to discover and communicate with one another. We do not guarantee matches, relationship outcomes, or the accuracy of user-submitted profile information. Always exercise personal judgment when interacting online or meeting in person.</p></div>
+        <div class="geden-disclaimer-item"><h4>3. Safety &amp; Verification Disclaimer</h4><p>g.eden does not conduct criminal background checks on all members by default. Please protect your personal details (such as home address, financial information, and verification codes), meet in public places, and report suspicious behavior immediately.</p></div>
+        <div class="geden-disclaimer-item"><h4>4. Privacy &amp; Data Note</h4><p>Profile visibility, messaging permissions, and safety reports are governed by our Terms of Service and Privacy Policy. Content you share may be reviewed when necessary to enforce community guidelines or comply with applicable law.</p></div>
+        <div class="geden-disclaimer-item"><h4>5. No Financial or Loan Soliciting</h4><p>Never send money, cryptocurrency, gift cards, loans, or travel funds to another user—even if they claim to be in an emergency. g.eden does not endorse or facilitate financial transfers between members.</p></div>
+        <div class="geden-disclaimer-item"><h4>6. Catfishing &amp; Impersonation</h4><p>Profiles, photos, bios, and voice/video claims may be fake, AI-generated, or outdated. Treat early online personas as unverified until you have reason to trust them.</p></div>
+        <div class="geden-disclaimer-item"><h4>7. Off-Platform Communication</h4><p>Moving chats to external messaging apps, email, or phone numbers removes g.eden's in-app safety tools and moderation visibility. Proceed at your own discretion.</p></div>
+        <div class="geden-disclaimer-item"><h4>8. Compatibility &amp; Algorithms</h4><p>Recommendations, filters, and visibility rankings are automated signals based on preferences and activity—not promises of romantic compatibility or mutual interest.</p></div>
+        <div class="geden-disclaimer-item"><h4>9. Service Availability &amp; Bugs</h4><p>Features, feeds, 3D visuals, and messaging may experience downtime, delays, data sync gaps, or unannounced changes during maintenance or updates.</p></div>
+        <div class="geden-disclaimer-item"><h4>10. User-Generated Content &amp; IP</h4><p>Members are responsible for having rights to the photos, text, and media they upload. g.eden is not liable for third-party copyright or publicity claims arising from user posts.</p></div>
+        <div class="geden-disclaimer-item"><h4>11. Consent &amp; Harassment</h4><p>Unsolicited explicit media, coercion, doxxing, or harassment violates platform standards. Use block and report tools immediately, and contact local authorities if you feel threatened.</p></div>
+        <div class="geden-disclaimer-item"><h4>12. Third-Party Links &amp; Integrations</h4><p>External links, embedded media, payment rails, or map/auth providers operate under their own terms and privacy practices, outside g.eden's direct control.</p></div>
+        <div class="geden-disclaimer-item"><h4>13. Account Suspension &amp; Moderation</h4><p>g.eden may limit, suspend, or remove accounts—and retain limited safety records where permitted—if automated checks, reports, or policy reviews indicate abuse.</p></div>
+        <div class="geden-disclaimer-item"><h4>14. Local Laws &amp; Relationship Norms</h4><p>Users are solely responsible for complying with local laws, consent standards, marital/relationship disclosures, and tax or consumer rules where they live.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const beltTrack = document.getElementById('gedenBeltTrack');
+    const pauseBtn = document.getElementById('gedenPauseBtn');
+    pauseBtn.addEventListener('click', () => {
+      const isPaused = beltTrack.classList.toggle('paused');
+      pauseBtn.textContent = isPaused ? 'Resume Belt' : 'Pause Belt';
     });
-  });
 
-  function closeDisclaimers() {
-    modal.classList.remove('open');
-    document.body.style.overflow = '';
-  }
+    const gedenCopy = {
+      vision: {
+        title: 'Vision',
+        text: 'To make genuine, lasting human connection effortless and accessible to everyone.'
+      },
+      mission: {
+        title: 'Mission',
+        text: 'To create a safe, transparent digital platform where individuals can introduce themselves honestly and build real-world companionship, love, or friendship.'
+      },
+      motto: {
+        title: 'Motto',
+        text: 'A platform where someone finds love, affection, friendship, or a person who you can date with.'
+      }
+    };
 
-  closeModalBtn.addEventListener('click', closeDisclaimers);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeDisclaimers();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeDisclaimers();
-  });
-</script>
+    const heartBtns = document.querySelectorAll('.geden-heart-btn');
+    const panelTitle = document.getElementById('gedenPanelTitle');
+    const panelText = document.getElementById('gedenPanelText');
+    const modal = document.getElementById('gedenDisclaimersModal');
+    const closeModalBtn = document.getElementById('closeDisclaimersBtn');
+
+    heartBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        if (tab === 'disclaimers') {
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          return;
+        }
+        heartBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        panelTitle.textContent = gedenCopy[tab].title;
+        panelText.textContent = gedenCopy[tab].text;
+      });
+    });
+
+    function closeDisclaimers() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeDisclaimers);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeDisclaimers();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeDisclaimers();
+    });
+  </script>
+</body>
+</html>
