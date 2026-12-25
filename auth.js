@@ -14,6 +14,13 @@ import {
   doc,
   getDoc,
   setDoc,
+  addDoc,
+  collection,
+  query,
+  where,
+  orderBy,
+  limit,
+  getDocs,
   writeBatch,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -82,50 +89,85 @@ export async function notifyAdminLogin(userEmail) {
   }
 }
 
-// Fast sign-up: creates account, reserves username, signs out so user proceeds straight to Log in.
+function friendlyAuthError(err, fallback) {
+  const code = err?.code || "";
+  if (code === "auth/email-already-in-use") {
+    return "This email is already registered. Switch to Log in to sign in.";
+  }
+  if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+    return "Invalid email or password.";
+  }
+  if (code === "permission-denied") {
+    return "Account created, but Firestore blocked saving your profile. Check your Firestore rules.";
+  }
+  return err?.message || fallback;
+}
+
+// Creates Firebase Auth account, saves profile when permitted, signs out, and lets UI go straight to Log in.
 export async function signupAccount({ email, username, password, confirmPassword }) {
   const check = validateSignupInput({ email, username, password, confirmPassword });
   if (!check.ok) throw new Error(check.error);
 
-  const unameRef = doc(db, "usernames", check.username);
-  const unameSnap = await getDoc(unameRef);
-  if (unameSnap.exists()) {
-    throw new Error("That username is already taken. Please choose another.");
-  }
-
   const cred = await createUserWithEmailAndPassword(auth, check.email, password);
   const adminAccount = isAdminEmail(check.email);
+  const finalUsername = adminAccount ? "admin" : check.username;
+  let profileSaved = true;
 
-  const batch = writeBatch(db);
-  batch.set(unameRef, { uid: cred.user.uid, createdAt: serverTimestamp() });
-  batch.set(doc(db, "users", cred.user.uid), {
-    email: check.email,
-    username: adminAccount ? "admin" : check.username,
-    role: adminAccount ? "admin" : "user",
-    phone: "",
-    phoneVerified: false,
-    attributes: [],
-    bio: "",
-    dpDataUrl: "",
-    createdAt: serverTimestamp(),
-  });
-  await batch.commit();
+  try {
+    const unameRef = doc(db, "usernames", finalUsername);
+    const unameSnap = await getDoc(unameRef);
+    const batch = writeBatch(db);
+    if (!unameSnap.exists()) {
+      batch.set(unameRef, { uid: cred.user.uid, email: check.email, createdAt: serverTimestamp() });
+    }
+    batch.set(doc(db, "users", cred.user.uid), {
+      email: check.email,
+      username: finalUsername,
+      role: adminAccount ? "admin" : "user",
+      blocked: false,
+      phone: "",
+      phoneVerified: false,
+      attributes: [],
+      bio: "",
+      dpDataUrl: "",
+      createdAt: serverTimestamp(),
+    });
+    await batch.commit();
+  } catch {
+    profileSaved = false;
+  }
 
-  // Sign out right after signup so the UI routes the user cleanly to Log in
   await signOut(auth);
 
   return {
     email: check.email,
-    username: adminAccount ? "admin" : check.username,
+    username: finalUsername,
+    profileSaved,
   };
 }
 
 export async function loginUser({ email, password }) {
   const cleanEmail = (email || "").trim().toLowerCase();
-  const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
-  const userSnap = await getDoc(doc(db, "users", cred.user.uid));
-  const data = userSnap.exists() ? userSnap.data() : {};
+  let cred;
+  try {
+    cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
+  } catch (err) {
+    throw new Error(friendlyAuthError(err, "Could not log in."));
+  }
+
   const adminAccount = isAdminEmail(cred.user.email);
+  let data = {};
+  try {
+    const userSnap = await getDoc(doc(db, "users", cred.user.uid));
+    data = userSnap.exists() ? userSnap.data() : {};
+  } catch {
+    data = {};
+  }
+
+  if (data.blocked === true && !adminAccount) {
+    await signOut(auth);
+    throw new Error("This account has been blocked by administration.");
+  }
 
   if (adminAccount) {
     await notifyAdminLogin(cred.user.email);
@@ -139,6 +181,93 @@ export async function loginUser({ email, password }) {
     role: adminAccount ? "admin" : "user",
     data,
   };
+}
+
+export async function sendMessageRequestByUsername({ fromUid, fromUsername, targetUsername, note }) {
+  const cleanTarget = (targetUsername || "").trim().toLowerCase();
+  if (!fromUid) throw new Error("Please log in first.");
+  if (!cleanTarget) throw new Error("Enter a username to send a request to.");
+
+  let targetUid = "";
+  try {
+    const snap = await getDoc(doc(db, "usernames", cleanTarget));
+    if (snap.exists()) targetUid = snap.data()?.uid || "";
+  } catch {
+    targetUid = "";
+  }
+
+  const ref = await addDoc(collection(db, "requests"), {
+    fromUid,
+    fromUsername: fromUsername || "member",
+    toUsername: cleanTarget,
+    toUid: targetUid,
+    note: (note || "").trim(),
+    status: "pending",
+    createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+export async function saveChatMessage({ threadId, senderUid, senderUsername, targetUsername, text }) {
+  const cleanText = (text || "").trim();
+  if (!senderUid || !cleanText) return null;
+  const docRef = await addDoc(collection(db, "messages"), {
+    threadId: threadId || "general",
+    senderUid,
+    senderUsername: senderUsername || "member",
+    targetUsername: (targetUsername || "").trim().toLowerCase(),
+    text: cleanText,
+    createdAt: serverTimestamp(),
+  });
+  return { id: docRef.id, text: cleanText };
+}
+
+export async function submitReportWithLatestMessages({ reporterUid, reporterUsername, reportedUid, reportedUsername, reason, messages }) {
+  const latestFive = (messages || []).slice(-5).map((m, idx) => ({
+    msgId: m.id || `msg_${idx + 1}`,
+    sender: m.sender || "user",
+    text: m.text || "",
+  }));
+
+  const reportRef = await addDoc(collection(db, "reports"), {
+    reporterUid,
+    reporterUsername: reporterUsername || "user",
+    reportedUid: reportedUid || "",
+    reportedUsername: (reportedUsername || "member_01").trim().toLowerCase(),
+    reason: (reason || "Reported for review").trim(),
+    forwardedMessages: latestFive,
+    status: "open",
+    createdAt: serverTimestamp(),
+  });
+  return { id: reportRef.id, forwardedMessages: latestFive };
+}
+
+export async function fetchAdminModerationData() {
+  const [reportsSnap, msgsSnap, usersSnap] = await Promise.all([
+    getDocs(query(collection(db, "reports"), orderBy("createdAt", "desc"), limit(20))),
+    getDocs(query(collection(db, "messages"), orderBy("createdAt", "desc"), limit(50))),
+    getDocs(query(collection(db, "users"), limit(50))),
+  ]);
+
+  const reports = reportsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  const messages = msgsSnap.docs.map((d) => ({ id: d.id, ...d.data() })).reverse();
+  const users = usersSnap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+  return { reports, messages, users };
+}
+
+export async function setUserBlockedStatus(targetUid, blocked) {
+  if (!targetUid) throw new Error("Missing target account ID.");
+  await setDoc(doc(db, "users", targetUid), { blocked: !!blocked, blockedAt: serverTimestamp() }, { merge: true });
+}
+
+export async function findUserByUsername(username) {
+  const clean = (username || "").trim().toLowerCase();
+  if (!clean) return null;
+  const q = query(collection(db, "users"), where("username", "==", clean), limit(1));
+  const snap = await getDocs(q);
+  if (snap.empty) return null;
+  const d = snap.docs[0];
+  return { uid: d.id, ...d.data() };
 }
 
 export async function sendProfileVerificationEmail() {
@@ -168,5 +297,6 @@ export async function updateUserProfile(uid, updates) {
   if (!uid) throw new Error("Not signed in.");
   const safeUpdates = { ...updates };
   delete safeUpdates.role;
+  delete safeUpdates.blocked;
   await setDoc(doc(db, "users", uid), safeUpdates, { merge: true });
 }
