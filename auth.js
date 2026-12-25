@@ -82,7 +82,8 @@ export async function notifyAdminLogin(userEmail) {
   }
 }
 
-export async function signupWithEmailVerification({ email, username, password, confirmPassword }) {
+// Fast sign-up: creates account, reserves username, signs out so user proceeds straight to Log in.
+export async function signupAccount({ email, username, password, confirmPassword }) {
   const check = validateSignupInput({ email, username, password, confirmPassword });
   if (!check.ok) throw new Error(check.error);
 
@@ -103,18 +104,19 @@ export async function signupWithEmailVerification({ email, username, password, c
     role: adminAccount ? "admin" : "user",
     phone: "",
     phoneVerified: false,
+    attributes: [],
     bio: "",
+    dpDataUrl: "",
     createdAt: serverTimestamp(),
   });
   await batch.commit();
 
-  await sendEmailVerification(cred.user);
+  // Sign out right after signup so the UI routes the user cleanly to Log in
+  await signOut(auth);
 
   return {
-    user: cred.user,
-    username: adminAccount ? "admin" : check.username,
     email: check.email,
-    role: adminAccount ? "admin" : "user",
+    username: adminAccount ? "admin" : check.username,
   };
 }
 
@@ -135,12 +137,19 @@ export async function loginUser({ email, password }) {
     emailVerified: cred.user.emailVerified,
     username: adminAccount ? "admin" : (data.username || cleanEmail.split("@")[0]),
     role: adminAccount ? "admin" : "user",
+    data,
   };
 }
 
-export async function resendVerificationEmail() {
+export async function sendProfileVerificationEmail() {
   if (!auth.currentUser) throw new Error("Please log in first.");
   await sendEmailVerification(auth.currentUser);
+}
+
+export async function refreshCurrentUser() {
+  if (!auth.currentUser) return null;
+  await auth.currentUser.reload();
+  return auth.currentUser;
 }
 
 export async function requestPasswordReset(email) {
