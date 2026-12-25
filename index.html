@@ -821,10 +821,8 @@
           <div class="geden-slide"><img src="images/pexels-rdne-5637806.jpg" alt="Older couple holding hands on a walk" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-megan-ruth-192440753-11494612.jpg" alt="Couple relaxing on a picnic blanket" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-luis-delgado-1453683203-34639852.jpg" alt="Couple laughing together outdoors" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-king-shooter-664873673-29645794.jpg" alt="Smiling couple embracing in white shirts" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="Couple holding a red rose" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="Couple smiling together in pink" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-bonaventure-fernandez-744363-27946348.jpg" alt="Close smiling couple holding hands" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-angela-roma-7479899.jpg" alt="Hands gently resting together" onerror="this.parentElement.remove()"></div>
 
           <div class="geden-slide geden-about-card" aria-hidden="true">
@@ -839,10 +837,8 @@
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-rdne-5637806.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-megan-ruth-192440753-11494612.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-luis-delgado-1453683203-34639852.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-king-shooter-664873673-29645794.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-bonaventure-fernandez-744363-27946348.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-angela-roma-7479899.jpg" alt="" onerror="this.parentElement.remove()"></div>
         </div>
       </div>
@@ -1020,7 +1016,6 @@
         </label>
 
         <button type="submit" class="geden-auth-submit" id="authSubmitBtn">Log in</button>
-        <button type="button" class="geden-mini-btn" id="adminLoginBtn" style="width:100%;margin-top:8px;">Log in as Admin</button>
         <div class="geden-auth-msg" id="authMsg"></div>
       </form>
 
@@ -1031,21 +1026,21 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js?v=4"></script>
+  <script type="module" src="./auth.js?v=5"></script>
   <script type="module">
     import {
       signupWithEmailVerification,
       loginUser,
-      signInAdmin,
       resendVerificationEmail,
       watchAuth,
       logoutUser,
       updateUserProfile,
+      isAdminEmail,
+      notifyAdminLogin,
       db,
-    } from "./auth.js?v=4";
+    } from "./auth.js?v=5";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    // 1. Pause / Resume Belt
     const beltTrack = document.getElementById("gedenBeltTrack");
     const pauseBtn = document.getElementById("gedenPauseBtn");
     pauseBtn.addEventListener("click", () => {
@@ -1053,7 +1048,6 @@
       pauseBtn.textContent = isPaused ? "Resume Belt" : "Pause Belt";
     });
 
-    // 2. Vision / Mission / Motto / Disclaimers
     const gedenCopy = {
       vision: {
         title: "Vision",
@@ -1099,7 +1093,6 @@
       if (e.target === disclaimersModal) closeDisclaimers();
     });
 
-    // 3. Auth Modal + Show/Hide Passwords + Admin Login
     const authModal = document.getElementById("gedenAuthModal");
     const authTitle = document.getElementById("authTitle");
     const authSubtitle = document.getElementById("authSubtitle");
@@ -1127,6 +1120,7 @@
 
     let authMode = "login";
     let activeUser = null;
+    let notifiedSessionUid = null;
 
     function bindPasswordToggle(inputId, btnId) {
       const input = document.getElementById(inputId);
@@ -1183,15 +1177,17 @@
     function applySession(user) {
       activeUser = user;
       if (user) {
+        const adminAccount = isAdminEmail(user.email);
+        const label = adminAccount ? "Admin" : user.username;
         guestNav.style.display = "none";
         userNav.classList.add("show");
-        const label = user.role === "admin" ? "Admin" : user.username;
         userNameEl.textContent = "Hi, " + label;
         dashUsername.textContent = label;
         dashEmail.textContent = user.email;
         dashWrap.classList.add("open");
-        verifyBanner.style.display = user.emailVerified || user.role === "admin" ? "none" : "block";
+        verifyBanner.style.display = user.emailVerified || adminAccount ? "none" : "block";
       } else {
+        notifiedSessionUid = null;
         guestNav.style.display = "flex";
         userNav.classList.remove("show");
         dashWrap.classList.remove("open");
@@ -1224,28 +1220,6 @@
       }
     });
 
-    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
-      const email = authEmail.value.trim().toLowerCase();
-      const password = authPassword.value;
-      if (!email || !password) {
-        authMsg.textContent = "Enter your admin email and password first.";
-        authMsg.className = "geden-auth-msg error";
-        return;
-      }
-      try {
-        authMsg.textContent = "Checking admin access...";
-        authMsg.className = "geden-auth-msg";
-        const admin = await signInAdmin(email, password);
-        applySession(admin);
-        authMsg.textContent = "Admin login successful!";
-        authMsg.className = "geden-auth-msg ok";
-        setTimeout(() => { authForm.reset(); closeAuth(); dashWrap.scrollIntoView({ behavior: "smooth" }); }, 650);
-      } catch (err) {
-        authMsg.textContent = err.message || "Admin login failed.";
-        authMsg.className = "geden-auth-msg error";
-      }
-    });
-
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = authEmail.value.trim().toLowerCase();
@@ -1256,6 +1230,7 @@
           authMsg.textContent = "Signing in...";
           authMsg.className = "geden-auth-msg";
           const user = await loginUser({ email, password });
+          notifiedSessionUid = user.uid;
           applySession(user);
           authMsg.textContent = "Logged in!";
           authMsg.className = "geden-auth-msg ok";
@@ -1287,7 +1262,7 @@
           email: res.email,
           emailVerified: false,
           username: res.username,
-          role: "user",
+          role: res.role,
         });
         authMsg.textContent = "Verification email sent to " + res.email + ". Check inbox or spam.";
         authMsg.className = "geden-auth-msg ok";
@@ -1297,7 +1272,6 @@
       }
     });
 
-    // 4. Dashboard DP + Bio + Prompts
     let currentDpUrl = "";
     function bindDp(id) {
       document.getElementById(id).addEventListener("change", (e) => {
@@ -1333,7 +1307,6 @@
       setTimeout(() => { document.getElementById("profileSaveMsg").textContent = ""; }, 2000);
     });
 
-    // 5. Dashboard Requests & Chat
     const demoRequests = [
       { id: "r1", username: "member_01", dp: "images/pexels-vinicius-quaresma-511530024-32439850.jpg", status: "pending" }
     ];
@@ -1393,25 +1366,26 @@
       log.scrollTop = log.scrollHeight;
     });
 
-    // Restore Firebase session automatically
     watchAuth(async (user) => {
       if (!user) {
         applySession(null);
         return;
       }
-      const adminSnap = await getDoc(doc(db, "admins", user.uid));
-      if (adminSnap.exists() && adminSnap.data()?.active === true) {
-        applySession({ uid: user.uid, email: user.email, emailVerified: true, username: "Admin", role: "admin" });
-        return;
-      }
       const userSnap = await getDoc(doc(db, "users", user.uid));
       const data = userSnap.exists() ? userSnap.data() : {};
+      const adminAccount = isAdminEmail(user.email);
+
+      if (adminAccount && notifiedSessionUid !== user.uid) {
+        notifiedSessionUid = user.uid;
+        await notifyAdminLogin(user.email);
+      }
+
       applySession({
         uid: user.uid,
         email: user.email,
         emailVerified: user.emailVerified,
-        username: data.username || user.email.split("@")[0],
-        role: data.role || "user",
+        username: adminAccount ? "admin" : (data.username || user.email.split("@")[0]),
+        role: adminAccount ? "admin" : "user",
       });
       if (data.phone) document.getElementById("profilePhone").value = data.phone;
       if (data.bio) document.getElementById("profileBio").value = data.bio;
