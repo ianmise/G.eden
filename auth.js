@@ -55,22 +55,18 @@ export function validateSignupInput({ email, username, password, confirmPassword
   return { ok: true, email: cleanEmail, username: cleanUsername };
 }
 
-// REAL SIGN-UP: Creates Firebase account, reserves username, sends REAL verification email
 export async function signupWithEmailVerification({ email, username, password, confirmPassword }) {
   const check = validateSignupInput({ email, username, password, confirmPassword });
   if (!check.ok) throw new Error(check.error);
 
-  // Check if username is already taken
   const unameRef = doc(db, "usernames", check.username);
   const unameSnap = await getDoc(unameRef);
   if (unameSnap.exists()) {
     throw new Error("That username is already taken. Please choose another.");
   }
 
-  // Create real Firebase Auth user (enforces one email per account automatically)
   const cred = await createUserWithEmailAndPassword(auth, check.email, password);
 
-  // Save user profile and reserve username in Firestore
   const batch = writeBatch(db);
   batch.set(unameRef, { uid: cred.user.uid, createdAt: serverTimestamp() });
   batch.set(doc(db, "users", cred.user.uid), {
@@ -84,7 +80,6 @@ export async function signupWithEmailVerification({ email, username, password, c
   });
   await batch.commit();
 
-  // Send REAL verification email via Firebase
   await sendEmailVerification(cred.user);
 
   return {
@@ -94,7 +89,6 @@ export async function signupWithEmailVerification({ email, username, password, c
   };
 }
 
-// Standard User Login
 export async function loginUser({ email, password }) {
   const cleanEmail = (email || "").trim().toLowerCase();
   const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
@@ -110,7 +104,6 @@ export async function loginUser({ email, password }) {
   };
 }
 
-// Admin Login (restored)
 export async function signInAdmin(email, password) {
   const cleanEmail = (email || "").trim().toLowerCase();
   const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
