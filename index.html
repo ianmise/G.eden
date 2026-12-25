@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>g.eden — Find your person</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#10084;&#65039;</text></svg>" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -21,7 +22,6 @@
       background-color: #6b0724;
     }
 
-    /* Fixed Red & Pink Animated Background */
     .geden-bg {
       position: fixed;
       inset: 0;
@@ -38,7 +38,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Floating Hearts (Red, Pink, subtle Green) */
     .geden-float-layer {
       position: fixed;
       inset: 0;
@@ -81,7 +80,6 @@
       min-height: 100dvh;
     }
 
-    /* ===== TOP HEADER ===== */
     .geden-header {
       width: 100%;
       padding: 12px 14px;
@@ -162,7 +160,6 @@
       display: flex;
     }
 
-    /* ===== ROTATING BELT (RIGHT TO LEFT) ===== */
     .geden-belt-section {
       width: 100%;
       overflow: hidden;
@@ -270,7 +267,6 @@
       box-shadow: 0 8px 20px rgba(255, 30, 66, 0.4);
     }
 
-    /* ===== ABOUT G.EDEN BOX ===== */
     .geden-info-wrap {
       width: 100%;
       padding: 18px 14px 10px;
@@ -370,7 +366,6 @@
       line-height: 1.5;
     }
 
-    /* ===== DASHBOARD (SHOWN AFTER SIGN-UP / LOGIN) ===== */
     .geden-dashboard-wrap {
       width: 100%;
       padding: 10px 14px 10px;
@@ -439,6 +434,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .geden-mini-btn.primary {
@@ -499,7 +495,6 @@
       font-size: 0.88rem;
     }
 
-    /* ===== WHERE TO FIND US FOOTER ===== */
     .geden-footer {
       width: 100%;
       margin-top: auto;
@@ -565,7 +560,6 @@
       color: rgba(255, 255, 255, 0.76);
     }
 
-    /* ===== FULL-SCREEN DISCLAIMERS MODAL ===== */
     .geden-modal-overlay {
       position: fixed;
       inset: 0;
@@ -645,7 +639,6 @@
       color: rgba(255, 255, 255, 0.92);
     }
 
-    /* ===== AUTH MODAL (LOG IN / SIGN UP + EMAIL OTP) ===== */
     .geden-auth-overlay {
       position: fixed;
       inset: 0;
@@ -813,11 +806,9 @@
       </div>
     </header>
 
-    <!-- ===== 1. ROTATING BELT ===== -->
     <section class="geden-belt-section" aria-label="About and community gallery">
       <div class="geden-belt-viewport">
         <div class="geden-belt-track" id="gedenBeltTrack">
-          <!-- Set 1 -->
           <div class="geden-slide geden-about-card">
             <h2>Where two <em>worlds</em> find the same sky.</h2>
             <p>Where two people meet, find love, unique friendship, or dating according to their own preferences.</p>
@@ -836,7 +827,6 @@
           <div class="geden-slide"><img src="images/pexels-bonaventure-fernandez-744363-27946348.jpg" alt="Close smiling couple holding hands" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-angela-roma-7479899.jpg" alt="Hands gently resting together" onerror="this.parentElement.remove()"></div>
 
-          <!-- Set 2 (seamless loop) -->
           <div class="geden-slide geden-about-card" aria-hidden="true">
             <h2>Where two <em>worlds</em> find the same sky.</h2>
             <p>Where two people meet, find love, unique friendship, or dating according to their own preferences.</p>
@@ -863,7 +853,6 @@
       </div>
     </section>
 
-    <!-- ===== 2. ABOUT G.EDEN HEARTS ===== -->
     <div class="geden-info-wrap">
       <section class="geden-info-box" aria-label="g.eden information">
         <h2 class="geden-info-title">About g.eden</h2>
@@ -905,19 +894,20 @@
       </section>
     </div>
 
-    <!-- ===== 3. USER DASHBOARD (APPEARS AFTER LOGIN / SIGN-UP) ===== -->
     <div class="geden-dashboard-wrap" id="gedenDashboardWrap">
       <section class="geden-dashboard-card" aria-label="User dashboard">
         <h3>Your g.eden Dashboard</h3>
         <p style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.85);">
           Username: <strong id="dashUsername">—</strong> &nbsp;|&nbsp; Email: <span id="dashEmail">—</span>
         </p>
+        <p id="verifyBanner" style="margin:8px 0 0;font-size:0.82rem;color:#ffd1dc;display:none;">
+          Email not verified yet. <button type="button" class="geden-mini-btn" id="resendVerifyBtn">Resend verification email</button>
+        </p>
 
-        <!-- Profile + DP + Phone OTP + Bio -->
         <div class="geden-dash-section">
           <h4>Profile</h4>
           <div class="geden-dp-row">
-            <img id="dpPreview" class="geden-dp-preview" src="images/pexels-king-shooter-664873673-29645794.jpg" alt="Profile DP" />
+            <img id="dpPreview" class="geden-dp-preview" src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="Profile DP" />
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <label class="geden-mini-btn">
                 Gallery
@@ -931,13 +921,6 @@
           </div>
 
           <input id="profilePhone" class="geden-dash-input" type="tel" placeholder="Phone number e.g. +2547..." />
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <button type="button" class="geden-mini-btn primary" id="sendSmsOtpBtn">Send Phone OTP</button>
-            <input id="smsOtpCode" class="geden-dash-input" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit SMS code" style="flex:1;min-width:130px;margin-bottom:0;" />
-            <button type="button" class="geden-mini-btn" id="verifySmsOtpBtn">Verify</button>
-          </div>
-          <p id="phoneStatus" style="margin:0 0 10px;font-size:0.8rem;color:#ffd1dc;"></p>
-
           <div class="geden-prompt-row">
             <button type="button" class="geden-mini-btn prompt-chip" data-text="I am ... and I enjoy meaningful conversations.">+ About me</button>
             <button type="button" class="geden-mini-btn prompt-chip" data-text="Looking for genuine love, affection, or friendship.">+ What I want</button>
@@ -947,7 +930,6 @@
           <span id="profileSaveMsg" style="margin-left:8px;font-size:0.8rem;color:#6ee7b7;"></span>
         </div>
 
-        <!-- Talk Requests & Messaging -->
         <div class="geden-dash-section">
           <h4>Messages &amp; Requests</h4>
           <div id="requestsList"></div>
@@ -962,7 +944,6 @@
       </section>
     </div>
 
-    <!-- ===== 4. WHERE TO FIND US FOOTER ===== -->
     <footer class="geden-footer">
       <div class="geden-footer-box">
         <h3>Where to find us</h3>
@@ -979,7 +960,6 @@
     </footer>
   </div>
 
-  <!-- ===== FULL-SCREEN DISCLAIMERS MODAL ===== -->
   <div class="geden-modal-overlay" id="gedenDisclaimersModal" role="dialog" aria-modal="true" aria-labelledby="disclaimersModalTitle">
     <div class="geden-modal-box">
       <div class="geden-modal-header">
@@ -987,25 +967,24 @@
         <button type="button" class="geden-modal-close" id="closeDisclaimersBtn" aria-label="Close disclaimers">&times;</button>
       </div>
       <div class="geden-modal-body">
-        <div class="geden-disclaimer-item"><h4>1. Age &amp; Eligibility Disclaimer</h4><p>Access to and use of <strong>g.eden</strong> is strictly limited to individuals who meet or exceed the legally required age of majority in their country, state, or jurisdiction. Any account found to belong to an underage user or someone not legally permitted to use the platform will be immediately blocked and reported. Users who bypass or misrepresent their age bear full responsibility for any resulting consequences; <strong>g.eden</strong> assumes no liability for unauthorized or underage access.</p></div>
-        <div class="geden-disclaimer-item"><h4>2. General / Platform Disclaimer</h4><p>g.eden provides a platform for users to discover and communicate with one another. We do not guarantee matches, relationship outcomes, or the accuracy of user-submitted profile information. Always exercise personal judgment when interacting online or meeting in person.</p></div>
-        <div class="geden-disclaimer-item"><h4>3. Safety &amp; Verification Disclaimer</h4><p>g.eden does not conduct criminal background checks on all members by default. Please protect your personal details (such as home address, financial information, and verification codes), meet in public places, and report suspicious behavior immediately.</p></div>
-        <div class="geden-disclaimer-item"><h4>4. Privacy &amp; Data Note</h4><p>Profile visibility, messaging permissions, and safety reports are governed by our Terms of Service and Privacy Policy. Content you share may be reviewed when necessary to enforce community guidelines or comply with applicable law.</p></div>
-        <div class="geden-disclaimer-item"><h4>5. No Financial or Loan Soliciting</h4><p>Never send money, cryptocurrency, gift cards, loans, or travel funds to another user—even if they claim to be in an emergency. g.eden does not endorse or facilitate financial transfers between members.</p></div>
-        <div class="geden-disclaimer-item"><h4>6. Catfishing &amp; Impersonation</h4><p>Profiles, photos, bios, and voice/video claims may be fake, AI-generated, or outdated. Treat early online personas as unverified until you have reason to trust them.</p></div>
-        <div class="geden-disclaimer-item"><h4>7. Off-Platform Communication</h4><p>Moving chats to external messaging apps, email, or phone numbers removes g.eden's in-app safety tools and moderation visibility. Proceed at your own discretion.</p></div>
-        <div class="geden-disclaimer-item"><h4>8. Compatibility &amp; Algorithms</h4><p>Recommendations, filters, and visibility rankings are automated signals based on preferences and activity—not promises of romantic compatibility or mutual interest.</p></div>
-        <div class="geden-disclaimer-item"><h4>9. Service Availability &amp; Bugs</h4><p>Features, feeds, 3D visuals, and messaging may experience downtime, delays, data sync gaps, or unannounced changes during maintenance or updates.</p></div>
-        <div class="geden-disclaimer-item"><h4>10. User-Generated Content &amp; IP</h4><p>Members are responsible for having rights to the photos, text, and media they upload. g.eden is not liable for third-party copyright or publicity claims arising from user posts.</p></div>
-        <div class="geden-disclaimer-item"><h4>11. Consent &amp; Harassment</h4><p>Unsolicited explicit media, coercion, doxxing, or harassment violates platform standards. Use block and report tools immediately, and contact local authorities if you feel threatened.</p></div>
-        <div class="geden-disclaimer-item"><h4>12. Third-Party Links &amp; Integrations</h4><p>External links, embedded media, payment rails, or map/auth providers operate under their own terms and privacy practices, outside g.eden's direct control.</p></div>
-        <div class="geden-disclaimer-item"><h4>13. Account Suspension &amp; Moderation</h4><p>g.eden may limit, suspend, or remove accounts—and retain limited safety records where permitted—if automated checks, reports, or policy reviews indicate abuse.</p></div>
-        <div class="geden-disclaimer-item"><h4>14. Local Laws &amp; Relationship Norms</h4><p>Users are solely responsible for complying with local laws, consent standards, marital/relationship disclosures, and tax or consumer rules where they live.</p></div>
+        <div class="geden-disclaimer-item"><h4>1. Age &amp; Eligibility Disclaimer</h4><p>Access to and use of <strong>g.eden</strong> is strictly limited to individuals who meet or exceed the legally required age of majority in their country, state, or jurisdiction. Any account found to belong to an underage user or someone not legally permitted to use the platform will be immediately blocked and reported.</p></div>
+        <div class="geden-disclaimer-item"><h4>2. General / Platform Disclaimer</h4><p>g.eden provides a platform for users to discover and communicate with one another. We do not guarantee matches, relationship outcomes, or the accuracy of user-submitted profile information.</p></div>
+        <div class="geden-disclaimer-item"><h4>3. Safety &amp; Verification Disclaimer</h4><p>g.eden does not conduct criminal background checks on all members by default. Please protect your personal details, meet in public places, and report suspicious behavior immediately.</p></div>
+        <div class="geden-disclaimer-item"><h4>4. Privacy &amp; Data Note</h4><p>Profile visibility, messaging permissions, and safety reports are governed by our Terms of Service and Privacy Policy.</p></div>
+        <div class="geden-disclaimer-item"><h4>5. No Financial or Loan Soliciting</h4><p>Never send money, cryptocurrency, gift cards, loans, or travel funds to another user.</p></div>
+        <div class="geden-disclaimer-item"><h4>6. Catfishing &amp; Impersonation</h4><p>Profiles, photos, bios, and claims may be fake or outdated. Treat early online personas as unverified.</p></div>
+        <div class="geden-disclaimer-item"><h4>7. Off-Platform Communication</h4><p>Moving chats to external apps removes g.eden's in-app safety tools and moderation visibility.</p></div>
+        <div class="geden-disclaimer-item"><h4>8. Compatibility &amp; Algorithms</h4><p>Recommendations and visibility rankings are automated signals, not guarantees of compatibility.</p></div>
+        <div class="geden-disclaimer-item"><h4>9. Service Availability &amp; Bugs</h4><p>Features and messaging may experience downtime, delays, or unannounced changes.</p></div>
+        <div class="geden-disclaimer-item"><h4>10. User-Generated Content &amp; IP</h4><p>Members are responsible for having rights to the photos and text they upload.</p></div>
+        <div class="geden-disclaimer-item"><h4>11. Consent &amp; Harassment</h4><p>Unsolicited explicit media, coercion, doxxing, or harassment violates platform standards.</p></div>
+        <div class="geden-disclaimer-item"><h4>12. Third-Party Links &amp; Integrations</h4><p>External links and providers operate under their own terms and privacy practices.</p></div>
+        <div class="geden-disclaimer-item"><h4>13. Account Suspension &amp; Moderation</h4><p>g.eden may limit, suspend, or remove accounts that violate policy.</p></div>
+        <div class="geden-disclaimer-item"><h4>14. Local Laws &amp; Relationship Norms</h4><p>Users are responsible for complying with local laws and consent standards where they live.</p></div>
       </div>
     </div>
   </div>
 
-  <!-- ===== LOG IN / SIGN UP MODAL (WITH EMAIL OTP) ===== -->
   <div class="geden-auth-overlay" id="gedenAuthModal" role="dialog" aria-modal="true">
     <div class="geden-auth-card">
       <button type="button" class="geden-auth-close" id="closeAuthBtn" aria-label="Close">&times;</button>
@@ -1019,27 +998,29 @@
         </div>
         <div class="geden-field" id="authUsernameWrap" style="display:none;">
           <label for="authUsername">Username</label>
-          <input type="text" id="authUsername" minlength="3" maxlength="24" placeholder="e.g. raban_m" />
+          <input type="text" id="authUsername" minlength="3" maxlength="24" placeholder="Choose a username" />
         </div>
         <div class="geden-field">
           <label for="authPassword">Password (6–128 chars: A-Z, a-z, 0-9, any symbols)</label>
-          <input type="password" id="authPassword" required minlength="6" maxlength="128" placeholder="Enter password" />
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="authPassword" required minlength="6" maxlength="128" placeholder="Enter password" style="flex:1;" />
+            <button type="button" class="geden-mini-btn" id="togglePassBtn">Show</button>
+          </div>
         </div>
         <div class="geden-field" id="authConfirmWrap" style="display:none;">
           <label for="authConfirm">Confirm Password</label>
-          <input type="password" id="authConfirm" minlength="6" maxlength="128" placeholder="Re-enter password" />
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="authConfirm" minlength="6" maxlength="128" placeholder="Re-enter password" style="flex:1;" />
+            <button type="button" class="geden-mini-btn" id="toggleConfirmBtn">Show</button>
+          </div>
         </div>
         <label class="geden-check" id="authAgeWrap" style="display:none;">
           <input type="checkbox" id="authAgeCheck" />
           <span>I confirm I am above the legally required age in my state/country and accept the g.eden Disclaimers.</span>
         </label>
 
-        <div class="geden-field" id="authOtpWrap" style="display:none;">
-          <label for="authOtpCode">Email OTP Code (6 digits)</label>
-          <input type="text" id="authOtpCode" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" />
-        </div>
-
         <button type="submit" class="geden-auth-submit" id="authSubmitBtn">Log in</button>
+        <button type="button" class="geden-mini-btn" id="adminLoginBtn" style="width:100%;margin-top:8px;">Log in as Admin</button>
         <div class="geden-auth-msg" id="authMsg"></div>
       </form>
 
@@ -1050,17 +1031,19 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js"></script>
+  <script type="module" src="./auth.js?v=4"></script>
   <script type="module">
     import {
-      validateSignupInput,
-      requestEmailOtp,
-      completeSignupWithOtp,
+      signupWithEmailVerification,
       loginUser,
-      getCurrentSession,
+      signInAdmin,
+      resendVerificationEmail,
+      watchAuth,
       logoutUser,
-      updateUserProfile
-    } from "./auth.js";
+      updateUserProfile,
+      db,
+    } from "./auth.js?v=4";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     // 1. Pause / Resume Belt
     const beltTrack = document.getElementById("gedenBeltTrack");
@@ -1116,7 +1099,7 @@
       if (e.target === disclaimersModal) closeDisclaimers();
     });
 
-    // 3. Auth Modal + Dashboard Sync
+    // 3. Auth Modal + Show/Hide Passwords + Admin Login
     const authModal = document.getElementById("gedenAuthModal");
     const authTitle = document.getElementById("authTitle");
     const authSubtitle = document.getElementById("authSubtitle");
@@ -1128,8 +1111,6 @@
     const authConfirm = document.getElementById("authConfirm");
     const authAgeWrap = document.getElementById("authAgeWrap");
     const authAgeCheck = document.getElementById("authAgeCheck");
-    const authOtpWrap = document.getElementById("authOtpWrap");
-    const authOtpCode = document.getElementById("authOtpCode");
     const authSubmitBtn = document.getElementById("authSubmitBtn");
     const authMsg = document.getElementById("authMsg");
     const authSwitchText = document.getElementById("authSwitchText");
@@ -1142,18 +1123,27 @@
     const dashWrap = document.getElementById("gedenDashboardWrap");
     const dashUsername = document.getElementById("dashUsername");
     const dashEmail = document.getElementById("dashEmail");
+    const verifyBanner = document.getElementById("verifyBanner");
 
     let authMode = "login";
-    let otpStepActive = false;
+    let activeUser = null;
+
+    function bindPasswordToggle(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      btn.addEventListener("click", () => {
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.textContent = show ? "Hide" : "Show";
+      });
+    }
+    bindPasswordToggle("authPassword", "togglePassBtn");
+    bindPasswordToggle("authConfirm", "toggleConfirmBtn");
 
     function setAuthMode(mode) {
       authMode = mode;
-      otpStepActive = false;
       authMsg.textContent = "";
       authMsg.className = "geden-auth-msg";
-      authOtpWrap.style.display = "none";
-      authOtpCode.value = "";
-
       if (mode === "signup") {
         authTitle.textContent = "Create your g.eden account";
         authSubtitle.textContent = "One email per account. Password: 6–128 chars (A-Z, a-z, 0-9).";
@@ -1162,7 +1152,7 @@
         authAgeWrap.style.display = "flex";
         authUsername.required = true;
         authConfirm.required = true;
-        authSubmitBtn.textContent = "Send Email OTP";
+        authSubmitBtn.textContent = "Sign up & Send Verification Email";
         authSwitchText.textContent = "Already have an account?";
         authSwitchBtn.textContent = "Log in";
       } else {
@@ -1191,17 +1181,21 @@
     }
 
     function applySession(user) {
+      activeUser = user;
       if (user) {
         guestNav.style.display = "none";
         userNav.classList.add("show");
-        userNameEl.textContent = "Hi, " + user.username;
-        dashUsername.textContent = user.username;
+        const label = user.role === "admin" ? "Admin" : user.username;
+        userNameEl.textContent = "Hi, " + label;
+        dashUsername.textContent = label;
         dashEmail.textContent = user.email;
         dashWrap.classList.add("open");
+        verifyBanner.style.display = user.emailVerified || user.role === "admin" ? "none" : "block";
       } else {
         guestNav.style.display = "flex";
         userNav.classList.remove("show");
         dashWrap.classList.remove("open");
+        verifyBanner.style.display = "none";
       }
     }
 
@@ -1216,82 +1210,94 @@
       setAuthMode(authMode === "login" ? "signup" : "login");
     });
 
-    document.getElementById("gedenLogoutBtn").addEventListener("click", () => {
-      logoutUser();
+    document.getElementById("gedenLogoutBtn").addEventListener("click", async () => {
+      await logoutUser();
       applySession(null);
     });
 
-    authForm.addEventListener("submit", (e) => {
+    document.getElementById("resendVerifyBtn").addEventListener("click", async () => {
+      try {
+        await resendVerificationEmail();
+        verifyBanner.textContent = "Verification email resent. Check your inbox and spam folder.";
+      } catch (err) {
+        verifyBanner.textContent = err.message || "Could not resend email.";
+      }
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+      const email = authEmail.value.trim().toLowerCase();
+      const password = authPassword.value;
+      if (!email || !password) {
+        authMsg.textContent = "Enter your admin email and password first.";
+        authMsg.className = "geden-auth-msg error";
+        return;
+      }
+      try {
+        authMsg.textContent = "Checking admin access...";
+        authMsg.className = "geden-auth-msg";
+        const admin = await signInAdmin(email, password);
+        applySession(admin);
+        authMsg.textContent = "Admin login successful!";
+        authMsg.className = "geden-auth-msg ok";
+        setTimeout(() => { authForm.reset(); closeAuth(); dashWrap.scrollIntoView({ behavior: "smooth" }); }, 650);
+      } catch (err) {
+        authMsg.textContent = err.message || "Admin login failed.";
+        authMsg.className = "geden-auth-msg error";
+      }
+    });
+
+    authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = authEmail.value.trim().toLowerCase();
       const password = authPassword.value;
 
       if (authMode === "login") {
-        const res = loginUser({ email, password });
-        if (!res.ok) {
-          authMsg.textContent = res.error;
+        try {
+          authMsg.textContent = "Signing in...";
+          authMsg.className = "geden-auth-msg";
+          const user = await loginUser({ email, password });
+          applySession(user);
+          authMsg.textContent = "Logged in!";
+          authMsg.className = "geden-auth-msg ok";
+          setTimeout(() => { authForm.reset(); closeAuth(); dashWrap.scrollIntoView({ behavior: "smooth" }); }, 650);
+        } catch (err) {
+          authMsg.textContent = err.message || "Invalid email or password.";
           authMsg.className = "geden-auth-msg error";
-          return;
         }
-        applySession(res.user);
-        authMsg.textContent = "Logged in! Opening dashboard...";
-        authMsg.className = "geden-auth-msg ok";
-        setTimeout(() => { authForm.reset(); closeAuth(); dashWrap.scrollIntoView({ behavior: "smooth" }); }, 650);
         return;
       }
 
-      // Sign-up step 1: validate + generate Email OTP
-      if (!otpStepActive) {
-        if (!authAgeCheck.checked) {
-          authMsg.textContent = "Please confirm you meet the legal age requirement.";
-          authMsg.className = "geden-auth-msg error";
-          return;
-        }
-        const check = validateSignupInput({
-          email,
-          username: authUsername.value,
-          password,
-          confirmPassword: authConfirm.value
-        });
-        if (!check.ok) {
-          authMsg.textContent = check.error;
-          authMsg.className = "geden-auth-msg error";
-          return;
-        }
-        const otpRes = requestEmailOtp(email);
-        if (!otpRes.ok) {
-          authMsg.textContent = otpRes.error;
-          authMsg.className = "geden-auth-msg error";
-          return;
-        }
-        otpStepActive = true;
-        authOtpWrap.style.display = "block";
-        authSubmitBtn.textContent = "Verify OTP & Open Dashboard";
-        authMsg.textContent = "Code sent (demo code: " + otpRes.devOtpCode + "). Enter it above.";
-        authMsg.className = "geden-auth-msg ok";
-        return;
-      }
-
-      // Sign-up step 2: verify OTP & open dashboard
-      const res = completeSignupWithOtp({
-        email,
-        username: authUsername.value,
-        password,
-        confirmPassword: authConfirm.value,
-        otpCode: authOtpCode.value
-      });
-      if (!res.ok) {
-        authMsg.textContent = res.error;
+      if (!authAgeCheck.checked) {
+        authMsg.textContent = "Please confirm you meet the legal age requirement.";
         authMsg.className = "geden-auth-msg error";
         return;
       }
-      applySession(res.user);
-      authMsg.textContent = "Account verified! Welcome to g.eden.";
-      authMsg.className = "geden-auth-msg ok";
-      setTimeout(() => { authForm.reset(); closeAuth(); dashWrap.scrollIntoView({ behavior: "smooth" }); }, 700);
+
+      try {
+        authMsg.textContent = "Creating account and sending verification email...";
+        authMsg.className = "geden-auth-msg";
+        const res = await signupWithEmailVerification({
+          email,
+          username: authUsername.value,
+          password,
+          confirmPassword: authConfirm.value,
+        });
+        applySession({
+          uid: res.user.uid,
+          email: res.email,
+          emailVerified: false,
+          username: res.username,
+          role: "user",
+        });
+        authMsg.textContent = "Verification email sent to " + res.email + ". Check inbox or spam.";
+        authMsg.className = "geden-auth-msg ok";
+      } catch (err) {
+        authMsg.textContent = err.message || "Could not create account.";
+        authMsg.className = "geden-auth-msg error";
+      }
     });
 
-    // 4. Dashboard: DP Camera/Gallery + Phone OTP + Bio
+    // 4. Dashboard DP + Bio + Prompts
     let currentDpUrl = "";
     function bindDp(id) {
       document.getElementById(id).addEventListener("change", (e) => {
@@ -1308,27 +1314,6 @@
     bindDp("dpGalleryInput");
     bindDp("dpCameraInput");
 
-    let devSmsCode = null;
-    document.getElementById("sendSmsOtpBtn").addEventListener("click", () => {
-      const phone = document.getElementById("profilePhone").value.trim();
-      if (!phone || phone.length < 9) {
-        document.getElementById("phoneStatus").textContent = "Enter a valid phone number first.";
-        return;
-      }
-      devSmsCode = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById("phoneStatus").textContent = "SMS OTP prepared (demo code: " + devSmsCode + ").";
-    });
-
-    document.getElementById("verifySmsOtpBtn").addEventListener("click", () => {
-      const code = document.getElementById("smsOtpCode").value.trim();
-      if (!devSmsCode || code !== devSmsCode) {
-        document.getElementById("phoneStatus").textContent = "Invalid SMS OTP code.";
-        return;
-      }
-      updateUserProfile({ phone: document.getElementById("profilePhone").value.trim(), phoneVerified: true });
-      document.getElementById("phoneStatus").textContent = "Phone verified!";
-    });
-
     document.querySelectorAll(".prompt-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         const bio = document.getElementById("profileBio");
@@ -1336,19 +1321,21 @@
       });
     });
 
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      updateUserProfile({
+    document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+      if (!activeUser?.uid) return;
+      const updates = {
         phone: document.getElementById("profilePhone").value.trim(),
         bio: document.getElementById("profileBio").value.trim(),
-        dpDataUrl: currentDpUrl || undefined
-      });
+      };
+      if (currentDpUrl) updates.dpDataUrl = currentDpUrl;
+      await updateUserProfile(activeUser.uid, updates);
       document.getElementById("profileSaveMsg").textContent = "Saved!";
       setTimeout(() => { document.getElementById("profileSaveMsg").textContent = ""; }, 2000);
     });
 
-    // 5. Dashboard: Talk Requests & Messaging
+    // 5. Dashboard Requests & Chat
     const demoRequests = [
-      { id: "r1", username: "amina_ke", dp: "images/pexels-king-shooter-664873673-29645794.jpg", status: "pending" }
+      { id: "r1", username: "member_01", dp: "images/pexels-vinicius-quaresma-511530024-32439850.jpg", status: "pending" }
     ];
 
     function renderRequests() {
@@ -1406,8 +1393,33 @@
       log.scrollTop = log.scrollHeight;
     });
 
-    // Restore session on page load
-    applySession(getCurrentSession());
+    // Restore Firebase session automatically
+    watchAuth(async (user) => {
+      if (!user) {
+        applySession(null);
+        return;
+      }
+      const adminSnap = await getDoc(doc(db, "admins", user.uid));
+      if (adminSnap.exists() && adminSnap.data()?.active === true) {
+        applySession({ uid: user.uid, email: user.email, emailVerified: true, username: "Admin", role: "admin" });
+        return;
+      }
+      const userSnap = await getDoc(doc(db, "users", user.uid));
+      const data = userSnap.exists() ? userSnap.data() : {};
+      applySession({
+        uid: user.uid,
+        email: user.email,
+        emailVerified: user.emailVerified,
+        username: data.username || user.email.split("@")[0],
+        role: data.role || "user",
+      });
+      if (data.phone) document.getElementById("profilePhone").value = data.phone;
+      if (data.bio) document.getElementById("profileBio").value = data.bio;
+      if (data.dpDataUrl) {
+        currentDpUrl = data.dpDataUrl;
+        document.getElementById("dpPreview").src = data.dpDataUrl;
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
