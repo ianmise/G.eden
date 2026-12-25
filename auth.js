@@ -31,7 +31,15 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
+export const ADMIN_EMAIL = "ianmisee@gmail.com";
+// Optional: set a Formspree / Cloud Function endpoint to email ADMIN_EMAIL on admin sign-in.
+export const ADMIN_ALERT_WEBHOOK_URL = "";
+
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,128}$/;
+
+export function isAdminEmail(email) {
+  return (email || "").trim().toLowerCase() === ADMIN_EMAIL;
+}
 
 export function validateSignupInput({ email, username, password, confirmPassword }) {
   const cleanEmail = (email || "").trim().toLowerCase();
@@ -55,6 +63,25 @@ export function validateSignupInput({ email, username, password, confirmPassword
   return { ok: true, email: cleanEmail, username: cleanUsername };
 }
 
+export async function notifyAdminLogin(userEmail) {
+  const cleanEmail = (userEmail || "").trim().toLowerCase();
+  if (!isAdminEmail(cleanEmail) || !ADMIN_ALERT_WEBHOOK_URL) return;
+  try {
+    await fetch(ADMIN_ALERT_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: ADMIN_EMAIL,
+        event: "admin_login",
+        email: cleanEmail,
+        timestamp: new Date().toISOString(),
+      }),
+    });
+  } catch {
+    // Non-blocking alert failure
+  }
+}
+
 export async function signupWithEmailVerification({ email, username, password, confirmPassword }) {
   const check = validateSignupInput({ email, username, password, confirmPassword });
   if (!check.ok) throw new Error(check.error);
@@ -66,13 +93,14 @@ export async function signupWithEmailVerification({ email, username, password, c
   }
 
   const cred = await createUserWithEmailAndPassword(auth, check.email, password);
+  const adminAccount = isAdminEmail(check.email);
 
   const batch = writeBatch(db);
   batch.set(unameRef, { uid: cred.user.uid, createdAt: serverTimestamp() });
   batch.set(doc(db, "users", cred.user.uid), {
     email: check.email,
-    username: check.username,
-    role: "user",
+    username: adminAccount ? "admin" : check.username,
+    role: adminAccount ? "admin" : "user",
     phone: "",
     phoneVerified: false,
     bio: "",
@@ -84,8 +112,9 @@ export async function signupWithEmailVerification({ email, username, password, c
 
   return {
     user: cred.user,
-    username: check.username,
+    username: adminAccount ? "admin" : check.username,
     email: check.email,
+    role: adminAccount ? "admin" : "user",
   };
 }
 
@@ -94,32 +123,18 @@ export async function loginUser({ email, password }) {
   const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
   const userSnap = await getDoc(doc(db, "users", cred.user.uid));
   const data = userSnap.exists() ? userSnap.data() : {};
+  const adminAccount = isAdminEmail(cred.user.email);
 
-  return {
-    uid: cred.user.uid,
-    email: cred.user.email,
-    emailVerified: cred.user.emailVerified,
-    username: data.username || cleanEmail.split("@")[0],
-    role: data.role || "user",
-  };
-}
-
-export async function signInAdmin(email, password) {
-  const cleanEmail = (email || "").trim().toLowerCase();
-  const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
-  const adminSnap = await getDoc(doc(db, "admins", cred.user.uid));
-
-  if (!adminSnap.exists() || adminSnap.data()?.active !== true) {
-    await signOut(auth);
-    throw new Error("This account does not have admin access.");
+  if (adminAccount) {
+    await notifyAdminLogin(cred.user.email);
   }
 
   return {
     uid: cred.user.uid,
     email: cred.user.email,
     emailVerified: cred.user.emailVerified,
-    username: "Admin",
-    role: "admin",
+    username: adminAccount ? "admin" : (data.username || cleanEmail.split("@")[0]),
+    role: adminAccount ? "admin" : "user",
   };
 }
 
@@ -142,5 +157,7 @@ export async function logoutUser() {
 
 export async function updateUserProfile(uid, updates) {
   if (!uid) throw new Error("Not signed in.");
-  await setDoc(doc(db, "users", uid), updates, { merge: true });
+  const safeUpdates = { ...updates };
+  delete safeUpdates.role;
+  await setDoc(doc(db, "users", uid), safeUpdates, { merge: true });
 }
