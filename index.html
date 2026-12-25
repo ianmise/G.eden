@@ -412,17 +412,17 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
     .geden-dp-preview {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid #ff7597;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .geden-mini-btn {
@@ -440,6 +440,30 @@
     .geden-mini-btn.primary {
       background: linear-gradient(90deg, #ff1e42, #ff7597);
       border: none;
+    }
+
+    .geden-attr-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .geden-attr-chip {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .geden-attr-chip.selected {
+      background: linear-gradient(90deg, #ff1e42, #ff7597);
+      border-color: #ff9ebb;
+      box-shadow: 0 2px 10px rgba(255, 30, 66, 0.4);
     }
 
     .geden-dash-input,
@@ -465,6 +489,33 @@
       gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 8px;
+    }
+
+    .geden-verify-row {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .geden-status-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .geden-status-pill.ok {
+      background: rgba(110, 231, 183, 0.2);
+      color: #6ee7b7;
+    }
+
+    .geden-status-pill.pending {
+      background: rgba(255, 158, 187, 0.2);
+      color: #ff9ebb;
     }
 
     .geden-req-item {
@@ -896,32 +947,74 @@
         <p style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.85);">
           Username: <strong id="dashUsername">—</strong> &nbsp;|&nbsp; Email: <span id="dashEmail">—</span>
         </p>
-        <p id="verifyBanner" style="margin:8px 0 0;font-size:0.82rem;color:#ffd1dc;display:none;">
-          Email not verified yet. <button type="button" class="geden-mini-btn" id="resendVerifyBtn">Resend verification email</button>
-        </p>
 
         <div class="geden-dash-section">
-          <h4>Profile</h4>
+          <h4>Build Your Profile</h4>
+
+          <!-- Blank Neutral Avatar until user uploads their own DP -->
           <div class="geden-dp-row">
-            <img id="dpPreview" class="geden-dp-preview" src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="Profile DP" />
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <label class="geden-mini-btn">
-                Gallery
-                <input type="file" id="dpGalleryInput" accept="image/*" style="display:none;" />
-              </label>
-              <label class="geden-mini-btn">
-                Camera
-                <input type="file" id="dpCameraInput" accept="image/*" capture="environment" style="display:none;" />
-              </label>
+            <img id="dpPreview" class="geden-dp-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233b0724'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23ff9ebb' opacity='0.55'/%3E%3Cpath d='M20 88c0-18 13-30 30-30s30 12 30 30' fill='%23ff9ebb' opacity='0.55'/%3E%3C/svg%3E" alt="Upload your profile photo" />
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:0.78rem;color:rgba(255,255,255,0.8);">Upload your profile photo:</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <label class="geden-mini-btn">
+                  Gallery
+                  <input type="file" id="dpGalleryInput" accept="image/*" style="display:none;" />
+                </label>
+                <label class="geden-mini-btn">
+                  Camera
+                  <input type="file" id="dpCameraInput" accept="image/*" capture="environment" style="display:none;" />
+                </label>
+              </div>
             </div>
           </div>
 
-          <input id="profilePhone" class="geden-dash-input" type="tel" placeholder="Phone number e.g. +2547..." />
+          <!-- Email Verification (Moved into Profile Building) -->
+          <div class="geden-verify-row">
+            <div style="font-size:0.84rem;margin-bottom:6px;">
+              Email Verification:
+              <span id="emailStatusPill" class="geden-status-pill pending">Not verified</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="geden-mini-btn primary" id="sendEmailVerifyBtn">Send Verification Email</button>
+              <button type="button" class="geden-mini-btn" id="checkEmailVerifyBtn">I've Verified — Refresh</button>
+            </div>
+            <p id="emailVerifyMsg" style="margin:6px 0 0;font-size:0.78rem;color:#ffd1dc;"></p>
+          </div>
+
+          <!-- Mobile Number Verification (Inside Profile Building) -->
+          <div class="geden-verify-row">
+            <div style="font-size:0.84rem;margin-bottom:6px;">
+              Mobile Number Verification:
+              <span id="phoneStatusPill" class="geden-status-pill pending">Not verified</span>
+            </div>
+            <input id="profilePhone" class="geden-dash-input" type="tel" placeholder="Phone number e.g. +2547..." />
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="geden-mini-btn primary" id="sendSmsOtpBtn">Send Phone OTP</button>
+              <input id="smsOtpCode" class="geden-dash-input" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="flex:1;min-width:110px;margin-bottom:0;" />
+              <button type="button" class="geden-mini-btn" id="verifySmsOtpBtn">Verify</button>
+            </div>
+            <p id="phoneVerifyMsg" style="margin:6px 0 0;font-size:0.78rem;color:#ffd1dc;"></p>
+          </div>
+
+          <!-- My Attributes (7 suggestions + custom add) -->
+          <div style="margin:12px 0;">
+            <h4 style="margin:0 0 6px;">My Attributes</h4>
+            <p style="margin:0 0 8px;font-size:0.78rem;color:rgba(255,255,255,0.75);">Tap to select or add your own:</p>
+            <div class="geden-attr-grid" id="attrGrid"></div>
+            <div style="display:flex;gap:6px;">
+              <input id="customAttrInput" class="geden-dash-input" type="text" maxlength="24" placeholder="Add another attribute..." style="margin-bottom:0;" />
+              <button type="button" class="geden-mini-btn" id="addAttrBtn">+ Add</button>
+            </div>
+          </div>
+
+          <!-- Bio -->
           <div class="geden-prompt-row">
             <button type="button" class="geden-mini-btn prompt-chip" data-text="I am ... and I enjoy meaningful conversations.">+ About me</button>
             <button type="button" class="geden-mini-btn prompt-chip" data-text="Looking for genuine love, affection, or friendship.">+ What I want</button>
           </div>
           <textarea id="profileBio" class="geden-dash-textarea" rows="3" placeholder="Tell us more about yourself and what you're looking for..."></textarea>
+
           <button type="button" class="geden-mini-btn primary" id="saveProfileBtn">Save Profile</button>
           <span id="profileSaveMsg" style="margin-left:8px;font-size:0.8rem;color:#6ee7b7;"></span>
         </div>
@@ -1026,21 +1119,33 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js?v=5"></script>
+  <script type="module" src="./auth.js?v=6"></script>
   <script type="module">
     import {
-      signupWithEmailVerification,
+      signupAccount,
       loginUser,
-      resendVerificationEmail,
+      sendProfileVerificationEmail,
+      refreshCurrentUser,
       watchAuth,
       logoutUser,
       updateUserProfile,
       isAdminEmail,
       notifyAdminLogin,
       db,
-    } from "./auth.js?v=5";
+    } from "./auth.js?v=6";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+    const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233b0724'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23ff9ebb' opacity='0.55'/%3E%3Cpath d='M20 88c0-18 13-30 30-30s30 12 30 30' fill='%23ff9ebb' opacity='0.55'/%3E%3C/svg%3E";
+    const SUGGESTED_ATTRS = ["Kind", "Hardworking", "Honest", "Loyal", "Romantic", "Ambitious", "Good listener"];
+
+    let selectedAttrs = [];
+    let allAttrs = [...SUGGESTED_ATTRS];
+    let currentDpUrl = "";
+    let activeUser = null;
+    let notifiedSessionUid = null;
+    let devSmsCode = null;
+
+    // 1. Pause / Resume Belt
     const beltTrack = document.getElementById("gedenBeltTrack");
     const pauseBtn = document.getElementById("gedenPauseBtn");
     pauseBtn.addEventListener("click", () => {
@@ -1048,6 +1153,7 @@
       pauseBtn.textContent = isPaused ? "Resume Belt" : "Pause Belt";
     });
 
+    // 2. Vision / Mission / Motto / Disclaimers
     const gedenCopy = {
       vision: {
         title: "Vision",
@@ -1093,6 +1199,39 @@
       if (e.target === disclaimersModal) closeDisclaimers();
     });
 
+    // 3. Attributes Renderer
+    const attrGrid = document.getElementById("attrGrid");
+    function renderAttributes() {
+      attrGrid.innerHTML = "";
+      allAttrs.forEach((attr) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "geden-attr-chip" + (selectedAttrs.includes(attr) ? " selected" : "");
+        chip.textContent = attr;
+        chip.addEventListener("click", () => {
+          if (selectedAttrs.includes(attr)) {
+            selectedAttrs = selectedAttrs.filter((a) => a !== attr);
+          } else {
+            selectedAttrs.push(attr);
+          }
+          renderAttributes();
+        });
+        attrGrid.appendChild(chip);
+      });
+    }
+    renderAttributes();
+
+    document.getElementById("addAttrBtn").addEventListener("click", () => {
+      const input = document.getElementById("customAttrInput");
+      const val = input.value.trim();
+      if (!val) return;
+      if (!allAttrs.includes(val)) allAttrs.push(val);
+      if (!selectedAttrs.includes(val)) selectedAttrs.push(val);
+      input.value = "";
+      renderAttributes();
+    });
+
+    // 4. Auth Modal
     const authModal = document.getElementById("gedenAuthModal");
     const authTitle = document.getElementById("authTitle");
     const authSubtitle = document.getElementById("authSubtitle");
@@ -1116,11 +1255,10 @@
     const dashWrap = document.getElementById("gedenDashboardWrap");
     const dashUsername = document.getElementById("dashUsername");
     const dashEmail = document.getElementById("dashEmail");
-    const verifyBanner = document.getElementById("verifyBanner");
+    const emailStatusPill = document.getElementById("emailStatusPill");
+    const phoneStatusPill = document.getElementById("phoneStatusPill");
 
     let authMode = "login";
-    let activeUser = null;
-    let notifiedSessionUid = null;
 
     function bindPasswordToggle(inputId, btnId) {
       const input = document.getElementById(inputId);
@@ -1134,10 +1272,12 @@
     bindPasswordToggle("authPassword", "togglePassBtn");
     bindPasswordToggle("authConfirm", "toggleConfirmBtn");
 
-    function setAuthMode(mode) {
+    function setAuthMode(mode, keepMsg = false) {
       authMode = mode;
-      authMsg.textContent = "";
-      authMsg.className = "geden-auth-msg";
+      if (!keepMsg) {
+        authMsg.textContent = "";
+        authMsg.className = "geden-auth-msg";
+      }
       if (mode === "signup") {
         authTitle.textContent = "Create your g.eden account";
         authSubtitle.textContent = "One email per account. Password: 6–128 chars (A-Z, a-z, 0-9).";
@@ -1146,7 +1286,7 @@
         authAgeWrap.style.display = "flex";
         authUsername.required = true;
         authConfirm.required = true;
-        authSubmitBtn.textContent = "Sign up & Send Verification Email";
+        authSubmitBtn.textContent = "Sign up";
         authSwitchText.textContent = "Already have an account?";
         authSwitchBtn.textContent = "Log in";
       } else {
@@ -1174,6 +1314,11 @@
       document.body.style.overflow = "";
     }
 
+    function setPill(el, verified) {
+      el.textContent = verified ? "Verified" : "Not verified";
+      el.className = "geden-status-pill " + (verified ? "ok" : "pending");
+    }
+
     function applySession(user) {
       activeUser = user;
       if (user) {
@@ -1185,13 +1330,14 @@
         dashUsername.textContent = label;
         dashEmail.textContent = user.email;
         dashWrap.classList.add("open");
-        verifyBanner.style.display = user.emailVerified || adminAccount ? "none" : "block";
+        setPill(emailStatusPill, !!user.emailVerified);
       } else {
         notifiedSessionUid = null;
         guestNav.style.display = "flex";
         userNav.classList.remove("show");
         dashWrap.classList.remove("open");
-        verifyBanner.style.display = "none";
+        currentDpUrl = "";
+        document.getElementById("dpPreview").src = DEFAULT_AVATAR;
       }
     }
 
@@ -1211,15 +1357,6 @@
       applySession(null);
     });
 
-    document.getElementById("resendVerifyBtn").addEventListener("click", async () => {
-      try {
-        await resendVerificationEmail();
-        verifyBanner.textContent = "Verification email resent. Check your inbox and spam folder.";
-      } catch (err) {
-        verifyBanner.textContent = err.message || "Could not resend email.";
-      }
-    });
-
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = authEmail.value.trim().toLowerCase();
@@ -1234,7 +1371,7 @@
           applySession(user);
           authMsg.textContent = "Logged in!";
           authMsg.className = "geden-auth-msg ok";
-          setTimeout(() => { authForm.reset(); closeAuth(); dashWrap.scrollIntoView({ behavior: "smooth" }); }, 650);
+          setTimeout(() => { authForm.reset(); closeAuth(); dashWrap.scrollIntoView({ behavior: "smooth" }); }, 600);
         } catch (err) {
           authMsg.textContent = err.message || "Invalid email or password.";
           authMsg.className = "geden-auth-msg error";
@@ -1249,30 +1386,72 @@
       }
 
       try {
-        authMsg.textContent = "Creating account and sending verification email...";
+        authMsg.textContent = "Creating your account...";
         authMsg.className = "geden-auth-msg";
-        const res = await signupWithEmailVerification({
+        const res = await signupAccount({
           email,
           username: authUsername.value,
           password,
           confirmPassword: authConfirm.value,
         });
-        applySession({
-          uid: res.user.uid,
-          email: res.email,
-          emailVerified: false,
-          username: res.username,
-          role: res.role,
-        });
-        authMsg.textContent = "Verification email sent to " + res.email + ". Check inbox or spam.";
+        authPassword.value = "";
+        authConfirm.value = "";
+        authEmail.value = res.email;
+        authMsg.textContent = "Sign up successful! Please log in to continue.";
         authMsg.className = "geden-auth-msg ok";
+        setAuthMode("login", true);
       } catch (err) {
         authMsg.textContent = err.message || "Could not create account.";
         authMsg.className = "geden-auth-msg error";
       }
     });
 
-    let currentDpUrl = "";
+    // 5. Profile Building: Email & Phone Verification
+    document.getElementById("sendEmailVerifyBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("emailVerifyMsg");
+      try {
+        await sendProfileVerificationEmail();
+        msg.textContent = "Verification email sent! Check your inbox and spam folder.";
+      } catch (err) {
+        msg.textContent = err.message || "Could not send verification email.";
+      }
+    });
+
+    document.getElementById("checkEmailVerifyBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("emailVerifyMsg");
+      const user = await refreshCurrentUser();
+      if (!user) return;
+      setPill(emailStatusPill, user.emailVerified);
+      msg.textContent = user.emailVerified ? "Email verified!" : "Not verified yet — click the link in your email first.";
+    });
+
+    document.getElementById("sendSmsOtpBtn").addEventListener("click", () => {
+      const phone = document.getElementById("profilePhone").value.trim();
+      const msg = document.getElementById("phoneVerifyMsg");
+      if (!phone || phone.length < 9) {
+        msg.textContent = "Enter a valid mobile number first.";
+        return;
+      }
+      devSmsCode = String(Math.floor(100000 + Math.random() * 900000));
+      msg.textContent = "OTP sent (demo code: " + devSmsCode + "). Enter it above and tap Verify.";
+    });
+
+    document.getElementById("verifySmsOtpBtn").addEventListener("click", async () => {
+      const code = document.getElementById("smsOtpCode").value.trim();
+      const phone = document.getElementById("profilePhone").value.trim();
+      const msg = document.getElementById("phoneVerifyMsg");
+      if (!devSmsCode || code !== devSmsCode) {
+        msg.textContent = "Invalid OTP code.";
+        return;
+      }
+      setPill(phoneStatusPill, true);
+      msg.textContent = "Mobile number verified!";
+      if (activeUser?.uid) {
+        await updateUserProfile(activeUser.uid, { phone, phoneVerified: true });
+      }
+    });
+
+    // 6. Profile Building: DP Upload + Bio + Save
     function bindDp(id) {
       document.getElementById(id).addEventListener("change", (e) => {
         const file = e.target.files?.[0];
@@ -1300,6 +1479,7 @@
       const updates = {
         phone: document.getElementById("profilePhone").value.trim(),
         bio: document.getElementById("profileBio").value.trim(),
+        attributes: selectedAttrs,
       };
       if (currentDpUrl) updates.dpDataUrl = currentDpUrl;
       await updateUserProfile(activeUser.uid, updates);
@@ -1307,8 +1487,9 @@
       setTimeout(() => { document.getElementById("profileSaveMsg").textContent = ""; }, 2000);
     });
 
+    // 7. Messages & Requests
     const demoRequests = [
-      { id: "r1", username: "member_01", dp: "images/pexels-vinicius-quaresma-511530024-32439850.jpg", status: "pending" }
+      { id: "r1", username: "member_01", dp: DEFAULT_AVATAR, status: "pending" }
     ];
 
     function renderRequests() {
@@ -1366,6 +1547,7 @@
       log.scrollTop = log.scrollHeight;
     });
 
+    // 8. Restore Session & Profile Data
     watchAuth(async (user) => {
       if (!user) {
         applySession(null);
@@ -1387,11 +1569,20 @@
         username: adminAccount ? "admin" : (data.username || user.email.split("@")[0]),
         role: adminAccount ? "admin" : "user",
       });
+
       if (data.phone) document.getElementById("profilePhone").value = data.phone;
+      setPill(phoneStatusPill, !!data.phoneVerified);
       if (data.bio) document.getElementById("profileBio").value = data.bio;
+      if (Array.isArray(data.attributes)) {
+        selectedAttrs = [...data.attributes];
+        data.attributes.forEach((a) => { if (!allAttrs.includes(a)) allAttrs.push(a); });
+        renderAttributes();
+      }
       if (data.dpDataUrl) {
         currentDpUrl = data.dpDataUrl;
         document.getElementById("dpPreview").src = data.dpDataUrl;
+      } else {
+        document.getElementById("dpPreview").src = DEFAULT_AVATAR;
       }
     });
 
