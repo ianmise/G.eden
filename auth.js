@@ -1,4 +1,4 @@
-// auth.js — Firebase project (g-eden-89cb8) with locked admin & privacy helpers
+// auth.js — Firebase project (g-eden-89cb8) with two-way requests & per-person threads
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   getAuth,
@@ -15,12 +15,14 @@ import {
   getDoc,
   setDoc,
   addDoc,
+  updateDoc,
   collection,
   query,
   where,
   orderBy,
   limit,
   getDocs,
+  onSnapshot,
   writeBatch,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -39,13 +41,19 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 
 export const ADMIN_EMAIL = "ianmisee@gmail.com";
-// Optional webhook (e.g. Formspree / Cloud Function) to email ADMIN_EMAIL on admin login.
 export const ADMIN_ALERT_WEBHOOK_URL = "";
 
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,128}$/;
 
 export function isAdminEmail(email) {
   return (email || "").trim().toLowerCase() === ADMIN_EMAIL;
+}
+
+// Deterministic thread ID so two people always share ONE unique, sacred thread
+export function buildThreadId(userA, userB) {
+  const a = (userA || "").trim().toLowerCase();
+  const b = (userB || "").trim().toLowerCase();
+  return [a, b].sort().join("__");
 }
 
 export function validateSignupInput({ email, username, password, confirmPassword }) {
@@ -84,9 +92,7 @@ export async function notifyAdminLogin(userEmail) {
         timestamp: new Date().toISOString(),
       }),
     });
-  } catch {
-    // Non-blocking alert failure
-  }
+  } catch {}
 }
 
 function friendlyAuthError(err, fallback) {
@@ -141,9 +147,7 @@ export async function signupAccount({ email, username, password, confirmPassword
       createdAt: serverTimestamp(),
     });
     await batch.commit();
-  } catch {
-    // Account still exists in Auth; profile will be created on first save
-  }
+  } catch {}
 
   await signOut(auth);
   return { email: check.email, username: finalUsername };
@@ -172,9 +176,7 @@ export async function loginUser({ email, password }) {
     throw new Error("This account has been blocked by administration.");
   }
 
-  if (adminAccount) {
-    await notifyAdminLogin(cred.user.email);
-  }
+  if (adminAccount) await notifyAdminLogin(cred.user.email);
 
   return {
     uid: cred.user.uid,
@@ -186,40 +188,93 @@ export async function loginUser({ email, password }) {
   };
 }
 
+// Two-way Requests: incoming + outgoing synced per username
 export async function sendMessageRequestByUsername({ fromUid, fromUsername, targetUsername, note }) {
+  const cleanFrom = (fromUsername || "member").trim().toLowerCase();
   const cleanTarget = (targetUsername || "").trim().toLowerCase();
   if (!fromUid) throw new Error("Please log in first.");
   if (!cleanTarget) throw new Error("Enter a username to send a request to.");
+  if (cleanFrom === cleanTarget) throw new Error("You cannot send a request to yourself.");
 
+  const threadId = buildThreadId(cleanFrom, cleanTarget);
   const ref = await addDoc(collection(db, "requests"), {
     fromUid,
-    fromUsername: fromUsername || "member",
+    fromUsername: cleanFrom,
     toUsername: cleanTarget,
+    threadId,
     note: (note || "").trim(),
     status: "pending",
     createdAt: serverTimestamp(),
   });
-  return ref.id;
+  return { id: ref.id, threadId };
 }
 
-export async function saveChatMessage({ threadId, senderUid, senderUsername, targetUsername, text }) {
+export async function respondToRequest(requestId, status) {
+  if (!requestId) throw new Error("Missing request ID.");
+  await updateDoc(doc(db, "requests", requestId), {
+    status,
+    respondedAt: serverTimestamp(),
+  });
+}
+
+export async function fetchMyRequests(myUsername) {
+  const clean = (myUsername || "").trim().toLowerCase();
+  if (!clean) return [];
+  const [incomingSnap, outgoingSnap] = await Promise.all([
+    getDocs(query(collection(db, "requests"), where("toUsername", "==", clean), limit(50))),
+    getDocs(query(collection(db, "requests"), where("fromUsername", "==", clean), limit(50))),
+  ]);
+  const incoming = incomingSnap.docs.map((d) => ({ id: d.id, direction: "incoming", ...d.data() }));
+  const outgoing = outgoingSnap.docs.map((d) => ({ id: d.id, direction: "outgoing", ...d.data() }));
+  return [...incoming, ...outgoing];
+}
+
+// Sacred per-person chat threads: threads/{threadId}/messages/{msgId}
+export async function sendThreadMessage({ threadId, senderUid, senderUsername, targetUsername, text }) {
   const cleanText = (text || "").trim();
-  if (!senderUid || !cleanText) return null;
-  const docRef = await addDoc(collection(db, "messages"), {
-    threadId: threadId || "general",
+  if (!threadId || !senderUid || !cleanText) return null;
+
+  const msgRef = await addDoc(collection(db, "threads", threadId, "messages"), {
     senderUid,
-    senderUsername: senderUsername || "member",
+    senderUsername: (senderUsername || "member").trim().toLowerCase(),
     targetUsername: (targetUsername || "").trim().toLowerCase(),
     text: cleanText,
     createdAt: serverTimestamp(),
   });
-  return { id: docRef.id, text: cleanText };
+
+  // Also mirror into flat messages collection for admin latest-5 overview
+  try {
+    await addDoc(collection(db, "messages"), {
+      threadId,
+      msgId: msgRef.id,
+      senderUid,
+      senderUsername: (senderUsername || "member").trim().toLowerCase(),
+      targetUsername: (targetUsername || "").trim().toLowerCase(),
+      text: cleanText,
+      createdAt: serverTimestamp(),
+    });
+  } catch {}
+
+  return { id: msgRef.id, text: cleanText };
 }
 
-export async function submitReportWithLatestMessages({ reporterUid, reporterUsername, reportedUsername, reason, messages }) {
+export function subscribeToThread(threadId, callback) {
+  if (!threadId) return () => {};
+  const q = query(
+    collection(db, "threads", threadId, "messages"),
+    orderBy("createdAt", "asc"),
+    limit(100)
+  );
+  return onSnapshot(q, (snap) => {
+    const msgs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    callback(msgs);
+  });
+}
+
+export async function submitReportWithLatestMessages({ reporterUid, reporterUsername, reportedUsername, threadId, reason, messages }) {
   const latestFive = (messages || []).slice(-5).map((m, i) => ({
     msgId: m.id || `msg_${i + 1}`,
-    sender: m.sender || "user",
+    sender: m.senderUsername || m.sender || "user",
     text: m.text || "",
   }));
 
@@ -227,6 +282,7 @@ export async function submitReportWithLatestMessages({ reporterUid, reporterUser
     reporterUid,
     reporterUsername: reporterUsername || "user",
     reportedUsername: (reportedUsername || "member_01").trim().toLowerCase(),
+    threadId: threadId || "",
     reason: (reason || "Reported for review").trim(),
     forwardedMessages: latestFive,
     status: "open",
@@ -240,7 +296,6 @@ export async function fetchPublicProfiles() {
   return snap.docs.map((d) => {
     const raw = d.data() || {};
     const p = raw.privacy || {};
-    // Hard-lock email & password out of public profiles
     return {
       uid: d.id,
       username: raw.username || "member",
