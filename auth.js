@@ -1,4 +1,4 @@
-// auth.js — Connected to real Firebase project (g-eden-89cb8)
+// auth.js — Firebase project (g-eden-89cb8) with locked admin & privacy helpers
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   getAuth,
@@ -39,7 +39,7 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 
 export const ADMIN_EMAIL = "ianmisee@gmail.com";
-// Optional: set a Formspree / Cloud Function endpoint to email ADMIN_EMAIL on admin sign-in.
+// Optional webhook (e.g. Formspree / Cloud Function) to email ADMIN_EMAIL on admin login.
 export const ADMIN_ALERT_WEBHOOK_URL = "";
 
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,128}$/;
@@ -61,7 +61,7 @@ export function validateSignupInput({ email, username, password, confirmPassword
   if (!PASSWORD_REGEX.test(password || "")) {
     return {
       ok: false,
-      error: "Password must be 6–128 characters with uppercase, lowercase, and a number (any symbols allowed)."
+      error: "Password must be 6–128 chars with uppercase, lowercase, and a number (symbols allowed).",
     };
   }
   if (password !== confirmPassword) {
@@ -97,13 +97,9 @@ function friendlyAuthError(err, fallback) {
   if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
     return "Invalid email or password.";
   }
-  if (code === "permission-denied") {
-    return "Account created, but Firestore blocked saving your profile. Check your Firestore rules.";
-  }
   return err?.message || fallback;
 }
 
-// Creates Firebase Auth account, saves profile when permitted, signs out, and lets UI go straight to Log in.
 export async function signupAccount({ email, username, password, confirmPassword }) {
   const check = validateSignupInput({ email, username, password, confirmPassword });
   if (!check.ok) throw new Error(check.error);
@@ -111,7 +107,6 @@ export async function signupAccount({ email, username, password, confirmPassword
   const cred = await createUserWithEmailAndPassword(auth, check.email, password);
   const adminAccount = isAdminEmail(check.email);
   const finalUsername = adminAccount ? "admin" : check.username;
-  let profileSaved = true;
 
   try {
     const unameRef = doc(db, "usernames", finalUsername);
@@ -123,27 +118,35 @@ export async function signupAccount({ email, username, password, confirmPassword
     batch.set(doc(db, "users", cred.user.uid), {
       email: check.email,
       username: finalUsername,
+      displayName: finalUsername,
       role: adminAccount ? "admin" : "user",
       blocked: false,
+      gender: "unspecified",
+      lookingFor: ["love"],
       phone: "",
       phoneVerified: false,
       attributes: [],
+      likes: "",
+      dislikes: "",
       bio: "",
       dpDataUrl: "",
+      media: [],
+      privacy: {
+        showProfile: true,
+        showPhone: false,
+        showAttributes: true,
+        showBio: true,
+        showMedia: true,
+      },
       createdAt: serverTimestamp(),
     });
     await batch.commit();
   } catch {
-    profileSaved = false;
+    // Account still exists in Auth; profile will be created on first save
   }
 
   await signOut(auth);
-
-  return {
-    email: check.email,
-    username: finalUsername,
-    profileSaved,
-  };
+  return { email: check.email, username: finalUsername };
 }
 
 export async function loginUser({ email, password }) {
@@ -188,19 +191,10 @@ export async function sendMessageRequestByUsername({ fromUid, fromUsername, targ
   if (!fromUid) throw new Error("Please log in first.");
   if (!cleanTarget) throw new Error("Enter a username to send a request to.");
 
-  let targetUid = "";
-  try {
-    const snap = await getDoc(doc(db, "usernames", cleanTarget));
-    if (snap.exists()) targetUid = snap.data()?.uid || "";
-  } catch {
-    targetUid = "";
-  }
-
   const ref = await addDoc(collection(db, "requests"), {
     fromUid,
     fromUsername: fromUsername || "member",
     toUsername: cleanTarget,
-    toUid: targetUid,
     note: (note || "").trim(),
     status: "pending",
     createdAt: serverTimestamp(),
@@ -222,9 +216,9 @@ export async function saveChatMessage({ threadId, senderUid, senderUsername, tar
   return { id: docRef.id, text: cleanText };
 }
 
-export async function submitReportWithLatestMessages({ reporterUid, reporterUsername, reportedUid, reportedUsername, reason, messages }) {
-  const latestFive = (messages || []).slice(-5).map((m, idx) => ({
-    msgId: m.id || `msg_${idx + 1}`,
+export async function submitReportWithLatestMessages({ reporterUid, reporterUsername, reportedUsername, reason, messages }) {
+  const latestFive = (messages || []).slice(-5).map((m, i) => ({
+    msgId: m.id || `msg_${i + 1}`,
     sender: m.sender || "user",
     text: m.text || "",
   }));
@@ -232,7 +226,6 @@ export async function submitReportWithLatestMessages({ reporterUid, reporterUser
   const reportRef = await addDoc(collection(db, "reports"), {
     reporterUid,
     reporterUsername: reporterUsername || "user",
-    reportedUid: reportedUid || "",
     reportedUsername: (reportedUsername || "member_01").trim().toLowerCase(),
     reason: (reason || "Reported for review").trim(),
     forwardedMessages: latestFive,
@@ -242,17 +235,42 @@ export async function submitReportWithLatestMessages({ reporterUid, reporterUser
   return { id: reportRef.id, forwardedMessages: latestFive };
 }
 
+export async function fetchPublicProfiles() {
+  const snap = await getDocs(query(collection(db, "users"), limit(100)));
+  return snap.docs.map((d) => {
+    const raw = d.data() || {};
+    const p = raw.privacy || {};
+    // Hard-lock email & password out of public profiles
+    return {
+      uid: d.id,
+      username: raw.username || "member",
+      displayName: raw.displayName || raw.username || "member",
+      gender: raw.gender || "unspecified",
+      lookingFor: Array.isArray(raw.lookingFor) ? raw.lookingFor : [],
+      blocked: !!raw.blocked,
+      showProfile: p.showProfile !== false,
+      phone: p.showPhone === true ? (raw.phone || "") : "",
+      attributes: p.showAttributes !== false ? (raw.attributes || []) : [],
+      bio: p.showBio !== false ? (raw.bio || "") : "",
+      likes: p.showBio !== false ? (raw.likes || "") : "",
+      dislikes: p.showBio !== false ? (raw.dislikes || "") : "",
+      dpDataUrl: p.showMedia !== false ? (raw.dpDataUrl || "") : "",
+      media: p.showMedia !== false ? (raw.media || []) : [],
+    };
+  });
+}
+
 export async function fetchAdminModerationData() {
   const [reportsSnap, msgsSnap, usersSnap] = await Promise.all([
     getDocs(query(collection(db, "reports"), orderBy("createdAt", "desc"), limit(20))),
     getDocs(query(collection(db, "messages"), orderBy("createdAt", "desc"), limit(50))),
-    getDocs(query(collection(db, "users"), limit(50))),
+    getDocs(query(collection(db, "users"), limit(100))),
   ]);
-
-  const reports = reportsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-  const messages = msgsSnap.docs.map((d) => ({ id: d.id, ...d.data() })).reverse();
-  const users = usersSnap.docs.map((d) => ({ uid: d.id, ...d.data() }));
-  return { reports, messages, users };
+  return {
+    reports: reportsSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+    messages: msgsSnap.docs.map((d) => ({ id: d.id, ...d.data() })).reverse(),
+    users: usersSnap.docs.map((d) => ({ uid: d.id, ...d.data() })),
+  };
 }
 
 export async function setUserBlockedStatus(targetUid, blocked) {
@@ -295,8 +313,10 @@ export async function logoutUser() {
 
 export async function updateUserProfile(uid, updates) {
   if (!uid) throw new Error("Not signed in.");
-  const safeUpdates = { ...updates };
-  delete safeUpdates.role;
-  delete safeUpdates.blocked;
-  await setDoc(doc(db, "users", uid), safeUpdates, { merge: true });
+  const safe = { ...updates };
+  delete safe.role;
+  delete safe.blocked;
+  delete safe.email;
+  delete safe.password;
+  await setDoc(doc(db, "users", uid), safe, { merge: true });
 }
