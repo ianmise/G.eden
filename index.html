@@ -116,16 +116,39 @@
     .geden-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
     .geden-media-card { position: relative; border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.18); }
     .geden-media-card img, .geden-media-card video { width: 100%; height: 95px; object-fit: cover; display: block; }
-    .geden-chat-log { max-height: 170px; overflow-y: auto; background: rgba(0,0,0,0.28); border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 0.85rem; }
     .geden-member-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .geden-status-msg { font-size: 0.8rem; color: #6ee7b7; margin: 4px 0 8px; min-height: 16px; }
+
+    /* Sacred Per-Person Chat Bubbles: Sent = Blue, Received = Green */
+    .geden-chat-header {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 0.84rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .geden-chat-log {
+      max-height: 220px; overflow-y: auto; background: rgba(0,0,0,0.45);
+      border-radius: 14px; padding: 12px; margin-bottom: 8px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .geden-bubble {
+      max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4;
+      word-wrap: break-word;
+    }
+    .geden-bubble.sent {
+      align-self: flex-end; background: #1d4ed8; color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .geden-bubble.received {
+      align-self: flex-start; background: #065f46; color: #ecfdf5;
+      border-bottom-left-radius: 4px;
+    }
+    .geden-bubble-meta { font-size: 0.68rem; opacity: 0.85; display: block; margin-bottom: 2px; }
 
     .geden-footer-box { max-width: 540px; margin: 18px auto 0; padding: 18px 14px; border-radius: 18px; background: rgba(25,4,14,0.65); border: 1px solid rgba(255,255,255,0.2); text-align: center; }
     .geden-socials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .geden-social-link { padding: 9px; border-radius: 12px; background: rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 600; }
     .geden-social-link.full { grid-column: 1 / -1; }
 
-    /* Restored Full-Screen Disclaimers Modal */
     .geden-modal-overlay { position: fixed; inset: 0; z-index: 10001; background: rgba(15, 3, 10, 0.92); display: none; }
     .geden-modal-overlay.open { display: flex; }
     .geden-modal-box { width: 100vw; height: 100dvh; background: linear-gradient(180deg, #3b0724 0%, #16020c 100%); display: flex; flex-direction: column; }
@@ -233,7 +256,6 @@
         </div>
       </div>
 
-      <!-- Square Dashboard after log in -->
       <div class="geden-dashboard-wrap" id="dashboardWrap">
         <div class="geden-dash-shell">
           <aside class="geden-dash-sidebar" id="dashSidebar">
@@ -255,7 +277,6 @@
               </div>
             </div>
 
-            <!-- 1. Update my profile -->
             <div class="dash-view" id="view-update">
               <input id="profDisplayName" class="geden-input" placeholder="Display name / nickname" />
               <select id="profGender" class="geden-select">
@@ -268,13 +289,11 @@
                 <button type="button" class="geden-chip" data-intent="companionship">Companionship</button>
                 <button type="button" class="geden-chip" data-intent="friendship">Friendship</button>
               </div>
-
               <div class="geden-attr-grid" id="attrGrid"></div>
               <div style="display:flex;gap:6px;margin-bottom:8px;">
                 <input id="customAttrInput" class="geden-input" style="margin-bottom:0;" placeholder="Add another attribute..." />
                 <button type="button" class="geden-btn" id="addAttrBtn">+ Add</button>
               </div>
-
               <input id="profLikes" class="geden-input" placeholder="What I like" />
               <input id="profDislikes" class="geden-input" placeholder="What I don't like" />
               <textarea id="profBio" class="geden-textarea" rows="3" placeholder="What you want people to know about you..."></textarea>
@@ -291,18 +310,15 @@
                 <button type="button" class="geden-btn" id="checkEmailVerifyBtn">Refresh Email Status</button>
                 <span id="emailVerifyStatus" style="font-size:0.8rem;color:#ffd1dc;"></span>
               </div>
-
               <button type="button" class="geden-btn primary" id="saveProfileBtn">Save Profile</button>
               <span id="saveProfileMsg" style="margin-left:8px;font-size:0.82rem;color:#6ee7b7;"></span>
             </div>
 
-            <!-- 2. See my profile -->
             <div class="dash-view" id="view-preview" style="display:none;">
               <p style="font-size:0.78rem;color:#ffd1dc;">Public preview (email and password are always hidden):</p>
               <div id="myProfilePreview" class="geden-faq-item"></div>
             </div>
 
-            <!-- 3. Upload / Remove Photo / Video (10 MB max) -->
             <div class="dash-view" id="view-media" style="display:none;">
               <p style="font-size:0.82rem;color:#ffd1dc;">Photos &amp; videos (videos limited to 10 MB max).</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -313,16 +329,13 @@
               <div class="geden-media-grid" id="mediaGrid"></div>
             </div>
 
-            <!-- 4. FAQ -->
             <div class="dash-view" id="view-faq" style="display:none;"></div>
 
-            <!-- 5. Quote of the day & week -->
             <div class="dash-view" id="view-quotes" style="display:none;">
               <div class="geden-faq-item"><h5>Quote of the Day (rotates at 00:00)</h5><p id="dashQotd"></p></div>
               <div class="geden-faq-item"><h5>Quote of the Week</h5><p id="dashQotw"></p></div>
             </div>
 
-            <!-- 6. Messages + Search/Sort + Requests -->
             <div class="dash-view" id="view-messages" style="display:none;">
               <div class="geden-chip-row" id="searchIntentChips">
                 <button type="button" class="geden-chip active" data-filter="all">All Intents</button>
@@ -345,11 +358,16 @@
               <div style="display:flex;gap:6px;margin:10px 0 4px;">
                 <input id="reqUsernameInput" class="geden-input" style="margin-bottom:0;" placeholder="Send request to username..." />
                 <button type="button" class="geden-btn primary" id="sendReqBtn">Send Request</button>
+                <button type="button" class="geden-btn" id="refreshReqsBtn">Refresh</button>
               </div>
               <div class="geden-status-msg" id="reqStatusMsg"></div>
               <div id="requestsList"></div>
 
-              <div id="chatArea" style="display:none;margin-top:10px;">
+              <div id="chatArea" style="display:none;margin-top:12px;">
+                <div class="geden-chat-header">
+                  <span>Chat with <strong id="chatPartnerName">—</strong></span>
+                  <span style="font-size:0.74rem;color:#ffd1dc;">Thread: <code id="chatThreadLabel">—</code></span>
+                </div>
                 <div class="geden-chip-row" id="icebreakersRow"></div>
                 <div class="geden-status-msg" id="icebreakerStatusMsg"></div>
                 <div class="geden-chat-log" id="chatLog"></div>
@@ -362,7 +380,6 @@
               </div>
             </div>
 
-            <!-- 7. Admin Moderation (ianmisee@gmail.com only) -->
             <div class="dash-view" id="view-admin" style="display:none;">
               <button type="button" class="geden-btn" id="refreshAdminBtn">Refresh Queue</button>
               <div id="adminQueueBox" class="geden-faq-item" style="margin-top:8px;">Loading...</div>
@@ -391,34 +408,29 @@
     </section>
   </div>
 
-  <!-- Restored Full-Screen Disclaimers Modal -->
+  <!-- 15 Full Disclaimers Modal -->
   <div class="geden-modal-overlay" id="gedenDisclaimersModal" role="dialog" aria-modal="true" aria-labelledby="disclaimersHeading">
     <div class="geden-modal-box">
       <div class="geden-modal-header">
-        <h2 id="disclaimersHeading">g.eden Disclaimers</h2>
+        <h2 id="disclaimersHeading">g.eden Disclaimers (15)</h2>
         <button type="button" class="geden-modal-close" id="closeDisclaimersBtn" aria-label="Close disclaimers">&times;</button>
       </div>
       <div class="geden-modal-body">
-        <div class="geden-disclaimer-item">
-          <h4>1. Age &amp; Eligibility</h4>
-          <p>You must meet the legally required age of majority in your state or country to create an account or use g.eden.</p>
-        </div>
-        <div class="geden-disclaimer-item">
-          <h4>2. Privacy &amp; Consent</h4>
-          <p>Your email address and password are never displayed publicly. You control which optional details (profile visibility, phone number, attributes, bio, and media) are shown or hidden using the privacy toggles in your Dashboard.</p>
-        </div>
-        <div class="geden-disclaimer-item">
-          <h4>3. Safety &amp; Reporting</h4>
-          <p>Never send money or sensitive personal details to strangers. If someone behaves inappropriately, use the Report Account button in chat to forward up to the latest 5 messages and message IDs to our admin team for review.</p>
-        </div>
-        <div class="geden-disclaimer-item">
-          <h4>4. Media Guidelines</h4>
-          <p>Only upload respectful photos and videos that you own or have permission to share. Videos are limited to a maximum of 10 MB.</p>
-        </div>
-        <div class="geden-disclaimer-item">
-          <h4>5. One Email Per Account</h4>
-          <p>Only one email address is permitted per account. Duplicate or abusive accounts may be blocked without prior notice.</p>
-        </div>
+        <div class="geden-disclaimer-item"><h4>1. Age &amp; Eligibility</h4><p>You must meet the legally required age of majority in your country or jurisdiction to register or interact on g.eden.</p></div>
+        <div class="geden-disclaimer-item"><h4>2. No Guarantees of Matches or Outcomes</h4><p>g.eden does not guarantee romantic matches, replies, compatibility, or offline relationships.</p></div>
+        <div class="geden-disclaimer-item"><h4>3. User-Generated Content</h4><p>Members are solely responsible for the accuracy, legality, and truthfulness of their profiles, photos, videos, and messages.</p></div>
+        <div class="geden-disclaimer-item"><h4>4. No Background Checks</h4><p>g.eden does not perform criminal, identity, or relationship-status background checks unless explicitly stated as a separate verification badge.</p></div>
+        <div class="geden-disclaimer-item"><h4>5. Privacy &amp; Consent Controls</h4><p>Passwords and email addresses are never exposed publicly. Optional fields follow your Show/Hide toggles, though no online platform can guarantee total immunity from screenshots or leaks.</p></div>
+        <div class="geden-disclaimer-item"><h4>6. Intellectual Property &amp; Media Rights</h4><p>Only upload photos and videos you own or have permission to share. By uploading, you grant limited display rights so the platform can show your profile as configured.</p></div>
+        <div class="geden-disclaimer-item"><h4>7. Prohibited &amp; Harmful Conduct</h4><p>Harassment, hate speech, impersonation, non-consensual sharing, scams, and illegal activity are strictly forbidden and may lead to immediate account removal.</p></div>
+        <div class="geden-disclaimer-item"><h4>8. Financial &amp; Off-Platform Safety</h4><p>Never send money, gift cards, OTP codes, or banking details to anyone met online. Offline meetups are arranged at each member's own risk.</p></div>
+        <div class="geden-disclaimer-item"><h4>9. Moderation &amp; Reporting</h4><p>Reports may forward up to the latest 5 message IDs and excerpts for admin review. Accounts violating policies may be suspended or blocked.</p></div>
+        <div class="geden-disclaimer-item"><h4>10. Service Availability</h4><p>Static/web hosting may experience downtime, maintenance, or delays outside real-time availability guarantees.</p></div>
+        <div class="geden-disclaimer-item"><h4>11. Third-Party Services</h4><p>Authentication, database, email, and social links rely on external providers governed by their own terms and uptime.</p></div>
+        <div class="geden-disclaimer-item"><h4>12. No Professional Advice</h4><p>Nothing on g.eden constitutes legal, financial, medical, or psychological counseling.</p></div>
+        <div class="geden-disclaimer-item"><h4>13. Account Security</h4><p>Safeguard your credentials and report unauthorized access promptly. Password resets require access to your registered email address.</p></div>
+        <div class="geden-disclaimer-item"><h4>14. Changes to Terms &amp; Features</h4><p>Features, themes, upload limits (including the 10 MB video cap), and policies may be updated periodically.</p></div>
+        <div class="geden-disclaimer-item"><h4>15. Limitation of Liability</h4><p>To the fullest extent permitted by applicable law, platform operators are not liable for indirect damages or disputes arising between members.</p></div>
       </div>
     </div>
   </div>
@@ -438,7 +450,7 @@
         </div>
         <div id="authConfirmWrap" style="display:none;">
           <input id="authConfirm" class="geden-input" type="password" placeholder="Confirm password" />
-          <label style="display:flex;gap:8px;font-size:0.78rem;margin-bottom:10px;"><input type="checkbox" id="authAgeCheck" /> I confirm I am of legal age and accept g.eden Disclaimers.</label>
+          <label style="display:flex;gap:8px;font-size:0.78rem;margin-bottom:10px;"><input type="checkbox" id="authAgeCheck" /> I confirm I am of legal age and accept all 15 g.eden Disclaimers.</label>
         </div>
         <button type="submit" class="geden-btn primary" style="width:100%;" id="authSubmitBtn">Log in</button>
         <div class="geden-auth-msg" id="authMsg"></div>
@@ -450,14 +462,15 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js?v=8"></script>
+  <script type="module" src="./auth.js?v=9"></script>
   <script type="module">
     import {
       signupAccount, loginUser, logoutUser, watchAuth, updateUserProfile,
       isAdminEmail, notifyAdminLogin, sendProfileVerificationEmail, refreshCurrentUser,
-      sendMessageRequestByUsername, saveChatMessage, submitReportWithLatestMessages,
+      buildThreadId, sendMessageRequestByUsername, respondToRequest, fetchMyRequests,
+      sendThreadMessage, subscribeToThread, submitReportWithLatestMessages,
       fetchPublicProfiles, fetchAdminModerationData, setUserBlockedStatus, findUserByUsername, db,
-    } from "./auth.js?v=8";
+    } from "./auth.js?v=9";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
@@ -497,17 +510,12 @@
     }
     applyTwoHourTheme();
 
-    // Quotes rotation (00:00 daily + weekly) — visible on both main page & dashboard
     async function loadQuotes() {
       let daily = ["Real love feels like coming home after a long journey, where silence is still enough."];
       let weekly = ["This week, let consistency speak louder than promises."];
       try {
         const res = await fetch("./quotes.json");
-        if (res.ok) {
-          const j = await res.json();
-          if (j.daily?.length) daily = j.daily;
-          if (j.weekly?.length) weekly = j.weekly;
-        }
+        if (res.ok) { const j = await res.json(); if (j.daily?.length) daily = j.daily; if (j.weekly?.length) weekly = j.weekly; }
       } catch {}
       const dayIdx = Math.floor(Date.now() / 86400000) % daily.length;
       const weekIdx = Math.floor(Date.now() / 604800000) % weekly.length;
@@ -518,7 +526,6 @@
     }
     loadQuotes();
 
-    // Belt + Hearts + Full-Screen Disclaimers Modal
     const beltTrack = document.getElementById("beltTrack");
     const pauseBeltBtn = document.getElementById("pauseBeltBtn");
     pauseBeltBtn.addEventListener("click", () => {
@@ -539,11 +546,7 @@
     document.querySelectorAll(".geden-heart-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
-        if (tab === "disclaimers") {
-          disclaimersModal.classList.add("open");
-          document.body.style.overflow = "hidden";
-          return;
-        }
+        if (tab === "disclaimers") { disclaimersModal.classList.add("open"); document.body.style.overflow = "hidden"; return; }
         document.querySelectorAll(".geden-heart-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const [title, text] = tabCopy[tab];
@@ -552,10 +555,8 @@
       });
     });
 
-    // FAQs
     document.getElementById("view-faq").innerHTML = FAQS.map(([q, a]) => `<div class="geden-faq-item"><h5>${q}</h5><p>${a}</p></div>`).join("");
 
-    // Dashboard Menu
     const sidebar = document.getElementById("dashSidebar");
     document.getElementById("hamburgerBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
     document.querySelectorAll(".geden-dash-nav-btn").forEach((btn) => {
@@ -568,12 +569,11 @@
         document.getElementById("dashTitle").textContent = btn.textContent.replace("❤️ ", "");
         sidebar.classList.remove("open");
         if (v === "preview") renderMyPreview();
-        if (v === "messages") runSearch();
+        if (v === "messages") { runSearch(); loadRequests(); }
         if (v === "admin") loadAdmin();
       });
     });
 
-    // Auth Modal
     const authModal = document.getElementById("authModal");
     let authMode = "login";
     function setAuthMode(mode, keepMsg = false) {
@@ -597,7 +597,6 @@
       inp.type = inp.type === "password" ? "text" : "password";
     });
 
-    // State
     let activeUser = null;
     let notifiedUid = null;
     let allAttrs = [...SUGGESTED_ATTRS];
@@ -605,8 +604,11 @@
     let selectedIntents = ["love"];
     let searchIntentFilter = "all";
     let userMedia = [];
-    let chatMessages = [];
-    let chatPartner = "member_01";
+    let activeThreadId = null;
+    let activeChatPartner = "";
+    let currentThreadMessages = [];
+    let unsubscribeThread = null;
+    let localThreads = {};
 
     function renderAttrs() {
       const g = document.getElementById("attrGrid");
@@ -714,7 +716,6 @@
       setTimeout(() => (document.getElementById("saveProfileMsg").textContent = ""), 2000);
     });
 
-    // Time-aware icebreakers — fill input + focus + confirm
     const hr = new Date().getHours();
     const starters = hr < 12
       ? ["Good morning! How are you?", "What are you looking forward to today?"]
@@ -724,19 +725,15 @@
     const iceRow = document.getElementById("icebreakersRow");
     starters.forEach((s) => {
       const b = document.createElement("button");
-      b.type = "button";
-      b.className = "geden-chip";
-      b.textContent = s;
+      b.type = "button"; b.className = "geden-chip"; b.textContent = s;
       b.addEventListener("click", () => {
         const inp = document.getElementById("chatInput");
-        inp.value = s;
-        inp.focus();
+        inp.value = s; inp.focus();
         document.getElementById("icebreakerStatusMsg").textContent = `Ready to send: "${s}"`;
       });
       iceRow.appendChild(b);
     });
 
-    // Search intent chips (All / Love / Companionship / Friendship)
     document.querySelectorAll("#searchIntentChips .geden-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         document.querySelectorAll("#searchIntentChips .geden-chip").forEach((c) => c.classList.remove("active"));
@@ -746,11 +743,10 @@
       });
     });
 
-    // Search with graceful fallback if Firestore users listing is blocked
     const FALLBACK_PROFILES = [
       { username: "member_01", gender: "woman", lookingFor: ["love", "companionship"], attributes: ["Kind", "Honest"], showProfile: true, blocked: false },
-      { username: "alex_254", gender: "man", lookingFor: ["love", "friendship"], attributes: ["Loyal", "Ambitious"], showProfile: true, blocked: false },
-      { username: "neema_k", gender: "woman", lookingFor: ["friendship", "companionship"], attributes: ["Good listener", "Romantic"], showProfile: true, blocked: false },
+      { username: "nehema", gender: "woman", lookingFor: ["friendship", "companionship"], attributes: ["Good listener", "Romantic"], showProfile: true, blocked: false },
+      { username: "duncan", gender: "man", lookingFor: ["love", "friendship"], attributes: ["Loyal", "Ambitious"], showProfile: true, blocked: false },
     ];
 
     async function runSearch() {
@@ -764,8 +760,7 @@
         profiles = await fetchPublicProfiles();
         if (!profiles.length) { profiles = FALLBACK_PROFILES; usedFallback = true; }
       } catch {
-        profiles = FALLBACK_PROFILES;
-        usedFallback = true;
+        profiles = FALLBACK_PROFILES; usedFallback = true;
       }
 
       const matches = profiles.filter((p) => {
@@ -788,9 +783,7 @@
         row.className = "geden-member-card";
         row.innerHTML = `<div><strong>@${p.username}</strong> <small>(${p.gender || "open"} · ${(p.lookingFor || []).join(", ") || "open"})</small></div>`;
         const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "geden-btn primary";
-        btn.textContent = "Send Request";
+        btn.type = "button"; btn.className = "geden-btn primary"; btn.textContent = "Send Request";
         btn.onclick = () => sendRequestToUser(p.username, btn);
         row.appendChild(btn);
         box.appendChild(row);
@@ -800,37 +793,102 @@
     document.getElementById("genderFilter").addEventListener("change", runSearch);
     document.getElementById("searchInput").addEventListener("keyup", (e) => { if (e.key === "Enter") runSearch(); });
 
-    const reqs = [{ id: "r1", username: "member_01", status: "pending", outbound: false }];
+    // Render Blue (sent) vs Green (received) bubbles inside a sacred thread
+    function renderThreadMessages(msgs) {
+      currentThreadMessages = msgs || [];
+      const log = document.getElementById("chatLog");
+      const myUname = (activeUser?.username || "").toLowerCase();
+      if (!currentThreadMessages.length) {
+        log.innerHTML = `<div style="font-size:0.8rem;color:#ffd1dc;text-align:center;">No messages with @${activeChatPartner} yet. Say hi!</div>`;
+        return;
+      }
+      log.innerHTML = currentThreadMessages.map((m) => {
+        const isMine = (m.senderUsername || "").toLowerCase() === myUname || m.senderUid === activeUser?.uid;
+        const cls = isMine ? "sent" : "received";
+        const label = isMine ? "You" : `@${m.senderUsername || activeChatPartner}`;
+        return `<div class="geden-bubble ${cls}"><span class="geden-bubble-meta">${label} · [${m.id || "msg"}]</span>${m.text}</div>`;
+      }).join("");
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function openChatWith(partnerUsername, threadId) {
+      if (unsubscribeThread) { unsubscribeThread(); unsubscribeThread = null; }
+      activeChatPartner = (partnerUsername || "").toLowerCase();
+      activeThreadId = threadId || buildThreadId(activeUser?.username || "me", activeChatPartner);
+      document.getElementById("chatPartnerName").textContent = `@${activeChatPartner}`;
+      document.getElementById("chatThreadLabel").textContent = activeThreadId;
+      document.getElementById("chatArea").style.display = "block";
+
+      // Load local fallback history first
+      renderThreadMessages(localThreads[activeThreadId] || []);
+
+      // Live Firestore subscription for this exact pair only
+      try {
+        unsubscribeThread = subscribeToThread(activeThreadId, (msgs) => {
+          localThreads[activeThreadId] = msgs;
+          renderThreadMessages(msgs);
+        });
+      } catch {}
+    }
+
+    let reqs = [
+      { id: "demo_1", fromUsername: "member_01", toUsername: "", direction: "incoming", status: "pending" }
+    ];
+
     function renderReqs() {
       const wrap = document.getElementById("requestsList");
       wrap.innerHTML = "";
       reqs.forEach((r) => {
+        const other = r.direction === "incoming" ? r.fromUsername : r.toUsername;
         const row = document.createElement("div");
         row.className = "geden-member-card";
-        const label = r.outbound && r.status === "pending" ? "Waiting for response" : r.status;
-        row.innerHTML = `<span><strong>@${r.username}</strong> — ${label}</span>`;
-        if (r.status === "pending" && !r.outbound) {
-          const acc = document.createElement("button"); acc.type = "button"; acc.className = "geden-btn primary"; acc.textContent = "Accept";
-          acc.onclick = () => { r.status = "accepted"; chatPartner = r.username; document.getElementById("chatArea").style.display = "block"; renderReqs(); };
-          const dec = document.createElement("button"); dec.type = "button"; dec.className = "geden-btn"; dec.textContent = "Decline";
-          dec.onclick = () => { r.status = "declined"; renderReqs(); };
+        const statusText = r.direction === "outgoing" && r.status === "pending" ? "Waiting for response" : r.status;
+        row.innerHTML = `<span><strong>@${other}</strong> (${r.direction}) — ${statusText}</span>`;
+
+        if (r.status === "pending" && r.direction === "incoming") {
+          const acc = document.createElement("button");
+          acc.type = "button"; acc.className = "geden-btn primary"; acc.textContent = "Accept";
+          acc.onclick = async () => {
+            r.status = "accepted";
+            try { await respondToRequest(r.id, "accepted"); } catch {}
+            openChatWith(other, r.threadId);
+            renderReqs();
+          };
+          const dec = document.createElement("button");
+          dec.type = "button"; dec.className = "geden-btn"; dec.textContent = "Decline";
+          dec.onclick = async () => {
+            r.status = "declined";
+            try { await respondToRequest(r.id, "declined"); } catch {}
+            renderReqs();
+          };
           row.append(acc, dec);
         } else if (r.status === "accepted") {
-          const ch = document.createElement("button"); ch.type = "button"; ch.className = "geden-btn primary"; ch.textContent = "Chat";
-          ch.onclick = () => { chatPartner = r.username; document.getElementById("chatArea").style.display = "block"; };
+          const ch = document.createElement("button");
+          ch.type = "button"; ch.className = "geden-btn primary"; ch.textContent = `Chat with @${other}`;
+          ch.onclick = () => openChatWith(other, r.threadId);
           row.appendChild(ch);
         }
         wrap.appendChild(row);
       });
     }
-    renderReqs();
+
+    async function loadRequests() {
+      if (!activeUser?.username) { renderReqs(); return; }
+      try {
+        const remote = await fetchMyRequests(activeUser.username);
+        if (remote.length) reqs = remote;
+      } catch {}
+      renderReqs();
+    }
+    document.getElementById("refreshReqsBtn").addEventListener("click", loadRequests);
 
     async function sendRequestToUser(target, btnEl = null) {
       const clean = (target || "").trim().toLowerCase();
       const status = document.getElementById("reqStatusMsg");
       if (!clean) { status.textContent = "Enter a username first."; return; }
+      const threadId = buildThreadId(activeUser?.username || "me", clean);
       if (btnEl) { btnEl.textContent = "Request sent"; btnEl.disabled = true; }
-      reqs.unshift({ id: "req_" + Date.now(), username: clean, status: "pending", outbound: true });
+      reqs.unshift({ id: "req_" + Date.now(), fromUsername: activeUser?.username || "me", toUsername: clean, threadId, direction: "outgoing", status: "pending" });
       renderReqs();
       status.textContent = `Request sent successfully to @${clean}. Waiting for response.`;
       if (activeUser?.uid) {
@@ -849,23 +907,31 @@
     document.getElementById("sendChatBtn").addEventListener("click", async () => {
       const inp = document.getElementById("chatInput");
       const text = inp.value.trim();
-      if (!text) return;
-      let msgId = "msg_" + (chatMessages.length + 1);
-      if (activeUser?.uid) {
-        try {
-          const saved = await saveChatMessage({ threadId: chatPartner, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: chatPartner, text });
-          if (saved?.id) msgId = saved.id;
-        } catch {}
-      }
-      chatMessages.push({ id: msgId, sender: activeUser?.username || "You", text });
+      if (!text || !activeThreadId) return;
+      const msgObj = { id: "local_" + Date.now(), senderUid: activeUser?.uid || "me", senderUsername: activeUser?.username || "me", text };
+      if (!localThreads[activeThreadId]) localThreads[activeThreadId] = [];
+      localThreads[activeThreadId].push(msgObj);
+      renderThreadMessages(localThreads[activeThreadId]);
       inp.value = "";
       document.getElementById("icebreakerStatusMsg").textContent = "";
-      document.getElementById("chatLog").innerHTML = chatMessages.map((m) => `<div><small>[${m.id}]</small> <strong>${m.sender}:</strong> ${m.text}</div>`).join("");
+
+      if (activeUser?.uid) {
+        try {
+          await sendThreadMessage({ threadId: activeThreadId, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: activeChatPartner, text });
+        } catch {}
+      }
     });
 
     document.getElementById("reportBtn").addEventListener("click", async () => {
       if (!activeUser?.uid) return;
-      const res = await submitReportWithLatestMessages({ reporterUid: activeUser.uid, reporterUsername: activeUser.username, reportedUsername: chatPartner, reason: "Reported from chat", messages: chatMessages });
+      const res = await submitReportWithLatestMessages({
+        reporterUid: activeUser.uid,
+        reporterUsername: activeUser.username,
+        reportedUsername: activeChatPartner,
+        threadId: activeThreadId,
+        reason: "Reported from chat",
+        messages: currentThreadMessages,
+      });
       document.getElementById("reportMsg").textContent = `Report ${res.id} sent with ${res.forwardedMessages.length} latest message(s).`;
     });
 
@@ -921,6 +987,7 @@
     watchAuth(async (user) => {
       if (!user) {
         activeUser = null; notifiedUid = null;
+        if (unsubscribeThread) { unsubscribeThread(); unsubscribeThread = null; }
         document.getElementById("guestNav").style.display = "flex";
         document.getElementById("userNav").classList.remove("show");
         document.getElementById("dashboardWrap").classList.remove("open");
@@ -959,6 +1026,7 @@
       document.getElementById("privShowPhone").checked = p.showPhone === true;
       document.getElementById("emailVerifyStatus").textContent = user.emailVerified ? "Verified" : "Not verified";
       runSearch();
+      loadRequests();
     });
   </script>
 </body>
