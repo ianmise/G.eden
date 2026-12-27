@@ -6,25 +6,11 @@
   <title>g.eden — Find your person</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#10084;&#65039;</text></svg>" />
   <style>
-    :root {
-      --top-bg: linear-gradient(135deg, #ff7597, #ff2e63, #ff9ebb);
-      --bottom-bg: linear-gradient(160deg, #9b0c2e, #59051d, #3b0724);
-      --card-pad: 20px;
-    }
+    :root { --top-bg: linear-gradient(135deg, #ff7597, #ff2e63, #ff9ebb); --bottom-bg: linear-gradient(160deg, #9b0c2e, #59051d, #3b0724); --card-pad: 20px; }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #fff; min-height: 100dvh; background: var(--bottom-bg);
-    }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #fff; min-height: 100dvh; background: var(--bottom-bg); }
     .geden-page { min-height: 100dvh; display: flex; flex-direction: column; }
-
-    .geden-header {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 12px 14px; background: rgba(46, 5, 22, 0.85); backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,0.18);
-    }
+    .geden-header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: rgba(46, 5, 22, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.18); }
     .geden-brand { color: #fff; text-decoration: none; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
     .geden-nav-actions, .geden-user-badge { display: flex; align-items: center; gap: 8px; }
     .geden-user-badge { display: none; font-size: 0.85rem; font-weight: 600; }
@@ -32,7 +18,7 @@
 
     .geden-top-zone { background: var(--top-bg); padding-bottom: 18px; }
     .geden-belt-viewport { width: 100%; overflow: hidden; padding: 20px 0 10px; }
-    .geden-belt-track { display: flex; gap: 14px; width: max-content; animation: beltRTL 50s linear infinite; }
+    .geden-belt-track { display: flex; gap: 14px; width: max-content; animation: beltRTL 55s linear infinite; }
     .geden-belt-viewport:hover .geden-belt-track, .geden-belt-track.paused { animation-play-state: paused; }
     @keyframes beltRTL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .geden-slide { flex: 0 0 240px; height: 300px; border-radius: 20px; overflow: hidden; background: rgba(40,6,20,0.65); border: 1px solid rgba(255,255,255,0.25); }
@@ -43,15 +29,8 @@
     .geden-belt-controls { display: flex; justify-content: center; gap: 12px; padding: 10px 14px 0; flex-wrap: wrap; }
 
     .geden-bottom-zone { background: var(--bottom-bg); padding: 18px 14px 28px; flex: 1; }
-    .geden-info-box {
-      width: 100%; max-width: 540px; margin: 0 auto; padding: var(--card-pad);
-      border-radius: 22px; background: rgba(20, 4, 14, 0.56); border: 1px solid rgba(255,255,255,0.22);
-      text-align: center;
-    }
-    .geden-qotd-banner {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 14px; padding: 12px; margin-bottom: 12px; text-align: left;
-    }
+    .geden-info-box { width: 100%; max-width: 540px; margin: 0 auto; padding: var(--card-pad); border-radius: 22px; background: rgba(20, 4, 14, 0.56); border: 1px solid rgba(255,255,255,0.22); text-align: center; }
+    .geden-qotd-banner { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 12px; margin-bottom: 12px; text-align: left; }
     .geden-qotd-banner small { color: #ffd1dc; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; display: block; }
     .geden-qotd-banner p { margin: 4px 0 0; font-style: italic; font-size: 0.93rem; }
     .geden-qotw-divider { border: 0; border-top: 1px solid rgba(255,255,255,0.18); margin: 10px 0 8px; }
@@ -60,51 +39,28 @@
     .geden-heart-btn { background: none; border: none; cursor: pointer; display: flex; justify-content: center; }
     .geden-heart-shape { position: relative; width: 82px; height: 74px; display: flex; align-items: center; justify-content: center; }
     .geden-heart-shape svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .heart-pink { fill: #ff6b9d; }
-    .heart-red { fill: #e50914; }
-    .heart-purple { fill: #9b5de5; }
-    .heart-yellow { fill: #facc15; }
+    .heart-pink { fill: #ff6b9d; } .heart-red { fill: #e50914; } .heart-purple { fill: #9b5de5; } .heart-yellow { fill: #facc15; }
     .geden-heart-label { position: relative; z-index: 2; font-size: 0.72rem; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.75); }
     .geden-heart-btn[data-tab="disclaimers"] .geden-heart-label { color: #1d030e; text-shadow: none; }
-
     .geden-inline-panel { background: rgba(0,0,0,0.35); border-radius: 14px; padding: 14px; text-align: left; }
     .geden-inline-panel h3 { margin: 0 0 6px; color: #ffd1dc; }
     .geden-inline-panel p { margin: 0; line-height: 1.5; font-size: 0.92rem; }
 
-    .geden-dashboard-wrap { max-width: 780px; margin: 18px auto 0; display: none; }
+    .geden-dashboard-wrap { max-width: 920px; margin: 18px auto 0; display: none; }
     .geden-dashboard-wrap.open { display: block; }
-    .geden-dash-shell {
-      position: relative; min-height: 460px; border-radius: 22px; overflow: hidden;
-      background: rgba(20, 4, 14, 0.86); border: 1px solid rgba(255,117,151,0.38);
-      display: grid; grid-template-columns: 230px 1fr;
-    }
-    .geden-dash-sidebar {
-      background: rgba(45, 5, 24, 0.95); border-right: 1px solid rgba(255,255,255,0.14);
-      padding: 14px 10px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .geden-dash-nav-btn {
-      width: 100%; text-align: left; background: rgba(255,255,255,0.08); color: #fff;
-      border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px 12px;
-      font-size: 0.86rem; font-weight: 600; cursor: pointer;
-    }
+    .geden-dash-shell { position: relative; min-height: 520px; border-radius: 22px; overflow: hidden; background: rgba(20, 4, 14, 0.88); border: 1px solid rgba(255,117,151,0.38); display: grid; grid-template-columns: 235px 1fr; }
+    .geden-dash-sidebar { background: rgba(45, 5, 24, 0.95); border-right: 1px solid rgba(255,255,255,0.14); padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .geden-dash-nav-btn { width: 100%; text-align: left; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
     .geden-dash-nav-btn.active { background: linear-gradient(90deg, #ff1e42, #ff7597); border: none; }
     .geden-dash-main { padding: 18px 16px; }
     .geden-dash-topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .geden-hamburger { display: none; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 6px 10px; font-size: 1.1rem; cursor: pointer; }
-    @media (max-width: 680px) {
-      .geden-dash-shell { grid-template-columns: 1fr; }
-      .geden-hamburger { display: inline-block; }
-      .geden-dash-sidebar { display: none; }
-      .geden-dash-sidebar.open { display: flex; }
-    }
+    @media (max-width: 720px) { .geden-dash-shell { grid-template-columns: 1fr; } .geden-hamburger { display: inline-block; } .geden-dash-sidebar { display: none; } .geden-dash-sidebar.open { display: flex; } }
 
-    .geden-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 8px 14px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .geden-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 7px 13px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .geden-btn.primary { background: linear-gradient(90deg, #ff1e42, #ff7597); border: none; }
     .geden-btn.danger { background: rgba(229,9,20,0.45); border-color: #ff7597; }
-    .geden-input, .geden-textarea, .geden-select {
-      width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.1); color: #fff; font-size: 0.9rem; margin-bottom: 8px; outline: none;
-    }
+    .geden-input, .geden-textarea, .geden-select { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1); color: #fff; font-size: 0.9rem; margin-bottom: 8px; outline: none; }
     .geden-select option { background: #3b0724; color: #fff; }
     .geden-attr-grid, .geden-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .geden-chip { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 6px 11px; font-size: 0.78rem; cursor: pointer; }
@@ -119,30 +75,36 @@
     .geden-member-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .geden-status-msg { font-size: 0.8rem; color: #6ee7b7; margin: 4px 0 8px; min-height: 16px; }
 
-    /* Sacred Per-Person Chat Bubbles: Sent = Blue, Received = Green */
-    .geden-chat-header {
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 0.84rem;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-    }
-    .geden-chat-log {
-      max-height: 220px; overflow-y: auto; background: rgba(0,0,0,0.45);
-      border-radius: 14px; padding: 12px; margin-bottom: 8px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .geden-bubble {
-      max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4;
-      word-wrap: break-word;
-    }
-    .geden-bubble.sent {
-      align-self: flex-end; background: #1d4ed8; color: #ffffff;
-      border-bottom-right-radius: 4px;
-    }
-    .geden-bubble.received {
-      align-self: flex-start; background: #065f46; color: #ecfdf5;
-      border-bottom-left-radius: 4px;
-    }
+    /* Admin KPI Grid & Traffic Graph */
+    .admin-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .admin-kpi { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 10px 12px; }
+    .admin-kpi small { display: block; color: #ffd1dc; font-size: 0.72rem; }
+    .admin-kpi strong { font-size: 1.35rem; color: #fff; }
+    .admin-graph-box { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .admin-graph-box svg { width: 100%; height: 170px; display: block; }
+    .admin-inspector { background: rgba(0,0,0,0.4); border: 1px solid #ff9ebb; border-radius: 14px; padding: 12px; margin-top: 10px; }
+
+    .geden-chat-header { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .geden-chat-log { max-height: 240px; overflow-y: auto; background: rgba(0,0,0,0.45); border-radius: 14px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
+    .geden-bubble { max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4; word-wrap: break-word; }
+    .geden-bubble.sent { align-self: flex-end; background: #1d4ed8; color: #fff; border-bottom-right-radius: 4px; }
+    .geden-bubble.received { align-self: flex-start; background: #065f46; color: #ecfdf5; border-bottom-left-radius: 4px; }
     .geden-bubble-meta { font-size: 0.68rem; opacity: 0.85; display: block; margin-bottom: 2px; }
+    .geden-bubble audio { width: 100%; max-width: 240px; height: 32px; margin-top: 4px; }
+
+    .geden-cal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .geden-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 12px; }
+    .geden-cal-dow { text-align: center; font-size: 0.72rem; color: #ffd1dc; font-weight: 700; padding: 4px 0; }
+    .geden-cal-day { min-height: 54px; border-radius: 10px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 5px; text-align: left; color: #fff; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.78rem; }
+    .geden-cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .geden-cal-day.selected { border-color: #ff9ebb; background: rgba(255,46,99,0.32); }
+    .geden-cal-dot { font-size: 0.65rem; background: #10b981; color: #052e16; font-weight: 700; border-radius: 6px; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .geden-call-overlay { position: fixed; inset: 0; z-index: 10005; background: rgba(12, 2, 8, 0.94); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .geden-call-overlay.open { display: flex; }
+    .geden-call-card { width: 100%; max-width: 520px; background: #260616; border: 1px solid rgba(255,158,187,0.45); border-radius: 20px; padding: 18px; text-align: center; }
+    .geden-call-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .geden-call-videos video { width: 100%; height: 170px; object-fit: cover; border-radius: 12px; background: #000; }
 
     .geden-footer-box { max-width: 540px; margin: 18px auto 0; padding: 18px 14px; border-radius: 18px; background: rgba(25,4,14,0.65); border: 1px solid rgba(255,255,255,0.2); text-align: center; }
     .geden-socials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -186,10 +148,7 @@
     <section class="geden-top-zone">
       <div class="geden-belt-viewport">
         <div class="geden-belt-track" id="beltTrack">
-          <div class="geden-slide geden-about-card">
-            <h2>Where two <em>worlds</em> find the same sky.</h2>
-            <p>Meet for love, companionship, or friendship according to your preferences.</p>
-          </div>
+          <div class="geden-slide geden-about-card"><h2>Where two <em>worlds</em> find the same sky.</h2><p>Meet for love, companionship, or friendship according to your preferences.</p></div>
           <div class="geden-slide"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-tim-samuel-5845304.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-silverkblack-39219352.jpg" alt="" onerror="this.parentElement.remove()"></div>
@@ -201,11 +160,13 @@
           <div class="geden-slide"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-angela-roma-7479899.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide"><img src="images/pexels-studio-rocha-1298474155-32505095.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide"><img src="images/pexels-gasti50-31001422.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide"><img src="images/pexels-ezgibircan-18254205.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide"><img src="images/pexels-seljansalim-31559049.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide"><img src="images/pexels-ramon-rangel-661975902-34619766.jpg" alt="" onerror="this.parentElement.remove()"></div>
 
-          <div class="geden-slide geden-about-card" aria-hidden="true">
-            <h2>Where two <em>worlds</em> find the same sky.</h2>
-            <p>Meet for love, companionship, or friendship according to your preferences.</p>
-          </div>
+          <div class="geden-slide geden-about-card" aria-hidden="true"><h2>Where two <em>worlds</em> find the same sky.</h2><p>Meet for love, companionship, or friendship according to your preferences.</p></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-tim-samuel-5845304.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-silverkblack-39219352.jpg" alt="" onerror="this.parentElement.remove()"></div>
@@ -217,6 +178,11 @@
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-angela-roma-7479899.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-studio-rocha-1298474155-32505095.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-gasti50-31001422.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-ezgibircan-18254205.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-seljansalim-31559049.jpg" alt="" onerror="this.parentElement.remove()"></div>
+          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-ramon-rangel-661975902-34619766.jpg" alt="" onerror="this.parentElement.remove()"></div>
         </div>
       </div>
       <div class="geden-belt-controls">
@@ -236,18 +202,10 @@
         </div>
 
         <div class="geden-hearts-grid">
-          <button type="button" class="geden-heart-btn active" data-tab="vision">
-            <span class="geden-heart-shape"><svg viewBox="0 0 24 24"><path class="heart-pink" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="geden-heart-label">Vision</span></span>
-          </button>
-          <button type="button" class="geden-heart-btn" data-tab="mission">
-            <span class="geden-heart-shape"><svg viewBox="0 0 24 24"><path class="heart-red" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="geden-heart-label">Mission</span></span>
-          </button>
-          <button type="button" class="geden-heart-btn" data-tab="motto">
-            <span class="geden-heart-shape"><svg viewBox="0 0 24 24"><path class="heart-purple" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="geden-heart-label">Motto</span></span>
-          </button>
-          <button type="button" class="geden-heart-btn" data-tab="disclaimers">
-            <span class="geden-heart-shape"><svg viewBox="0 0 24 24"><path class="heart-yellow" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="geden-heart-label">Disclaimers</span></span>
-          </button>
+          <button type="button" class="geden-heart-btn active" data-tab="vision"><span class="geden-heart-shape"><svg viewBox="0 0 24 24"><path class="heart-pink" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="geden-heart-label">Vision</span></span></button>
+          <button type="button" class="geden-heart-btn" data-tab="mission"><span class="geden-heart-shape"><svg viewBox="0 0 24 24"><path class="heart-red" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="geden-heart-label">Mission</span></span></button>
+          <button type="button" class="geden-heart-btn" data-tab="motto"><span class="geden-heart-shape"><svg viewBox="0 0 24 24"><path class="heart-purple" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="geden-heart-label">Motto</span></span></button>
+          <button type="button" class="geden-heart-btn" data-tab="disclaimers"><span class="geden-heart-shape"><svg viewBox="0 0 24 24"><path class="heart-yellow" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="geden-heart-label">Disclaimers</span></span></button>
         </div>
 
         <div class="geden-inline-panel">
@@ -259,13 +217,19 @@
       <div class="geden-dashboard-wrap" id="dashboardWrap">
         <div class="geden-dash-shell">
           <aside class="geden-dash-sidebar" id="dashSidebar">
-            <button type="button" class="geden-dash-nav-btn active" data-view="update">Update my profile</button>
-            <button type="button" class="geden-dash-nav-btn" data-view="preview">See my profile</button>
-            <button type="button" class="geden-dash-nav-btn" data-view="media">Upload / Remove Photo / Video</button>
-            <button type="button" class="geden-dash-nav-btn" data-view="faq">&#10084;&#65039; FAQ</button>
-            <button type="button" class="geden-dash-nav-btn" data-view="quotes">Quote of the day &amp; week</button>
-            <button type="button" class="geden-dash-nav-btn" data-view="messages">Messages</button>
-            <button type="button" class="geden-dash-nav-btn" data-view="admin" id="adminNavBtn" style="display:none;">Admin Moderation</button>
+            <!-- Member nav -->
+            <button type="button" class="geden-dash-nav-btn member-nav active" data-view="update">Update my profile</button>
+            <button type="button" class="geden-dash-nav-btn member-nav" data-view="preview">See my profile</button>
+            <button type="button" class="geden-dash-nav-btn member-nav" data-view="media">Upload / Remove Photo / Video</button>
+            <button type="button" class="geden-dash-nav-btn member-nav" data-view="favorites">My Favorites</button>
+            <button type="button" class="geden-dash-nav-btn member-nav" data-view="confessions">Anonymous Confession Wall</button>
+            <button type="button" class="geden-dash-nav-btn member-nav" data-view="calendar">My Calendar / My Reminder</button>
+            <button type="button" class="geden-dash-nav-btn member-nav" data-view="messages">Messages &amp; Chats</button>
+            <button type="button" class="geden-dash-nav-btn member-nav" data-view="faq">&#10084;&#65039; FAQ</button>
+            <button type="button" class="geden-dash-nav-btn member-nav" data-view="quotes">Quote of the day &amp; week</button>
+            <!-- Admin-only oversight nav (no profile/matching) -->
+            <button type="button" class="geden-dash-nav-btn admin-nav" data-view="admin" style="display:none;">Admin Dashboard</button>
+            <button type="button" class="geden-dash-nav-btn admin-nav" data-view="confessions" style="display:none;">Confession Wall Oversight</button>
           </aside>
 
           <main class="geden-dash-main">
@@ -277,36 +241,28 @@
               </div>
             </div>
 
+            <!-- Member Views -->
             <div class="dash-view" id="view-update">
               <input id="profDisplayName" class="geden-input" placeholder="Display name / nickname" />
-              <select id="profGender" class="geden-select">
-                <option value="unspecified">Gender (optional)</option>
-                <option value="man">Man</option>
-                <option value="woman">Woman</option>
-              </select>
+              <select id="profGender" class="geden-select"><option value="unspecified">Gender (optional)</option><option value="man">Man</option><option value="woman">Woman</option></select>
               <div class="geden-chip-row" id="intentChips">
                 <button type="button" class="geden-chip active" data-intent="love">Love</button>
                 <button type="button" class="geden-chip" data-intent="companionship">Companionship</button>
                 <button type="button" class="geden-chip" data-intent="friendship">Friendship</button>
               </div>
               <div class="geden-attr-grid" id="attrGrid"></div>
-              <div style="display:flex;gap:6px;margin-bottom:8px;">
-                <input id="customAttrInput" class="geden-input" style="margin-bottom:0;" placeholder="Add another attribute..." />
-                <button type="button" class="geden-btn" id="addAttrBtn">+ Add</button>
-              </div>
+              <div style="display:flex;gap:6px;margin-bottom:8px;"><input id="customAttrInput" class="geden-input" style="margin-bottom:0;" placeholder="Add another attribute..." /><button type="button" class="geden-btn" id="addAttrBtn">+ Add</button></div>
               <input id="profLikes" class="geden-input" placeholder="What I like" />
               <input id="profDislikes" class="geden-input" placeholder="What I don't like" />
               <textarea id="profBio" class="geden-textarea" rows="3" placeholder="What you want people to know about you..."></textarea>
-
               <div class="geden-privacy-row"><span>Show my profile in search</span><input type="checkbox" id="privShowProfile" checked /></div>
               <div class="geden-privacy-row"><span>Show my attributes</span><input type="checkbox" id="privShowAttrs" checked /></div>
               <div class="geden-privacy-row"><span>Show my bio / likes / dislikes</span><input type="checkbox" id="privShowBio" checked /></div>
               <div class="geden-privacy-row"><span>Show my photos &amp; videos</span><input type="checkbox" id="privShowMedia" checked /></div>
               <div class="geden-privacy-row"><span>Show my phone number</span><input type="checkbox" id="privShowPhone" /></div>
-
               <input id="profPhone" class="geden-input" placeholder="Phone number e.g. +2547..." />
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-                <button type="button" class="geden-btn" id="sendEmailVerifyBtn">Verify Email</button>
+                <button type="button" class="geden-btn" id="sendEmailVerifyBtn">Verify / Resend Email Link</button>
                 <button type="button" class="geden-btn" id="checkEmailVerifyBtn">Refresh Email Status</button>
                 <span id="emailVerifyStatus" style="font-size:0.8rem;color:#ffd1dc;"></span>
               </div>
@@ -314,13 +270,8 @@
               <span id="saveProfileMsg" style="margin-left:8px;font-size:0.82rem;color:#6ee7b7;"></span>
             </div>
 
-            <div class="dash-view" id="view-preview" style="display:none;">
-              <p style="font-size:0.78rem;color:#ffd1dc;">Public preview (email and password are always hidden):</p>
-              <div id="myProfilePreview" class="geden-faq-item"></div>
-            </div>
-
+            <div class="dash-view" id="view-preview" style="display:none;"><div id="myProfilePreview" class="geden-faq-item"></div></div>
             <div class="dash-view" id="view-media" style="display:none;">
-              <p style="font-size:0.82rem;color:#ffd1dc;">Photos &amp; videos (videos limited to 10 MB max).</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <label class="geden-btn primary">Gallery<input type="file" id="mediaGalleryInput" accept="image/*,video/*" style="display:none;" /></label>
                 <label class="geden-btn">Camera<input type="file" id="mediaCameraInput" accept="image/*,video/*" capture="environment" style="display:none;" /></label>
@@ -328,12 +279,36 @@
               <p id="mediaStatus" style="font-size:0.8rem;color:#ff9ebb;"></p>
               <div class="geden-media-grid" id="mediaGrid"></div>
             </div>
+            <div class="dash-view" id="view-favorites" style="display:none;"><div id="favoritesList"></div></div>
 
-            <div class="dash-view" id="view-faq" style="display:none;"></div>
+            <div class="dash-view" id="view-confessions" style="display:none;">
+              <textarea id="confessionInput" class="geden-textarea" rows="3" placeholder="Share a confession or thought..."></textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                <label style="display:flex;gap:6px;align-items:center;font-size:0.84rem;"><input type="checkbox" id="confessionAnonCheck" checked /> Remain anonymous (Anonymous #1, #2...)</label>
+                <button type="button" class="geden-btn primary" id="postConfessionBtn">Post Confession</button>
+              </div>
+              <div class="geden-status-msg" id="confessionStatus"></div>
+              <div id="confessionsFeed"></div>
+            </div>
 
-            <div class="dash-view" id="view-quotes" style="display:none;">
-              <div class="geden-faq-item"><h5>Quote of the Day (rotates at 00:00)</h5><p id="dashQotd"></p></div>
-              <div class="geden-faq-item"><h5>Quote of the Week</h5><p id="dashQotw"></p></div>
+            <div class="dash-view" id="view-calendar" style="display:none;">
+              <div class="geden-cal-header">
+                <button type="button" class="geden-btn" id="calPrevBtn">&larr; Prev</button>
+                <strong id="calMonthLabel">January 2027</strong>
+                <button type="button" class="geden-btn" id="calNextBtn">Next &rarr;</button>
+              </div>
+              <div class="geden-cal-grid" id="calGrid"></div>
+              <div class="geden-faq-item">
+                <h5>Selected Date: <span id="calSelectedLabel">2027-01-01</span></h5>
+                <input id="calEventTitle" class="geden-input" placeholder="e.g. Meet Mr. Duncan" />
+                <input id="calEventNotes" class="geden-input" placeholder="Notes / time / location" />
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="geden-btn primary" id="saveCalEventBtn">Save Reminder</button>
+                  <button type="button" class="geden-btn" id="clearCalFormBtn">Clear</button>
+                </div>
+                <div class="geden-status-msg" id="calStatusMsg"></div>
+                <div id="calDayEvents" style="margin-top:8px;"></div>
+              </div>
             </div>
 
             <div class="dash-view" id="view-messages" style="display:none;">
@@ -345,49 +320,100 @@
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
                 <input id="searchInput" class="geden-input" style="margin-bottom:0;flex:1;min-width:140px;" placeholder="Search username, love, men..." />
-                <select id="genderFilter" class="geden-select" style="margin-bottom:0;width:auto;">
-                  <option value="all">All</option>
-                  <option value="man">Men</option>
-                  <option value="woman">Women</option>
-                </select>
+                <select id="genderFilter" class="geden-select" style="margin-bottom:0;width:auto;"><option value="all">All</option><option value="man">Men</option><option value="woman">Women</option></select>
                 <button type="button" class="geden-btn" id="searchBtn">Search</button>
               </div>
               <div class="geden-status-msg" id="searchStatusMsg"></div>
               <div id="searchResults"></div>
-
-              <div style="display:flex;gap:6px;margin:10px 0 4px;">
-                <input id="reqUsernameInput" class="geden-input" style="margin-bottom:0;" placeholder="Send request to username..." />
+              <div style="display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap;">
+                <input id="reqUsernameInput" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Send request to username..." />
                 <button type="button" class="geden-btn primary" id="sendReqBtn">Send Request</button>
                 <button type="button" class="geden-btn" id="refreshReqsBtn">Refresh</button>
               </div>
               <div class="geden-status-msg" id="reqStatusMsg"></div>
               <div id="requestsList"></div>
-
               <div id="chatArea" style="display:none;margin-top:12px;">
                 <div class="geden-chat-header">
-                  <span>Chat with <strong id="chatPartnerName">—</strong></span>
-                  <span style="font-size:0.74rem;color:#ffd1dc;">Thread: <code id="chatThreadLabel">—</code></span>
+                  <div><span>Chat with <strong id="chatPartnerName">—</strong></span><div style="font-size:0.72rem;color:#ffd1dc;">Thread: <code id="chatThreadLabel">—</code></div></div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="geden-btn" id="voiceCallBtn">Voice Call</button>
+                    <button type="button" class="geden-btn primary" id="videoCallBtn">Video Call</button>
+                  </div>
                 </div>
                 <div class="geden-chip-row" id="icebreakersRow"></div>
                 <div class="geden-status-msg" id="icebreakerStatusMsg"></div>
                 <div class="geden-chat-log" id="chatLog"></div>
-                <div style="display:flex;gap:6px;">
-                  <input id="chatInput" class="geden-input" style="margin-bottom:0;" placeholder="Write a message..." />
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input id="chatInput" class="geden-input" style="margin-bottom:0;flex:1;min-width:160px;" placeholder="Write a message..." />
                   <button type="button" class="geden-btn primary" id="sendChatBtn">Send</button>
+                  <button type="button" class="geden-btn" id="recordVoiceBtn">Record Voice Note</button>
+                </div>
+                <div id="voicePreviewBar" style="display:none;margin-top:6px;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <audio id="voicePreviewAudio" controls style="height:30px;"></audio>
+                  <button type="button" class="geden-btn primary" id="sendVoiceNoteBtn">Send Voice Note</button>
+                  <button type="button" class="geden-btn danger" id="cancelVoiceNoteBtn">Discard</button>
                 </div>
                 <button type="button" class="geden-btn danger" style="margin-top:8px;" id="reportBtn">Report Account (Forward Latest 5)</button>
                 <p id="reportMsg" style="font-size:0.78rem;color:#ffd1dc;"></p>
               </div>
             </div>
 
+            <div class="dash-view" id="view-faq" style="display:none;"></div>
+            <div class="dash-view" id="view-quotes" style="display:none;">
+              <div class="geden-faq-item"><h5>Quote of the Day</h5><p id="dashQotd"></p></div>
+              <div class="geden-faq-item"><h5>Quote of the Week</h5><p id="dashQotw"></p></div>
+            </div>
+
+            <!-- FULL ADMIN OVERSIGHT DASHBOARD -->
             <div class="dash-view" id="view-admin" style="display:none;">
-              <button type="button" class="geden-btn" id="refreshAdminBtn">Refresh Queue</button>
-              <div id="adminQueueBox" class="geden-faq-item" style="margin-top:8px;">Loading...</div>
-              <div style="display:flex;gap:6px;">
-                <input id="blockUnameInput" class="geden-input" style="margin-bottom:0;" placeholder="Username to block..." />
-                <button type="button" class="geden-btn danger" id="blockUnameBtn">Block</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <strong>Platform Oversight (Read-Only Admin Mode)</strong>
+                <button type="button" class="geden-btn primary" id="refreshAdminBtn">Refresh Telemetry</button>
               </div>
-              <p id="adminBlockMsg" style="font-size:0.8rem;color:#6ee7b7;"></p>
+
+              <div class="admin-kpi-grid">
+                <div class="admin-kpi"><small>Total Signups</small><strong id="kpiTotalSignups">0</strong></div>
+                <div class="admin-kpi"><small>Signups Today</small><strong id="kpiTodaySignups">0</strong></div>
+                <div class="admin-kpi"><small>Signups This Week</small><strong id="kpiWeekSignups">0</strong></div>
+                <div class="admin-kpi"><small>Men Signed Up</small><strong id="kpiMen">0</strong></div>
+                <div class="admin-kpi"><small>Women Signed Up</small><strong id="kpiWomen">0</strong></div>
+                <div class="admin-kpi"><small>Block / Report Alerts</small><strong id="kpiAlerts">0</strong></div>
+                <div class="admin-kpi"><small>Matchups Needed</small><strong id="kpiNeedMatch">0</strong></div>
+                <div class="admin-kpi"><small>Complete Matchups</small><strong id="kpiMatched">0</strong></div>
+              </div>
+
+              <div class="admin-graph-box">
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:6px;">
+                  <strong>Traffic Graph: Logins vs. Signups by Hour</strong>
+                  <span style="color:#60a5fa;">■ Logins</span> <span style="color:#f472b6;">■ Signups</span>
+                </div>
+                <svg id="trafficSvg" viewBox="0 0 600 160" aria-label="Traffic graph"></svg>
+              </div>
+
+              <div class="geden-faq-item">
+                <h5>Manual Matchup Pairing</h5>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input id="matchUserA" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Username A" />
+                  <input id="matchUserB" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Username B" />
+                  <button type="button" class="geden-btn primary" id="createMatchBtn">Pair Match</button>
+                </div>
+                <div class="geden-status-msg" id="matchStatusMsg"></div>
+              </div>
+
+              <div class="geden-faq-item">
+                <h5>Block Alerts &amp; Suspicious Reports</h5>
+                <div id="adminAlertsBox">Loading alerts...</div>
+              </div>
+
+              <div class="geden-faq-item">
+                <h5>Search &amp; Inspect All Profiles (Email, Phone, Username, Name)</h5>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input id="adminSearchInput" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Search email, phone, username, name..." />
+                  <button type="button" class="geden-btn" id="adminSearchBtn">Search</button>
+                </div>
+                <div id="adminUsersList" style="margin-top:8px;"></div>
+                <div id="adminInspector" class="admin-inspector" style="display:none;"></div>
+              </div>
             </div>
           </main>
         </div>
@@ -408,29 +434,40 @@
     </section>
   </div>
 
+  <!-- WebRTC Call Modal -->
+  <div class="geden-call-overlay" id="callOverlay">
+    <div class="geden-call-card">
+      <h3 id="callTitle" style="margin:0 0 4px;">Call</h3>
+      <div id="callStatus" style="font-size:0.84rem;color:#ffd1dc;">Connecting...</div>
+      <div class="geden-call-videos"><video id="localVideo" autoplay playsinline muted></video><video id="remoteVideo" autoplay playsinline></video></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="geden-btn" id="toggleMuteBtn">Mute</button>
+        <button type="button" class="geden-btn" id="toggleCamBtn">Camera Off</button>
+        <button type="button" class="geden-btn danger" id="hangupBtn">Hang Up</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 15 Full Disclaimers Modal -->
   <div class="geden-modal-overlay" id="gedenDisclaimersModal" role="dialog" aria-modal="true" aria-labelledby="disclaimersHeading">
     <div class="geden-modal-box">
-      <div class="geden-modal-header">
-        <h2 id="disclaimersHeading">g.eden Disclaimers (15)</h2>
-        <button type="button" class="geden-modal-close" id="closeDisclaimersBtn" aria-label="Close disclaimers">&times;</button>
-      </div>
+      <div class="geden-modal-header"><h2 id="disclaimersHeading">g.eden Disclaimers (15)</h2><button type="button" class="geden-modal-close" id="closeDisclaimersBtn">&times;</button></div>
       <div class="geden-modal-body">
         <div class="geden-disclaimer-item"><h4>1. Age &amp; Eligibility</h4><p>You must meet the legally required age of majority in your country or jurisdiction to register or interact on g.eden.</p></div>
         <div class="geden-disclaimer-item"><h4>2. No Guarantees of Matches or Outcomes</h4><p>g.eden does not guarantee romantic matches, replies, compatibility, or offline relationships.</p></div>
         <div class="geden-disclaimer-item"><h4>3. User-Generated Content</h4><p>Members are solely responsible for the accuracy, legality, and truthfulness of their profiles, photos, videos, and messages.</p></div>
         <div class="geden-disclaimer-item"><h4>4. No Background Checks</h4><p>g.eden does not perform criminal, identity, or relationship-status background checks unless explicitly stated as a separate verification badge.</p></div>
-        <div class="geden-disclaimer-item"><h4>5. Privacy &amp; Consent Controls</h4><p>Passwords and email addresses are never exposed publicly. Optional fields follow your Show/Hide toggles, though no online platform can guarantee total immunity from screenshots or leaks.</p></div>
-        <div class="geden-disclaimer-item"><h4>6. Intellectual Property &amp; Media Rights</h4><p>Only upload photos and videos you own or have permission to share. By uploading, you grant limited display rights so the platform can show your profile as configured.</p></div>
-        <div class="geden-disclaimer-item"><h4>7. Prohibited &amp; Harmful Conduct</h4><p>Harassment, hate speech, impersonation, non-consensual sharing, scams, and illegal activity are strictly forbidden and may lead to immediate account removal.</p></div>
-        <div class="geden-disclaimer-item"><h4>8. Financial &amp; Off-Platform Safety</h4><p>Never send money, gift cards, OTP codes, or banking details to anyone met online. Offline meetups are arranged at each member's own risk.</p></div>
-        <div class="geden-disclaimer-item"><h4>9. Moderation &amp; Reporting</h4><p>Reports may forward up to the latest 5 message IDs and excerpts for admin review. Accounts violating policies may be suspended or blocked.</p></div>
-        <div class="geden-disclaimer-item"><h4>10. Service Availability</h4><p>Static/web hosting may experience downtime, maintenance, or delays outside real-time availability guarantees.</p></div>
-        <div class="geden-disclaimer-item"><h4>11. Third-Party Services</h4><p>Authentication, database, email, and social links rely on external providers governed by their own terms and uptime.</p></div>
+        <div class="geden-disclaimer-item"><h4>5. Privacy &amp; Consent Controls</h4><p>Passwords and email addresses are never exposed publicly. Optional fields follow your Show/Hide toggles.</p></div>
+        <div class="geden-disclaimer-item"><h4>6. Intellectual Property &amp; Media Rights</h4><p>Only upload photos and videos you own or have permission to share.</p></div>
+        <div class="geden-disclaimer-item"><h4>7. Prohibited &amp; Harmful Conduct</h4><p>Harassment, hate speech, impersonation, non-consensual sharing, scams, and illegal activity are strictly forbidden.</p></div>
+        <div class="geden-disclaimer-item"><h4>8. Financial &amp; Off-Platform Safety</h4><p>Never send money, gift cards, OTP codes, or banking details to anyone met online.</p></div>
+        <div class="geden-disclaimer-item"><h4>9. Moderation &amp; Reporting</h4><p>Reports may forward up to the latest 5 message IDs and excerpts for admin review.</p></div>
+        <div class="geden-disclaimer-item"><h4>10. Service Availability</h4><p>Static/web hosting may experience downtime, maintenance, or delays outside real-time guarantees.</p></div>
+        <div class="geden-disclaimer-item"><h4>11. Third-Party Services</h4><p>Authentication, database, email, and social links rely on external providers.</p></div>
         <div class="geden-disclaimer-item"><h4>12. No Professional Advice</h4><p>Nothing on g.eden constitutes legal, financial, medical, or psychological counseling.</p></div>
-        <div class="geden-disclaimer-item"><h4>13. Account Security</h4><p>Safeguard your credentials and report unauthorized access promptly. Password resets require access to your registered email address.</p></div>
-        <div class="geden-disclaimer-item"><h4>14. Changes to Terms &amp; Features</h4><p>Features, themes, upload limits (including the 10 MB video cap), and policies may be updated periodically.</p></div>
-        <div class="geden-disclaimer-item"><h4>15. Limitation of Liability</h4><p>To the fullest extent permitted by applicable law, platform operators are not liable for indirect damages or disputes arising between members.</p></div>
+        <div class="geden-disclaimer-item"><h4>13. Account Security</h4><p>Safeguard your credentials and report unauthorized access promptly.</p></div>
+        <div class="geden-disclaimer-item"><h4>14. Changes to Terms &amp; Features</h4><p>Features, themes, upload limits (10 MB video cap), and policies may be updated periodically.</p></div>
+        <div class="geden-disclaimer-item"><h4>15. Limitation of Liability</h4><p>To the fullest extent permitted by law, platform operators are not liable for indirect damages or disputes between members.</p></div>
       </div>
     </div>
   </div>
@@ -441,13 +478,8 @@
       <h2 id="authTitle">Log in to g.eden</h2>
       <form id="authForm">
         <input id="authEmail" class="geden-input" type="email" required placeholder="you@example.com" />
-        <div id="authSignupFields" style="display:none;">
-          <input id="authUsername" class="geden-input" placeholder="Choose a username" />
-        </div>
-        <div style="display:flex;gap:6px;">
-          <input id="authPassword" class="geden-input" type="password" required placeholder="Password" />
-          <button type="button" class="geden-btn" id="togglePassBtn" style="height:38px;">Show</button>
-        </div>
+        <div id="authSignupFields" style="display:none;"><input id="authUsername" class="geden-input" placeholder="Choose a username" /></div>
+        <div style="display:flex;gap:6px;"><input id="authPassword" class="geden-input" type="password" required placeholder="Password" /><button type="button" class="geden-btn" id="togglePassBtn" style="height:38px;">Show</button></div>
         <div id="authConfirmWrap" style="display:none;">
           <input id="authConfirm" class="geden-input" type="password" placeholder="Confirm password" />
           <label style="display:flex;gap:8px;font-size:0.78rem;margin-bottom:10px;"><input type="checkbox" id="authAgeCheck" /> I confirm I am of legal age and accept all 15 g.eden Disclaimers.</label>
@@ -462,80 +494,56 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js?v=9"></script>
+  <script type="module" src="./auth.js?v=11"></script>
   <script type="module">
     import {
       signupAccount, loginUser, logoutUser, watchAuth, updateUserProfile,
       isAdminEmail, notifyAdminLogin, sendProfileVerificationEmail, refreshCurrentUser,
       buildThreadId, sendMessageRequestByUsername, respondToRequest, fetchMyRequests,
       sendThreadMessage, subscribeToThread, submitReportWithLatestMessages,
-      fetchPublicProfiles, fetchAdminModerationData, setUserBlockedStatus, findUserByUsername, db,
-    } from "./auth.js?v=9";
+      fetchPublicProfiles, fetchAdminModerationData, setUserBlockedStatus, resolveReport, adminCreateMatch,
+      postConfession, subscribeConfessions, deleteConfession,
+      fetchCalendarEvents, saveCalendarEvent, deleteCalendarEvent, saveUserFavorites,
+      createCallRoom, subscribeCallRoom, addCallCandidate, subscribeCallCandidates, endCallRoom, db,
+    } from "./auth.js?v=11";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
     const SUGGESTED_ATTRS = ["Kind", "Hardworking", "Honest", "Loyal", "Romantic", "Ambitious", "Good listener"];
     const FAQS = [
-      ["What if I don't have an email?", "We advise you to create an email so that you can use it to sign up and log in to this platform."],
-      ["What happens if I lost my account?", "Your account cannot be lost. If you forget your email or logins, send a reset link or code and reset your password."],
-      ["What is g.eden?", "A platform to meet people for genuine love, companionship, or friendship."],
-      ["Is g.eden free?", "Yes, signing up, building a profile, and sending requests are free."],
-      ["How do I verify my email?", "Open Update my profile inside your Dashboard and tap Verify Email."],
-      ["Why confirm legal age?", "Only adults of legal age may use g.eden."],
-      ["One email per account?", "Yes, to prevent duplicate or fake profiles."],
-      ["How do I edit my profile?", "Use the ≡ menu → Update my profile → Save Profile."],
-      ["Can I hide my details?", "Yes. Use the Hide/Show toggles; email and password are never public."],
+      ["What if I don't have an email?", "Create an email so you can sign up and log in."],
+      ["Why did my verification link say expired?", "Email scanners or repeat taps can consume a link; tap Verify / Resend Email Link for a fresh one."],
+      ["Is g.eden free?", "Yes, signing up, building a profile, sending requests, and chatting are free."],
       ["What media can I upload?", "Respectful photos and videos up to 10 MB."],
-      ["Why the 10 MB video limit?", "So pages and media load smoothly on mobile data."],
-      ["How do I request a chat?", "Search or enter a username under Messages and tap Send Request."],
-      ["Can strangers message me first?", "No, chat opens after you accept a request."],
-      ["What if I decline?", "The request closes and that user cannot chat with you."],
       ["How do I report someone?", "Tap Report Account in chat to forward the latest 5 messages with IDs."],
-      ["What do intents mean?", "Love, Companionship, and Friendship help filter matches."],
-      ["How do I leave?", "Hide your profile anytime or contact admin for removal."],
     ];
-
     const THEMES = [
       { top: "linear-gradient(135deg,#ff8fab,#ff2e63)", bottom: "linear-gradient(160deg,#881337,#3b0724)", pad: "18px" },
       { top: "linear-gradient(135deg,#ffb3c6,#e11d48)", bottom: "linear-gradient(160deg,#9f1239,#4c0519)", pad: "22px" },
       { top: "linear-gradient(135deg,#ffc2d1,#fb7185)", bottom: "linear-gradient(160deg,#831843,#2e0619)", pad: "20px" },
     ];
-    function applyTwoHourTheme() {
-      const slot = Math.floor(new Date().getHours() / 2);
-      const t = THEMES[slot % THEMES.length];
-      document.documentElement.style.setProperty("--top-bg", t.top);
-      document.documentElement.style.setProperty("--bottom-bg", t.bottom);
-      document.documentElement.style.setProperty("--card-pad", t.pad);
-      document.getElementById("themeSlotLabel").textContent = `Quote of the Day · 2h Theme #${(slot % 12) + 1}`;
-    }
-    applyTwoHourTheme();
+    const slot = Math.floor(new Date().getHours() / 2);
+    const t = THEMES[slot % THEMES.length];
+    document.documentElement.style.setProperty("--top-bg", t.top);
+    document.documentElement.style.setProperty("--bottom-bg", t.bottom);
+    document.documentElement.style.setProperty("--card-pad", t.pad);
+    document.getElementById("themeSlotLabel").textContent = `Quote of the Day · 2h Theme #${(slot % 12) + 1}`;
 
-    async function loadQuotes() {
-      let daily = ["Real love feels like coming home after a long journey, where silence is still enough."];
+    (async function loadQuotes() {
+      let daily = ["Real love feels like coming home after a long journey."];
       let weekly = ["This week, let consistency speak louder than promises."];
-      try {
-        const res = await fetch("./quotes.json");
-        if (res.ok) { const j = await res.json(); if (j.daily?.length) daily = j.daily; if (j.weekly?.length) weekly = j.weekly; }
-      } catch {}
-      const dayIdx = Math.floor(Date.now() / 86400000) % daily.length;
-      const weekIdx = Math.floor(Date.now() / 604800000) % weekly.length;
-      document.getElementById("publicQuoteOfDay").textContent = daily[dayIdx];
-      document.getElementById("publicQuoteOfWeek").textContent = weekly[weekIdx];
-      document.getElementById("dashQotd").textContent = daily[dayIdx];
-      document.getElementById("dashQotw").textContent = weekly[weekIdx];
-    }
-    loadQuotes();
+      try { const r = await fetch("./quotes.json"); if (r.ok) { const j = await r.json(); if (j.daily?.length) daily = j.daily; if (j.weekly?.length) weekly = j.weekly; } } catch {}
+      const d = daily[Math.floor(Date.now() / 86400000) % daily.length];
+      const w = weekly[Math.floor(Date.now() / 604800000) % weekly.length];
+      publicQuoteOfDay.textContent = d; publicQuoteOfWeek.textContent = w; dashQotd.textContent = d; dashQotw.textContent = w;
+    })();
 
     const beltTrack = document.getElementById("beltTrack");
-    const pauseBeltBtn = document.getElementById("pauseBeltBtn");
-    pauseBeltBtn.addEventListener("click", () => {
-      const p = beltTrack.classList.toggle("paused");
-      pauseBeltBtn.textContent = p ? "Resume Belt" : "Pause Belt";
-    });
+    pauseBeltBtn.addEventListener("click", () => { pauseBeltBtn.textContent = beltTrack.classList.toggle("paused") ? "Resume Belt" : "Pause Belt"; });
 
     const disclaimersModal = document.getElementById("gedenDisclaimersModal");
     const closeDisclaimers = () => { disclaimersModal.classList.remove("open"); document.body.style.overflow = ""; };
-    document.getElementById("closeDisclaimersBtn").addEventListener("click", closeDisclaimers);
+    closeDisclaimersBtn.addEventListener("click", closeDisclaimers);
     disclaimersModal.addEventListener("click", (e) => { if (e.target === disclaimersModal) closeDisclaimers(); });
 
     const tabCopy = {
@@ -543,490 +551,509 @@
       mission: ["Mission", "To create a safe, transparent platform for honest companionship, love, or friendship."],
       motto: ["Motto", "A platform where someone finds love, affection, friendship, or a person to date."],
     };
-    document.querySelectorAll(".geden-heart-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        if (tab === "disclaimers") { disclaimersModal.classList.add("open"); document.body.style.overflow = "hidden"; return; }
-        document.querySelectorAll(".geden-heart-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const [title, text] = tabCopy[tab];
-        document.getElementById("panelTitle").textContent = title;
-        document.getElementById("panelText").textContent = text;
-      });
-    });
+    document.querySelectorAll(".geden-heart-btn").forEach((btn) => btn.addEventListener("click", () => {
+      if (btn.dataset.tab === "disclaimers") { disclaimersModal.classList.add("open"); document.body.style.overflow = "hidden"; return; }
+      document.querySelectorAll(".geden-heart-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      [panelTitle.textContent, panelText.textContent] = tabCopy[btn.dataset.tab];
+    }));
 
-    document.getElementById("view-faq").innerHTML = FAQS.map(([q, a]) => `<div class="geden-faq-item"><h5>${q}</h5><p>${a}</p></div>`).join("");
+    viewFaq.innerHTML = FAQS.map(([q, a]) => `<div class="geden-faq-item"><h5>${q}</h5><p>${a}</p></div>`).join("");
 
     const sidebar = document.getElementById("dashSidebar");
-    document.getElementById("hamburgerBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
-    document.querySelectorAll(".geden-dash-nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".geden-dash-nav-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const v = btn.dataset.view;
-        document.querySelectorAll(".dash-view").forEach((el) => (el.style.display = "none"));
-        document.getElementById("view-" + v).style.display = "block";
-        document.getElementById("dashTitle").textContent = btn.textContent.replace("❤️ ", "");
-        sidebar.classList.remove("open");
-        if (v === "preview") renderMyPreview();
-        if (v === "messages") { runSearch(); loadRequests(); }
-        if (v === "admin") loadAdmin();
-      });
-    });
+    hamburgerBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+
+    function openDashView(viewName) {
+      document.querySelectorAll(".geden-dash-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === viewName));
+      document.querySelectorAll(".dash-view").forEach((el) => (el.style.display = "none"));
+      document.getElementById("view-" + viewName).style.display = "block";
+      dashTitle.textContent = viewName === "admin" ? "Admin Dashboard" : viewName.replace(/^\w/, (c) => c.toUpperCase());
+      sidebar.classList.remove("open");
+      if (viewName === "preview") renderMyPreview();
+      if (viewName === "favorites") renderFavorites();
+      if (viewName === "confessions") startConfessionsSub();
+      if (viewName === "calendar") renderCalendar();
+      if (viewName === "messages") { runSearch(); loadRequests(); }
+      if (viewName === "admin") loadAdmin();
+    }
+    document.querySelectorAll(".geden-dash-nav-btn").forEach((btn) => btn.addEventListener("click", () => openDashView(btn.dataset.view)));
 
     const authModal = document.getElementById("authModal");
     let authMode = "login";
     function setAuthMode(mode, keepMsg = false) {
       authMode = mode;
-      if (!keepMsg) { document.getElementById("authMsg").textContent = ""; document.getElementById("authMsg").className = "geden-auth-msg"; }
+      if (!keepMsg) { authMsg.textContent = ""; authMsg.className = "geden-auth-msg"; }
       const s = mode === "signup";
-      document.getElementById("authTitle").textContent = s ? "Create your g.eden account" : "Log in to g.eden";
-      document.getElementById("authSignupFields").style.display = s ? "block" : "none";
-      document.getElementById("authConfirmWrap").style.display = s ? "block" : "none";
-      document.getElementById("authSubmitBtn").textContent = s ? "Sign up" : "Log in";
-      document.getElementById("authSwitchText").textContent = s ? "Already have an account?" : "New to g.eden?";
-      document.getElementById("authSwitchBtn").textContent = s ? "Log in" : "Sign up";
+      authTitle.textContent = s ? "Create your g.eden account" : "Log in to g.eden";
+      authSignupFields.style.display = s ? "block" : "none";
+      authConfirmWrap.style.display = s ? "block" : "none";
+      authSubmitBtn.textContent = s ? "Sign up" : "Log in";
+      authSwitchText.textContent = s ? "Already have an account?" : "New to g.eden?";
+      authSwitchBtn.textContent = s ? "Log in" : "Sign up";
     }
-    document.getElementById("openLoginBtn").addEventListener("click", () => { setAuthMode("login"); authModal.classList.add("open"); });
-    document.getElementById("openSignupBtn").addEventListener("click", () => { setAuthMode("signup"); authModal.classList.add("open"); });
-    document.getElementById("beginStoryBtn").addEventListener("click", () => { setAuthMode("signup"); authModal.classList.add("open"); });
-    document.getElementById("closeAuthBtn").addEventListener("click", () => authModal.classList.remove("open"));
-    document.getElementById("authSwitchBtn").addEventListener("click", () => setAuthMode(authMode === "login" ? "signup" : "login"));
-    document.getElementById("togglePassBtn").addEventListener("click", () => {
-      const inp = document.getElementById("authPassword");
-      inp.type = inp.type === "password" ? "text" : "password";
-    });
+    openLoginBtn.addEventListener("click", () => { setAuthMode("login"); authModal.classList.add("open"); });
+    openSignupBtn.addEventListener("click", () => { setAuthMode("signup"); authModal.classList.add("open"); });
+    beginStoryBtn.addEventListener("click", () => { setAuthMode("signup"); authModal.classList.add("open"); });
+    closeAuthBtn.addEventListener("click", () => authModal.classList.remove("open"));
+    authSwitchBtn.addEventListener("click", () => setAuthMode(authMode === "login" ? "signup" : "login"));
+    togglePassBtn.addEventListener("click", () => { authPassword.type = authPassword.type === "password" ? "text" : "password"; });
 
-    let activeUser = null;
-    let notifiedUid = null;
-    let allAttrs = [...SUGGESTED_ATTRS];
-    let selectedAttrs = [];
-    let selectedIntents = ["love"];
-    let searchIntentFilter = "all";
-    let userMedia = [];
-    let activeThreadId = null;
-    let activeChatPartner = "";
-    let currentThreadMessages = [];
-    let unsubscribeThread = null;
-    let localThreads = {};
+    let activeUser = null, notifiedUid = null, allAttrs = [...SUGGESTED_ATTRS], selectedAttrs = [], selectedIntents = ["love"], searchIntentFilter = "all";
+    let userMedia = [], userFavorites = [], activeThreadId = null, activeChatPartner = "", currentThreadMessages = [], unsubscribeThread = null, unsubscribeConfessions = null, localThreads = {};
+    let adminCache = { users: [], reports: [], requests: [], trafficLogs: [] };
 
     function renderAttrs() {
-      const g = document.getElementById("attrGrid");
-      g.innerHTML = "";
+      attrGrid.innerHTML = "";
       allAttrs.forEach((a) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "geden-chip" + (selectedAttrs.includes(a) ? " active" : "");
-        b.textContent = a;
+        const b = document.createElement("button"); b.type = "button"; b.className = "geden-chip" + (selectedAttrs.includes(a) ? " active" : ""); b.textContent = a;
         b.onclick = () => { selectedAttrs = selectedAttrs.includes(a) ? selectedAttrs.filter((x) => x !== a) : [...selectedAttrs, a]; renderAttrs(); };
-        g.appendChild(b);
+        attrGrid.appendChild(b);
       });
     }
     renderAttrs();
-    document.getElementById("addAttrBtn").addEventListener("click", () => {
-      const v = document.getElementById("customAttrInput").value.trim();
-      if (!v) return;
-      if (!allAttrs.includes(v)) allAttrs.push(v);
-      if (!selectedAttrs.includes(v)) selectedAttrs.push(v);
-      document.getElementById("customAttrInput").value = "";
-      renderAttrs();
-    });
-
-    document.querySelectorAll("#intentChips .geden-chip").forEach((c) => {
-      c.addEventListener("click", () => {
-        const k = c.dataset.intent;
-        selectedIntents = selectedIntents.includes(k) ? selectedIntents.filter((x) => x !== k) : [...selectedIntents, k];
-        c.classList.toggle("active", selectedIntents.includes(k));
-      });
-    });
+    addAttrBtn.addEventListener("click", () => { const v = customAttrInput.value.trim(); if (!v) return; if (!allAttrs.includes(v)) allAttrs.push(v); if (!selectedAttrs.includes(v)) selectedAttrs.push(v); customAttrInput.value = ""; renderAttrs(); });
+    document.querySelectorAll("#intentChips .geden-chip").forEach((c) => c.addEventListener("click", () => {
+      const k = c.dataset.intent; selectedIntents = selectedIntents.includes(k) ? selectedIntents.filter((x) => x !== k) : [...selectedIntents, k]; c.classList.toggle("active", selectedIntents.includes(k));
+    }));
 
     function renderMedia() {
-      const grid = document.getElementById("mediaGrid");
-      grid.innerHTML = "";
+      mediaGrid.innerHTML = "";
       userMedia.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "geden-media-card";
+        const card = document.createElement("div"); card.className = "geden-media-card";
         card.innerHTML = item.type === "video" ? `<video src="${item.url}" controls></video>` : `<img src="${item.url}" alt="" />`;
-        const del = document.createElement("button");
-        del.type = "button"; del.className = "geden-btn danger"; del.style.cssText = "width:100%;border-radius:0;padding:4px;";
-        del.textContent = "Remove";
+        const del = document.createElement("button"); del.type = "button"; del.className = "geden-btn danger"; del.style.cssText = "width:100%;border-radius:0;padding:4px;"; del.textContent = "Remove";
         del.onclick = () => { userMedia.splice(idx, 1); renderMedia(); };
-        card.appendChild(del);
-        grid.appendChild(card);
+        card.appendChild(del); mediaGrid.appendChild(card);
       });
     }
-
     function bindMediaInput(id) {
       document.getElementById(id).addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const isVideo = file.type.startsWith("video/");
-        if (isVideo && file.size > MAX_VIDEO_BYTES) {
-          document.getElementById("mediaStatus").textContent = "Video exceeds 10 MB limit. Please choose a smaller clip.";
-          return;
-        }
+        const f = e.target.files?.[0]; if (!f) return;
+        const isVideo = f.type.startsWith("video/");
+        if (isVideo && f.size > MAX_VIDEO_BYTES) { mediaStatus.textContent = "Video exceeds 10 MB limit."; return; }
         const r = new FileReader();
-        r.onload = () => {
-          userMedia.push({ type: isVideo ? "video" : "image", url: r.result });
-          document.getElementById("mediaStatus").textContent = "Added (tap Save Profile to keep).";
-          renderMedia();
-        };
-        r.readAsDataURL(file);
+        r.onload = () => { userMedia.push({ type: isVideo ? "video" : "image", url: r.result }); mediaStatus.textContent = "Added (tap Save Profile)."; renderMedia(); };
+        r.readAsDataURL(f);
       });
     }
-    bindMediaInput("mediaGalleryInput");
-    bindMediaInput("mediaCameraInput");
+    bindMediaInput("mediaGalleryInput"); bindMediaInput("mediaCameraInput");
 
     function renderMyPreview() {
-      const showAttrs = document.getElementById("privShowAttrs").checked;
-      const showBio = document.getElementById("privShowBio").checked;
-      const showPhone = document.getElementById("privShowPhone").checked;
-      document.getElementById("myProfilePreview").innerHTML = `
-        <h5>${document.getElementById("profDisplayName").value || activeUser?.username || "Member"}</h5>
-        <p>Intents: ${selectedIntents.join(", ") || "None"}</p>
-        ${showAttrs ? `<p>Attributes: ${selectedAttrs.join(", ") || "None"}</p>` : "<p>Attributes hidden</p>"}
-        ${showBio ? `<p>Likes: ${document.getElementById("profLikes").value || "—"} | Dislikes: ${document.getElementById("profDislikes").value || "—"}</p><p>${document.getElementById("profBio").value || ""}</p>` : "<p>Bio hidden</p>"}
-        <p>Phone: ${showPhone ? (document.getElementById("profPhone").value || "—") : "Hidden"}</p>
-      `;
+      myProfilePreview.innerHTML = `<h5>${profDisplayName.value || activeUser?.username || "Member"}</h5><p>Intents: ${selectedIntents.join(", ") || "None"}</p><p>Attributes: ${privShowAttrs.checked ? (selectedAttrs.join(", ") || "None") : "Hidden"}</p><p>Phone: ${privShowPhone.checked ? (profPhone.value || "—") : "Hidden"}</p>`;
     }
 
-    document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+    saveProfileBtn.addEventListener("click", async () => {
       if (!activeUser?.uid) return;
-      const dp = userMedia.find((m) => m.type === "image")?.url || "";
       await updateUserProfile(activeUser.uid, {
-        displayName: document.getElementById("profDisplayName").value.trim(),
-        gender: document.getElementById("profGender").value,
-        lookingFor: selectedIntents,
-        attributes: selectedAttrs,
-        likes: document.getElementById("profLikes").value.trim(),
-        dislikes: document.getElementById("profDislikes").value.trim(),
-        bio: document.getElementById("profBio").value.trim(),
-        phone: document.getElementById("profPhone").value.trim(),
-        media: userMedia,
-        dpDataUrl: dp,
-        privacy: {
-          showProfile: document.getElementById("privShowProfile").checked,
-          showAttributes: document.getElementById("privShowAttrs").checked,
-          showBio: document.getElementById("privShowBio").checked,
-          showMedia: document.getElementById("privShowMedia").checked,
-          showPhone: document.getElementById("privShowPhone").checked,
-        },
+        displayName: profDisplayName.value.trim(), gender: profGender.value, lookingFor: selectedIntents, attributes: selectedAttrs,
+        likes: profLikes.value.trim(), dislikes: profDislikes.value.trim(), bio: profBio.value.trim(), phone: profPhone.value.trim(),
+        media: userMedia, dpDataUrl: userMedia.find((m) => m.type === "image")?.url || "", favorites: userFavorites,
+        privacy: { showProfile: privShowProfile.checked, showAttributes: privShowAttrs.checked, showBio: privShowBio.checked, showMedia: privShowMedia.checked, showPhone: privShowPhone.checked },
       });
-      document.getElementById("saveProfileMsg").textContent = "Saved!";
-      setTimeout(() => (document.getElementById("saveProfileMsg").textContent = ""), 2000);
+      saveProfileMsg.textContent = "Saved!"; setTimeout(() => (saveProfileMsg.textContent = ""), 2000);
     });
 
+    async function toggleFavorite(u) {
+      const c = (u || "").toLowerCase(); if (!c) return;
+      userFavorites = userFavorites.includes(c) ? userFavorites.filter((x) => x !== c) : [...userFavorites, c];
+      if (activeUser?.uid) try { await saveUserFavorites(activeUser.uid, userFavorites); } catch {}
+      runSearch(); renderFavorites();
+    }
+    function renderFavorites() {
+      if (!userFavorites.length) { favoritesList.innerHTML = "<p style='font-size:0.84rem;color:#ffd1dc;'>No favorites saved yet.</p>"; return; }
+      favoritesList.innerHTML = "";
+      userFavorites.forEach((u) => {
+        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<strong>@${u}</strong>`;
+        const b1 = document.createElement("button"); b1.type = "button"; b1.className = "geden-btn primary"; b1.textContent = "Chat"; b1.onclick = () => { openDashView("messages"); openChatWith(u); };
+        const b2 = document.createElement("button"); b2.type = "button"; b2.className = "geden-btn danger"; b2.textContent = "Remove"; b2.onclick = () => toggleFavorite(u);
+        row.append(b1, b2); favoritesList.appendChild(row);
+      });
+    }
+
+    let localConfessions = [];
+    function renderConfessions(list) {
+      const isAdmin = activeUser?.role === "admin";
+      confessionsFeed.innerHTML = list.length ? "" : "<p style='font-size:0.84rem;color:#ffd1dc;'>No confessions yet.</p>";
+      list.forEach((c, i) => {
+        const label = c.isAnonymous ? (c.anonLabel || `Anonymous #${list.length - i}`) : `@${c.authorUsername || "member"}`;
+        const card = document.createElement("div"); card.className = "geden-faq-item"; card.innerHTML = `<h5>${label}</h5><p>${c.text}</p>`;
+        if (isAdmin || (activeUser?.uid && c.authorUid === activeUser.uid)) {
+          const del = document.createElement("button"); del.type = "button"; del.className = "geden-btn danger"; del.style.marginTop = "6px"; del.textContent = "Delete";
+          del.onclick = async () => { try { await deleteConfession(c.id); } catch {} localConfessions = localConfessions.filter((x) => x.id !== c.id); renderConfessions(localConfessions); };
+          card.appendChild(del);
+        }
+        confessionsFeed.appendChild(card);
+      });
+    }
+    function startConfessionsSub() {
+      if (unsubscribeConfessions) return;
+      try { unsubscribeConfessions = subscribeConfessions((items) => { localConfessions = items; renderConfessions(items); }); }
+      catch { renderConfessions(localConfessions); }
+    }
+    postConfessionBtn.addEventListener("click", async () => {
+      const text = confessionInput.value.trim(); if (!text) { confessionStatus.textContent = "Type a confession first."; return; }
+      const isAnonymous = confessionAnonCheck.checked; const anonLabel = `Anonymous #${localConfessions.length + 1}`;
+      localConfessions = [{ id: "conf_" + Date.now(), authorUid: activeUser?.uid || "guest", authorUsername: activeUser?.username || "member", isAnonymous, anonLabel, text }, ...localConfessions];
+      renderConfessions(localConfessions); confessionInput.value = "";
+      confessionStatus.textContent = isAnonymous ? `Posted as ${anonLabel}.` : `Posted as @${activeUser?.username}.`;
+      if (activeUser?.uid) try { await postConfession({ uid: activeUser.uid, username: activeUser.username, text, isAnonymous, anonLabel }); } catch {}
+    });
+
+    // Calendar (Jan 1, 2027 -> infinity)
+    let calYear = 2027, calMonth = 0, calSelectedKey = "2027-01-01", calEditingId = null, calEvents = [];
+    const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    function renderCalendar() {
+      calMonthLabel.textContent = `${MONTHS[calMonth]} ${calYear}`; calSelectedLabel.textContent = calSelectedKey;
+      calGrid.innerHTML = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d) => `<div class="geden-cal-dow">${d}</div>`).join("");
+      const firstDow = new Date(Date.UTC(calYear, calMonth, 1)).getUTCDay();
+      const daysInMonth = new Date(Date.UTC(calYear, calMonth + 1, 0)).getUTCDate();
+      for (let i = 0; i < firstDow; i++) calGrid.insertAdjacentHTML("beforeend", `<div class="geden-cal-day empty"></div>`);
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const evs = calEvents.filter((e) => e.dateKey === key);
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "geden-cal-day" + (key === calSelectedKey ? " selected" : "");
+        btn.innerHTML = `<span>${day}</span>${evs.length ? `<span class="geden-cal-dot">${evs[0].title}</span>` : ""}`;
+        btn.onclick = () => { calSelectedKey = key; calEditingId = null; calEventTitle.value = ""; calEventNotes.value = ""; renderCalendar(); };
+        calGrid.appendChild(btn);
+      }
+      const list = calEvents.filter((e) => e.dateKey === calSelectedKey);
+      calDayEvents.innerHTML = list.length ? "" : "<div style='font-size:0.8rem;color:#ffd1dc;'>No reminders on this date.</div>";
+      list.forEach((ev) => {
+        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<div><strong>${ev.title}</strong><div style="font-size:0.78rem;color:#ffd1dc;">${ev.notes || ""}</div></div>`;
+        const ed = document.createElement("button"); ed.type = "button"; ed.className = "geden-btn"; ed.textContent = "Edit"; ed.onclick = () => { calEditingId = ev.id; calEventTitle.value = ev.title; calEventNotes.value = ev.notes || ""; };
+        const dl = document.createElement("button"); dl.type = "button"; dl.className = "geden-btn danger"; dl.textContent = "Delete"; dl.onclick = async () => { calEvents = calEvents.filter((x) => x.id !== ev.id); if (activeUser?.uid) try { await deleteCalendarEvent(activeUser.uid, ev.id); } catch {} renderCalendar(); };
+        row.append(ed, dl); calDayEvents.appendChild(row);
+      });
+    }
+    calPrevBtn.addEventListener("click", () => { if (calYear === 2027 && calMonth === 0) return; calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+    calNextBtn.addEventListener("click", () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+    saveCalEventBtn.addEventListener("click", async () => {
+      const title = calEventTitle.value.trim(); if (!title) { calStatusMsg.textContent = "Enter a reminder title."; return; }
+      const notes = calEventNotes.value.trim(); const id = calEditingId || `${calSelectedKey}_${Date.now()}`;
+      calEvents = [...calEvents.filter((e) => e.id !== id), { id, dateKey: calSelectedKey, title, notes }]; calEditingId = null; calEventTitle.value = ""; calEventNotes.value = "";
+      calStatusMsg.textContent = `Saved reminder for ${calSelectedKey}.`;
+      if (activeUser?.uid) try { await saveCalendarEvent(activeUser.uid, { id, dateKey: calSelectedKey, title, notes }); } catch {}
+      renderCalendar();
+    });
+    clearCalFormBtn.addEventListener("click", () => { calEditingId = null; calEventTitle.value = ""; calEventNotes.value = ""; });
+
+    // Icebreakers & Member Search
     const hr = new Date().getHours();
-    const starters = hr < 12
-      ? ["Good morning! How are you?", "What are you looking forward to today?"]
-      : hr < 18
-        ? ["Good afternoon! How is your day coming?", "How's your day going?"]
-        : ["Good evening! How was your day?", "How are you unwinding tonight?"];
-    const iceRow = document.getElementById("icebreakersRow");
-    starters.forEach((s) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "geden-chip"; b.textContent = s;
-      b.addEventListener("click", () => {
-        const inp = document.getElementById("chatInput");
-        inp.value = s; inp.focus();
-        document.getElementById("icebreakerStatusMsg").textContent = `Ready to send: "${s}"`;
-      });
-      iceRow.appendChild(b);
-    });
+    const starters = hr < 12 ? ["Good morning! How are you?", "What are you looking forward to today?"] : hr < 18 ? ["Good afternoon! How is your day coming?", "How's your day going?"] : ["Good evening! How was your day?", "How are you unwinding tonight?"];
+    starters.forEach((s) => { const b = document.createElement("button"); b.type = "button"; b.className = "geden-chip"; b.textContent = s; b.onclick = () => { chatInput.value = s; chatInput.focus(); icebreakerStatusMsg.textContent = `Ready to send: "${s}"`; }; icebreakersRow.appendChild(b); });
 
-    document.querySelectorAll("#searchIntentChips .geden-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#searchIntentChips .geden-chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        searchIntentFilter = chip.dataset.filter;
-        runSearch();
-      });
-    });
+    document.querySelectorAll("#searchIntentChips .geden-chip").forEach((chip) => chip.addEventListener("click", () => {
+      document.querySelectorAll("#searchIntentChips .geden-chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active"); searchIntentFilter = chip.dataset.filter; runSearch();
+    }));
 
     const FALLBACK_PROFILES = [
-      { username: "member_01", gender: "woman", lookingFor: ["love", "companionship"], attributes: ["Kind", "Honest"], showProfile: true, blocked: false },
-      { username: "nehema", gender: "woman", lookingFor: ["friendship", "companionship"], attributes: ["Good listener", "Romantic"], showProfile: true, blocked: false },
-      { username: "duncan", gender: "man", lookingFor: ["love", "friendship"], attributes: ["Loyal", "Ambitious"], showProfile: true, blocked: false },
+      { username: "member_01", gender: "woman", lookingFor: ["love", "companionship"], attributes: ["Kind"], showProfile: true, blocked: false },
+      { username: "nehema", gender: "woman", lookingFor: ["friendship"], attributes: ["Good listener"], showProfile: true, blocked: false },
+      { username: "duncan", gender: "man", lookingFor: ["love"], attributes: ["Loyal"], showProfile: true, blocked: false },
     ];
-
     async function runSearch() {
-      const term = document.getElementById("searchInput").value.trim().toLowerCase();
-      const gender = document.getElementById("genderFilter").value;
-      const box = document.getElementById("searchResults");
-      const status = document.getElementById("searchStatusMsg");
-      let profiles = [];
-      let usedFallback = false;
-      try {
-        profiles = await fetchPublicProfiles();
-        if (!profiles.length) { profiles = FALLBACK_PROFILES; usedFallback = true; }
-      } catch {
-        profiles = FALLBACK_PROFILES; usedFallback = true;
-      }
-
-      const matches = profiles.filter((p) => {
-        if (!p.showProfile || p.blocked) return false;
-        if (gender !== "all" && p.gender !== gender) return false;
-        if (searchIntentFilter !== "all" && !p.lookingFor.includes(searchIntentFilter)) return false;
-        if (!term) return true;
-        return (
-          p.username.toLowerCase().includes(term) ||
-          p.gender.toLowerCase().includes(term) ||
-          p.lookingFor.some((i) => i.toLowerCase().includes(term)) ||
-          (p.attributes || []).join(" ").toLowerCase().includes(term)
-        );
-      });
-
-      status.textContent = `Showing ${matches.length} profile(s)` + (usedFallback ? " (sample directory)" : "");
-      box.innerHTML = matches.length ? "" : "<p style='font-size:0.82rem;color:#ffd1dc;'>No matching public profiles.</p>";
+      const term = searchInput.value.trim().toLowerCase(), gender = genderFilter.value;
+      let profiles = [], usedFallback = false;
+      try { profiles = await fetchPublicProfiles(); if (!profiles.length) { profiles = FALLBACK_PROFILES; usedFallback = true; } } catch { profiles = FALLBACK_PROFILES; usedFallback = true; }
+      const matches = profiles.filter((p) => p.showProfile && !p.blocked && (gender === "all" || p.gender === gender) && (searchIntentFilter === "all" || p.lookingFor.includes(searchIntentFilter)) && (!term || `${p.username} ${p.gender} ${p.lookingFor.join(" ")} ${(p.attributes || []).join(" ")}`.toLowerCase().includes(term)));
+      searchStatusMsg.textContent = `Showing ${matches.length} profile(s)` + (usedFallback ? " (sample directory)" : "");
+      searchResults.innerHTML = matches.length ? "" : "<p style='font-size:0.82rem;color:#ffd1dc;'>No matching public profiles.</p>";
       matches.slice(0, 10).forEach((p) => {
-        const row = document.createElement("div");
-        row.className = "geden-member-card";
-        row.innerHTML = `<div><strong>@${p.username}</strong> <small>(${p.gender || "open"} · ${(p.lookingFor || []).join(", ") || "open"})</small></div>`;
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "geden-btn primary"; btn.textContent = "Send Request";
-        btn.onclick = () => sendRequestToUser(p.username, btn);
-        row.appendChild(btn);
-        box.appendChild(row);
+        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<div><strong>@${p.username}</strong> <small>(${p.gender || "open"})</small></div>`;
+        const fav = document.createElement("button"); fav.type = "button"; fav.className = "geden-btn"; fav.textContent = userFavorites.includes(p.username.toLowerCase()) ? "Saved" : "Favorite"; fav.onclick = () => toggleFavorite(p.username);
+        const req = document.createElement("button"); req.type = "button"; req.className = "geden-btn primary"; req.textContent = "Send Request"; req.onclick = () => sendRequestToUser(p.username, req);
+        row.append(fav, req); searchResults.appendChild(row);
       });
     }
-    document.getElementById("searchBtn").addEventListener("click", runSearch);
-    document.getElementById("genderFilter").addEventListener("change", runSearch);
-    document.getElementById("searchInput").addEventListener("keyup", (e) => { if (e.key === "Enter") runSearch(); });
+    searchBtn.addEventListener("click", runSearch); genderFilter.addEventListener("change", runSearch); searchInput.addEventListener("keyup", (e) => { if (e.key === "Enter") runSearch(); });
 
-    // Render Blue (sent) vs Green (received) bubbles inside a sacred thread
     function renderThreadMessages(msgs) {
       currentThreadMessages = msgs || [];
-      const log = document.getElementById("chatLog");
       const myUname = (activeUser?.username || "").toLowerCase();
-      if (!currentThreadMessages.length) {
-        log.innerHTML = `<div style="font-size:0.8rem;color:#ffd1dc;text-align:center;">No messages with @${activeChatPartner} yet. Say hi!</div>`;
-        return;
-      }
-      log.innerHTML = currentThreadMessages.map((m) => {
+      if (!currentThreadMessages.length) { chatLog.innerHTML = `<div style="font-size:0.8rem;color:#ffd1dc;text-align:center;">No messages with @${activeChatPartner} yet.</div>`; return; }
+      chatLog.innerHTML = currentThreadMessages.map((m) => {
         const isMine = (m.senderUsername || "").toLowerCase() === myUname || m.senderUid === activeUser?.uid;
-        const cls = isMine ? "sent" : "received";
-        const label = isMine ? "You" : `@${m.senderUsername || activeChatPartner}`;
-        return `<div class="geden-bubble ${cls}"><span class="geden-bubble-meta">${label} · [${m.id || "msg"}]</span>${m.text}</div>`;
+        const body = m.type === "voice" && m.audioDataUrl ? `<div>Voice note (${m.audioDurationSec || 0}s)</div><audio controls src="${m.audioDataUrl}"></audio>` : (m.text || "");
+        return `<div class="geden-bubble ${isMine ? "sent" : "received"}"><span class="geden-bubble-meta">${isMine ? "You" : `@${m.senderUsername || activeChatPartner}`}</span>${body}</div>`;
       }).join("");
-      log.scrollTop = log.scrollHeight;
+      chatLog.scrollTop = chatLog.scrollHeight;
     }
 
     function openChatWith(partnerUsername, threadId) {
       if (unsubscribeThread) { unsubscribeThread(); unsubscribeThread = null; }
       activeChatPartner = (partnerUsername || "").toLowerCase();
       activeThreadId = threadId || buildThreadId(activeUser?.username || "me", activeChatPartner);
-      document.getElementById("chatPartnerName").textContent = `@${activeChatPartner}`;
-      document.getElementById("chatThreadLabel").textContent = activeThreadId;
-      document.getElementById("chatArea").style.display = "block";
-
-      // Load local fallback history first
+      chatPartnerName.textContent = `@${activeChatPartner}`; chatThreadLabel.textContent = activeThreadId; chatArea.style.display = "block";
       renderThreadMessages(localThreads[activeThreadId] || []);
-
-      // Live Firestore subscription for this exact pair only
-      try {
-        unsubscribeThread = subscribeToThread(activeThreadId, (msgs) => {
-          localThreads[activeThreadId] = msgs;
-          renderThreadMessages(msgs);
-        });
-      } catch {}
+      try { unsubscribeThread = subscribeToThread(activeThreadId, (msgs) => { localThreads[activeThreadId] = msgs; renderThreadMessages(msgs); }); } catch {}
     }
 
-    let reqs = [
-      { id: "demo_1", fromUsername: "member_01", toUsername: "", direction: "incoming", status: "pending" }
-    ];
-
+    let reqs = [{ id: "demo_1", fromUsername: "member_01", toUsername: "", direction: "incoming", status: "pending" }];
     function renderReqs() {
-      const wrap = document.getElementById("requestsList");
-      wrap.innerHTML = "";
+      requestsList.innerHTML = "";
       reqs.forEach((r) => {
         const other = r.direction === "incoming" ? r.fromUsername : r.toUsername;
-        const row = document.createElement("div");
-        row.className = "geden-member-card";
-        const statusText = r.direction === "outgoing" && r.status === "pending" ? "Waiting for response" : r.status;
-        row.innerHTML = `<span><strong>@${other}</strong> (${r.direction}) — ${statusText}</span>`;
-
+        const row = document.createElement("div"); row.className = "geden-member-card";
+        row.innerHTML = `<span><strong>@${other}</strong> (${r.direction}) — ${r.direction === "outgoing" && r.status === "pending" ? "Waiting for response" : r.status}</span>`;
         if (r.status === "pending" && r.direction === "incoming") {
-          const acc = document.createElement("button");
-          acc.type = "button"; acc.className = "geden-btn primary"; acc.textContent = "Accept";
-          acc.onclick = async () => {
-            r.status = "accepted";
-            try { await respondToRequest(r.id, "accepted"); } catch {}
-            openChatWith(other, r.threadId);
-            renderReqs();
-          };
-          const dec = document.createElement("button");
-          dec.type = "button"; dec.className = "geden-btn"; dec.textContent = "Decline";
-          dec.onclick = async () => {
-            r.status = "declined";
-            try { await respondToRequest(r.id, "declined"); } catch {}
-            renderReqs();
-          };
+          const acc = document.createElement("button"); acc.type = "button"; acc.className = "geden-btn primary"; acc.textContent = "Accept"; acc.onclick = async () => { r.status = "accepted"; try { await respondToRequest(r.id, "accepted"); } catch {} openChatWith(other, r.threadId); renderReqs(); };
+          const dec = document.createElement("button"); dec.type = "button"; dec.className = "geden-btn"; dec.textContent = "Decline"; dec.onclick = async () => { r.status = "declined"; try { await respondToRequest(r.id, "declined"); } catch {} renderReqs(); };
           row.append(acc, dec);
         } else if (r.status === "accepted") {
-          const ch = document.createElement("button");
-          ch.type = "button"; ch.className = "geden-btn primary"; ch.textContent = `Chat with @${other}`;
-          ch.onclick = () => openChatWith(other, r.threadId);
+          const ch = document.createElement("button"); ch.type = "button"; ch.className = "geden-btn primary"; ch.textContent = `Chat with @${other}`; ch.onclick = () => openChatWith(other, r.threadId);
           row.appendChild(ch);
         }
-        wrap.appendChild(row);
+        requestsList.appendChild(row);
       });
     }
-
-    async function loadRequests() {
-      if (!activeUser?.username) { renderReqs(); return; }
-      try {
-        const remote = await fetchMyRequests(activeUser.username);
-        if (remote.length) reqs = remote;
-      } catch {}
-      renderReqs();
-    }
-    document.getElementById("refreshReqsBtn").addEventListener("click", loadRequests);
+    async function loadRequests() { if (!activeUser?.username) { renderReqs(); return; } try { const remote = await fetchMyRequests(activeUser.username); if (remote.length) reqs = remote; } catch {} renderReqs(); }
+    refreshReqsBtn.addEventListener("click", loadRequests);
 
     async function sendRequestToUser(target, btnEl = null) {
-      const clean = (target || "").trim().toLowerCase();
-      const status = document.getElementById("reqStatusMsg");
-      if (!clean) { status.textContent = "Enter a username first."; return; }
+      const clean = (target || "").trim().toLowerCase(); if (!clean) { reqStatusMsg.textContent = "Enter a username first."; return; }
       const threadId = buildThreadId(activeUser?.username || "me", clean);
       if (btnEl) { btnEl.textContent = "Request sent"; btnEl.disabled = true; }
       reqs.unshift({ id: "req_" + Date.now(), fromUsername: activeUser?.username || "me", toUsername: clean, threadId, direction: "outgoing", status: "pending" });
-      renderReqs();
-      status.textContent = `Request sent successfully to @${clean}. Waiting for response.`;
+      renderReqs(); reqStatusMsg.textContent = `Request sent successfully to @${clean}. Waiting for response.`;
+      if (activeUser?.uid) try { await sendMessageRequestByUsername({ fromUid: activeUser.uid, fromUsername: activeUser.username, targetUsername: clean }); } catch {}
+    }
+    sendReqBtn.addEventListener("click", async () => { await sendRequestToUser(reqUsernameInput.value); reqUsernameInput.value = ""; });
+
+    sendChatBtn.addEventListener("click", async () => {
+      const text = chatInput.value.trim(); if (!text || !activeThreadId) return;
+      localThreads[activeThreadId] = [...(localThreads[activeThreadId] || []), { id: "local_" + Date.now(), type: "text", senderUid: activeUser?.uid || "me", senderUsername: activeUser?.username || "me", text }];
+      renderThreadMessages(localThreads[activeThreadId]); chatInput.value = ""; icebreakerStatusMsg.textContent = "";
       if (activeUser?.uid) {
-        try {
-          await sendMessageRequestByUsername({ fromUid: activeUser.uid, fromUsername: activeUser.username, targetUsername: clean });
-        } catch {}
+        try { await sendThreadMessage({ threadId: activeThreadId, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: activeChatPartner, text }); }
+        catch (err) { icebreakerStatusMsg.textContent = `Shown locally; sync error: ${err.message}`; }
       }
+    });
+
+    // Voice Notes
+    let mediaRecorder = null, voiceChunks = [], voiceStartMs = 0, pendingVoiceDataUrl = "", pendingVoiceSec = 0;
+    recordVoiceBtn.addEventListener("click", async () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); recordVoiceBtn.textContent = "Record Voice Note"; return; }
+      if (!navigator.mediaDevices?.getUserMedia) { icebreakerStatusMsg.textContent = "Voice recording not supported."; return; }
+      if (!confirm("g.eden needs microphone permission to record a voice note. Allow?")) { icebreakerStatusMsg.textContent = "Microphone permission cancelled."; return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        voiceChunks = []; voiceStartMs = Date.now(); mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size) voiceChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop()); pendingVoiceSec = Math.max(1, Math.round((Date.now() - voiceStartMs) / 1000));
+          const r = new FileReader(); r.onload = () => { pendingVoiceDataUrl = r.result; voicePreviewAudio.src = pendingVoiceDataUrl; voicePreviewBar.style.display = "flex"; icebreakerStatusMsg.textContent = `Voice note recorded (${pendingVoiceSec}s).`; };
+          r.readAsDataURL(new Blob(voiceChunks, { type: "audio/webm" }));
+        };
+        mediaRecorder.start(); recordVoiceBtn.textContent = "Stop Recording"; icebreakerStatusMsg.textContent = "Recording...";
+      } catch (err) { icebreakerStatusMsg.textContent = `Microphone error: ${err.message}`; }
+    });
+    sendVoiceNoteBtn.addEventListener("click", async () => {
+      if (!pendingVoiceDataUrl || !activeThreadId) return;
+      localThreads[activeThreadId] = [...(localThreads[activeThreadId] || []), { id: "local_" + Date.now(), type: "voice", senderUid: activeUser?.uid || "me", senderUsername: activeUser?.username || "me", audioDataUrl: pendingVoiceDataUrl, audioDurationSec: pendingVoiceSec }];
+      renderThreadMessages(localThreads[activeThreadId]);
+      if (activeUser?.uid) try { await sendThreadMessage({ threadId: activeThreadId, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: activeChatPartner, audioDataUrl: pendingVoiceDataUrl, audioDurationSec: pendingVoiceSec }); } catch {}
+      pendingVoiceDataUrl = ""; voicePreviewBar.style.display = "none";
+    });
+    cancelVoiceNoteBtn.addEventListener("click", () => { pendingVoiceDataUrl = ""; voicePreviewBar.style.display = "none"; });
+
+    // WebRTC Calls
+    let pc = null, localStream = null, activeCallId = null, unsubCall = null, isMuted = false, isCamOff = false;
+    async function startCall(withVideo) {
+      if (!activeThreadId || !activeUser?.uid) { icebreakerStatusMsg.textContent = "Open a chat first."; return; }
+      if (!confirm(withVideo ? "Start WebRTC video call (camera + mic permission)?" : "Start WebRTC voice call (mic permission)?")) return;
+      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo }); }
+      catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
+      activeCallId = `${activeThreadId}_${withVideo ? "video" : "voice"}`;
+      callOverlay.classList.add("open"); callTitle.textContent = `${withVideo ? "Video" : "Voice"} Call with @${activeChatPartner}`; callStatus.textContent = "Connecting..."; localVideo.srcObject = localStream;
+      pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+      localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
+      pc.ontrack = (e) => { remoteVideo.srcObject = e.streams[0]; };
+      const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+      await createCallRoom(activeCallId, { callerUid: activeUser.uid, callerUsername: activeUser.username, withVideo, offer: { type: offer.type, sdp: offer.sdp }, status: "ringing" });
+      pc.onicecandidate = (e) => { if (e.candidate) addCallCandidate(activeCallId, "caller", e.candidate.toJSON()).catch(() => {}); };
+      subscribeCallCandidates(activeCallId, "callee", (c) => { pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
+      unsubCall = subscribeCallRoom(activeCallId, async (room) => {
+        if (room.answer && !pc.currentRemoteDescription) { await pc.setRemoteDescription(new RTCSessionDescription(room.answer)); callStatus.textContent = "Connected"; }
+        if (room.status === "ended") hangupCall(false);
+      });
+    }
+    async function hangupCall(notifyRemote = true) {
+      if (unsubCall) { unsubCall(); unsubCall = null; }
+      if (pc) { pc.close(); pc = null; }
+      if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
+      if (notifyRemote && activeCallId) await endCallRoom(activeCallId);
+      activeCallId = null; isMuted = false; isCamOff = false; toggleMuteBtn.textContent = "Mute"; toggleCamBtn.textContent = "Camera Off"; callOverlay.classList.remove("open");
+    }
+    voiceCallBtn.addEventListener("click", () => startCall(false)); videoCallBtn.addEventListener("click", () => startCall(true)); hangupBtn.addEventListener("click", () => hangupCall(true));
+    toggleMuteBtn.addEventListener("click", () => { if (!localStream) return; isMuted = !isMuted; localStream.getAudioTracks().forEach((t) => (t.enabled = !isMuted)); toggleMuteBtn.textContent = isMuted ? "Unmute" : "Mute"; });
+    toggleCamBtn.addEventListener("click", () => { if (!localStream) return; isCamOff = !isCamOff; localStream.getVideoTracks().forEach((t) => (t.enabled = !isCamOff)); toggleCamBtn.textContent = isCamOff ? "Camera On" : "Camera Off"; });
+
+    reportBtn.addEventListener("click", async () => {
+      if (!activeUser?.uid) return;
+      const res = await submitReportWithLatestMessages({ reporterUid: activeUser.uid, reporterUsername: activeUser.username, reportedUsername: activeChatPartner, threadId: activeThreadId, reason: "Reported from chat", messages: currentThreadMessages });
+      reportMsg.textContent = `Report ${res.id} sent with ${res.forwardedMessages.length} message(s).`;
+    });
+
+    // ADMIN DASHBOARD LOGIC
+    function renderTrafficGraph(logs) {
+      const loginsByHr = Array(24).fill(0), signupsByHr = Array(24).fill(0);
+      logs.forEach((l) => {
+        const h = typeof l.hour === "number" ? l.hour : 12;
+        if (l.type === "signup") signupsByHr[h]++; else loginsByHr[h]++;
+      });
+      const maxVal = Math.max(1, ...loginsByHr, ...signupsByHr);
+      const barW = 600 / 24;
+      let bars = "";
+      for (let h = 0; h < 24; h++) {
+        const x = h * barW + 2;
+        const lh = (loginsByHr[h] / maxVal) * 115;
+        const sh = (signupsByHr[h] / maxVal) * 115;
+        bars += `<rect x="${x}" y="${135 - lh}" width="${barW * 0.42}" height="${lh}" fill="#60a5fa" rx="2" />`;
+        bars += `<rect x="${x + barW * 0.44}" y="${135 - sh}" width="${barW * 0.42}" height="${sh}" fill="#f472b6" rx="2" />`;
+        if (h % 4 === 0) bars += `<text x="${x + 6}" y="152" fill="#ffd1dc" font-size="10">${String(h).padStart(2, "0")}:00</text>`;
+      }
+      trafficSvg.innerHTML = `<line x1="0" y1="135" x2="600" y2="135" stroke="rgba(255,255,255,0.25)" />` + bars;
     }
 
-    document.getElementById("sendReqBtn").addEventListener("click", async () => {
-      const inp = document.getElementById("reqUsernameInput");
-      await sendRequestToUser(inp.value);
-      inp.value = "";
-    });
+    function renderAdminUsers(term = "") {
+      const q = (term || "").trim().toLowerCase();
+      const members = adminCache.users.filter((u) => u.role !== "admin");
+      const filtered = members.filter((u) => !q || `${u.email || ""} ${u.phone || ""} ${u.username || ""} ${u.displayName || ""}`.toLowerCase().includes(q));
+      adminUsersList.innerHTML = filtered.slice(0, 25).map((u) => `
+        <div class="geden-member-card">
+          <div><strong>@${u.username || "user"}</strong> · ${u.displayName || "—"}<div style="font-size:0.75rem;color:#ffd1dc;">${u.email || ""} · ${u.phone || "no phone"} · ${u.gender || "unspecified"} ${u.blocked ? "· BLOCKED" : ""}</div></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="geden-btn" data-inspect="${u.uid}">Inspect</button>
+            <button type="button" class="geden-btn danger" data-block="${u.uid}" data-blocked="${!!u.blocked}">${u.blocked ? "Unblock" : "Block"}</button>
+          </div>
+        </div>
+      `).join("") || "<p style='font-size:0.82rem;color:#ffd1dc;'>No matching profiles.</p>";
 
-    document.getElementById("sendChatBtn").addEventListener("click", async () => {
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text || !activeThreadId) return;
-      const msgObj = { id: "local_" + Date.now(), senderUid: activeUser?.uid || "me", senderUsername: activeUser?.username || "me", text };
-      if (!localThreads[activeThreadId]) localThreads[activeThreadId] = [];
-      localThreads[activeThreadId].push(msgObj);
-      renderThreadMessages(localThreads[activeThreadId]);
-      inp.value = "";
-      document.getElementById("icebreakerStatusMsg").textContent = "";
-
-      if (activeUser?.uid) {
-        try {
-          await sendThreadMessage({ threadId: activeThreadId, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: activeChatPartner, text });
-        } catch {}
-      }
-    });
-
-    document.getElementById("reportBtn").addEventListener("click", async () => {
-      if (!activeUser?.uid) return;
-      const res = await submitReportWithLatestMessages({
-        reporterUid: activeUser.uid,
-        reporterUsername: activeUser.username,
-        reportedUsername: activeChatPartner,
-        threadId: activeThreadId,
-        reason: "Reported from chat",
-        messages: currentThreadMessages,
-      });
-      document.getElementById("reportMsg").textContent = `Report ${res.id} sent with ${res.forwardedMessages.length} latest message(s).`;
-    });
+      adminUsersList.querySelectorAll("[data-inspect]").forEach((btn) => btn.addEventListener("click", () => {
+        const u = adminCache.users.find((x) => x.uid === btn.dataset.inspect); if (!u) return;
+        adminInspector.style.display = "block";
+        adminInspector.innerHTML = `<strong>Profile Inspector: @${u.username}</strong><p>Name: ${u.displayName || "—"} | Gender: ${u.gender || "—"} | Email: ${u.email || "—"} | Phone: ${u.phone || "—"}</p><p>Intents: ${(u.lookingFor || []).join(", ") || "—"} | Attributes: ${(u.attributes || []).join(", ") || "—"}</p><p>Bio: ${u.bio || "—"}</p>`;
+      }));
+      adminUsersList.querySelectorAll("[data-block]").forEach((btn) => btn.addEventListener("click", async () => {
+        const nextBlocked = btn.dataset.blocked !== "true";
+        await setUserBlockedStatus(btn.dataset.block, nextBlocked);
+        loadAdmin();
+      }));
+    }
 
     async function loadAdmin() {
-      const box = document.getElementById("adminQueueBox");
       try {
-        const { reports, messages } = await fetchAdminModerationData();
-        box.innerHTML = reports.map((r) => `<div><strong>${r.id}</strong> @${r.reportedUsername}: ${(r.forwardedMessages || []).map((m) => `[${m.msgId}] ${m.text}`).join(" | ")}</div>`).join("")
-          + `<hr><div><strong>Latest 5 Messages:</strong> ${messages.slice(-5).map((m) => `[${m.id}] ${m.senderUsername}: ${m.text}`).join(" / ")}</div>`;
-      } catch (e) { box.textContent = e.message; }
+        const data = await fetchAdminModerationData();
+        adminCache = data;
+        const members = data.users.filter((u) => u.role !== "admin");
+        const now = Date.now();
+        const dayAgo = now - 86400000, weekAgo = now - 7 * 86400000;
+        const toMs = (ts) => ts?.toMillis ? ts.toMillis() : (ts?.seconds ? ts.seconds * 1000 : 0);
+
+        kpiTotalSignups.textContent = members.length;
+        kpiTodaySignups.textContent = members.filter((u) => toMs(u.createdAt) >= dayAgo).length;
+        kpiWeekSignups.textContent = members.filter((u) => toMs(u.createdAt) >= weekAgo).length;
+        kpiMen.textContent = members.filter((u) => u.gender === "man").length;
+        kpiWomen.textContent = members.filter((u) => u.gender === "woman").length;
+
+        const openAlerts = data.reports.filter((r) => r.status !== "resolved");
+        kpiAlerts.textContent = openAlerts.length;
+
+        const acceptedReqs = data.requests.filter((r) => r.status === "accepted");
+        const matchedUsers = new Set(acceptedReqs.flatMap((r) => [(r.fromUsername || "").toLowerCase(), (r.toUsername || "").toLowerCase()]));
+        kpiMatched.textContent = acceptedReqs.length;
+        kpiNeedMatch.textContent = Math.max(0, members.filter((u) => !matchedUsers.has((u.username || "").toLowerCase())).length);
+
+        renderTrafficGraph(data.trafficLogs);
+        adminAlertsBox.innerHTML = openAlerts.length ? openAlerts.map((r) => `
+          <div class="geden-member-card">
+            <div><strong>Alert: @${r.reportedUsername}</strong> — ${r.reason || "Reported"}<div style="font-size:0.75rem;color:#ffd1dc;">By @${r.reporterUsername} · ${(r.forwardedMessages || []).map((m) => `[${m.msgId}] ${m.text}`).join(" | ")}</div></div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="geden-btn danger" data-alert-block="${r.reportedUsername}">Block Account</button>
+              <button type="button" class="geden-btn" data-alert-resolve="${r.id}">Dismiss</button>
+            </div>
+          </div>
+        `).join("") : "<p style='font-size:0.82rem;color:#6ee7b7;'>No pending block/report alerts.</p>";
+
+        adminAlertsBox.querySelectorAll("[data-alert-block]").forEach((btn) => btn.addEventListener("click", async () => {
+          const target = adminCache.users.find((u) => (u.username || "").toLowerCase() === btn.dataset.alertBlock.toLowerCase());
+          if (target) { await setUserBlockedStatus(target.uid, true); loadAdmin(); }
+        }));
+        adminAlertsBox.querySelectorAll("[data-alert-resolve]").forEach((btn) => btn.addEventListener("click", async () => {
+          await resolveReport(btn.dataset.alertResolve, "resolved"); loadAdmin();
+        }));
+
+        renderAdminUsers(adminSearchInput.value);
+      } catch (e) { adminAlertsBox.textContent = `Admin load error: ${e.message}`; }
     }
-    document.getElementById("refreshAdminBtn").addEventListener("click", loadAdmin);
-    document.getElementById("blockUnameBtn").addEventListener("click", async () => {
-      const u = document.getElementById("blockUnameInput").value.trim().toLowerCase();
-      const target = await findUserByUsername(u);
-      if (!target?.uid) { document.getElementById("adminBlockMsg").textContent = "User not found."; return; }
-      await setUserBlockedStatus(target.uid, true);
-      document.getElementById("adminBlockMsg").textContent = `Blocked @${u}.`;
+    refreshAdminBtn.addEventListener("click", loadAdmin);
+    adminSearchBtn.addEventListener("click", () => renderAdminUsers(adminSearchInput.value));
+    adminSearchInput.addEventListener("keyup", (e) => { if (e.key === "Enter") renderAdminUsers(adminSearchInput.value); });
+    createMatchBtn.addEventListener("click", async () => {
+      try { await adminCreateMatch(matchUserA.value, matchUserB.value); matchStatusMsg.textContent = `Paired @${matchUserA.value.trim().toLowerCase()} & @${matchUserB.value.trim().toLowerCase()}.`; matchUserA.value = ""; matchUserB.value = ""; loadAdmin(); }
+      catch (e) { matchStatusMsg.textContent = e.message; }
     });
 
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
+    // Auth
+    authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const password = document.getElementById("authPassword").value;
-      const msg = document.getElementById("authMsg");
+      const email = authEmail.value.trim().toLowerCase(), password = authPassword.value;
       try {
         if (authMode === "signup") {
-          if (!document.getElementById("authAgeCheck").checked) { msg.textContent = "Confirm legal age first."; msg.className = "geden-auth-msg error"; return; }
-          const res = await signupAccount({ email, username: document.getElementById("authUsername").value, password, confirmPassword: document.getElementById("authConfirm").value });
-          document.getElementById("authEmail").value = res.email;
-          document.getElementById("authPassword").value = "";
-          msg.textContent = "Sign up successful! Please log in."; msg.className = "geden-auth-msg ok";
-          setAuthMode("login", true);
+          if (!authAgeCheck.checked) { authMsg.textContent = "Confirm legal age first."; authMsg.className = "geden-auth-msg error"; return; }
+          const res = await signupAccount({ email, username: authUsername.value, password, confirmPassword: authConfirm.value });
+          authEmail.value = res.email; authPassword.value = ""; authMsg.textContent = "Sign up successful! Please log in."; authMsg.className = "geden-auth-msg ok"; setAuthMode("login", true);
         } else {
-          const u = await loginUser({ email, password });
-          notifiedUid = u.uid;
-          msg.textContent = "Logged in!"; msg.className = "geden-auth-msg ok";
-          setTimeout(() => authModal.classList.remove("open"), 500);
+          const u = await loginUser({ email, password }); notifiedUid = u.uid; authMsg.textContent = "Logged in!"; authMsg.className = "geden-auth-msg ok"; setTimeout(() => authModal.classList.remove("open"), 400);
         }
-      } catch (err) { msg.textContent = err.message; msg.className = "geden-auth-msg error"; }
+      } catch (err) { authMsg.textContent = err.message; authMsg.className = "geden-auth-msg error"; }
     });
-
-    document.getElementById("sendEmailVerifyBtn").addEventListener("click", async () => {
-      await sendProfileVerificationEmail();
-      document.getElementById("emailVerifyStatus").textContent = "Verification email sent.";
-    });
-    document.getElementById("checkEmailVerifyBtn").addEventListener("click", async () => {
-      const u = await refreshCurrentUser();
-      document.getElementById("emailVerifyStatus").textContent = u?.emailVerified ? "Verified" : "Not verified yet";
-    });
-    document.getElementById("logoutBtn").addEventListener("click", () => logoutUser());
+    sendEmailVerifyBtn.addEventListener("click", async () => { await sendProfileVerificationEmail(); emailVerifyStatus.textContent = "Fresh verification link sent (check Inbox/Spam)."; });
+    checkEmailVerifyBtn.addEventListener("click", async () => { const u = await refreshCurrentUser(); emailVerifyStatus.textContent = u?.emailVerified ? "Verified" : "Not verified yet"; });
+    logoutBtn.addEventListener("click", () => logoutUser());
 
     watchAuth(async (user) => {
       if (!user) {
         activeUser = null; notifiedUid = null;
         if (unsubscribeThread) { unsubscribeThread(); unsubscribeThread = null; }
-        document.getElementById("guestNav").style.display = "flex";
-        document.getElementById("userNav").classList.remove("show");
-        document.getElementById("dashboardWrap").classList.remove("open");
+        if (unsubscribeConfessions) { unsubscribeConfessions(); unsubscribeConfessions = null; }
+        guestNav.style.display = "flex"; userNav.classList.remove("show"); dashboardWrap.classList.remove("open");
         return;
       }
       let data = {};
       try { const snap = await getDoc(doc(db, "users", user.uid)); data = snap.exists() ? snap.data() : {}; } catch {}
       const admin = isAdminEmail(user.email);
       if (admin && notifiedUid !== user.uid) { notifiedUid = user.uid; await notifyAdminLogin(user.email); }
-      activeUser = { uid: user.uid, email: user.email, username: admin ? "admin" : (data.username || user.email.split("@")[0]), role: admin ? "admin" : "user" };
-      document.getElementById("guestNav").style.display = "none";
-      document.getElementById("userNav").classList.add("show");
-      document.getElementById("headerUserLabel").textContent = `Hi, ${admin ? "Admin" : activeUser.username}`;
-      document.getElementById("dashUsername").textContent = activeUser.username;
-      document.getElementById("adminNavBtn").style.display = admin ? "block" : "none";
-      document.getElementById("dashboardWrap").classList.add("open");
+      activeUser = { uid: user.uid, email: user.email, username: data.username || user.email.split("@")[0], role: admin ? "admin" : "user" };
+      guestNav.style.display = "none"; userNav.classList.add("show");
+      headerUserLabel.textContent = `Hi, ${admin ? "Admin" : activeUser.username}`;
+      dashUsername.textContent = activeUser.username;
+      dashboardWrap.classList.add("open");
 
-      document.getElementById("profDisplayName").value = data.displayName || "";
-      document.getElementById("profGender").value = data.gender || "unspecified";
+      document.querySelectorAll(".member-nav").forEach((b) => (b.style.display = admin ? "none" : "block"));
+      document.querySelectorAll(".admin-nav").forEach((b) => (b.style.display = admin ? "block" : "none"));
+
+      if (admin) {
+        openDashView("admin");
+        return;
+      }
+
+      openDashView("update");
+      profDisplayName.value = data.displayName || ""; profGender.value = data.gender || "unspecified";
       selectedIntents = Array.isArray(data.lookingFor) ? [...data.lookingFor] : ["love"];
       document.querySelectorAll("#intentChips .geden-chip").forEach((c) => c.classList.toggle("active", selectedIntents.includes(c.dataset.intent)));
       selectedAttrs = Array.isArray(data.attributes) ? [...data.attributes] : [];
       selectedAttrs.forEach((a) => { if (!allAttrs.includes(a)) allAttrs.push(a); });
       renderAttrs();
-      document.getElementById("profLikes").value = data.likes || "";
-      document.getElementById("profDislikes").value = data.dislikes || "";
-      document.getElementById("profBio").value = data.bio || "";
-      document.getElementById("profPhone").value = data.phone || "";
-      userMedia = Array.isArray(data.media) ? [...data.media] : [];
-      renderMedia();
+      profLikes.value = data.likes || ""; profDislikes.value = data.dislikes || ""; profBio.value = data.bio || ""; profPhone.value = data.phone || "";
+      userMedia = Array.isArray(data.media) ? [...data.media] : []; userFavorites = Array.isArray(data.favorites) ? [...data.favorites] : [];
+      renderMedia(); renderFavorites();
       const p = data.privacy || {};
-      document.getElementById("privShowProfile").checked = p.showProfile !== false;
-      document.getElementById("privShowAttrs").checked = p.showAttributes !== false;
-      document.getElementById("privShowBio").checked = p.showBio !== false;
-      document.getElementById("privShowMedia").checked = p.showMedia !== false;
-      document.getElementById("privShowPhone").checked = p.showPhone === true;
-      document.getElementById("emailVerifyStatus").textContent = user.emailVerified ? "Verified" : "Not verified";
-      runSearch();
-      loadRequests();
+      privShowProfile.checked = p.showProfile !== false; privShowAttrs.checked = p.showAttributes !== false; privShowBio.checked = p.showBio !== false; privShowMedia.checked = p.showMedia !== false; privShowPhone.checked = p.showPhone === true;
+      emailVerifyStatus.textContent = user.emailVerified ? "Verified" : "Not verified";
+      try { calEvents = await fetchCalendarEvents(user.uid); } catch { calEvents = []; }
+      renderCalendar(); runSearch(); loadRequests();
     });
   </script>
 </body>
