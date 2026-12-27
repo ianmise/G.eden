@@ -507,7 +507,36 @@
       createCallRoom, subscribeCallRoom, addCallCandidate, subscribeCallCandidates, endCallRoom, db,
     } from "./auth.js?v=11";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
+const $ = (id) => document.getElementById(id);
+const viewFaq = $("view-faq");
+const panelTitle = $("panelTitle");
+const panelText = $("panelText");
+const dashTitle = $("dashTitle");
+const dashUsername = $("dashUsername");
+const authModal = $("authModal");
+const authForm = $("authForm");
+const authTitle = $("authTitle");
+const authEmail = $("authEmail");
+const authUsername = $("authUsername");
+const authPassword = $("authPassword");
+const authConfirm = $("authConfirm");
+const authAgeCheck = $("authAgeCheck");
+const authSignupFields = $("authSignupFields");
+const authConfirmWrap = $("authConfirmWrap");
+const authSubmitBtn = $("authSubmitBtn");
+const authSwitchText = $("authSwitchText");
+const authSwitchBtn = $("authSwitchBtn");
+const authMsg = $("authMsg");
+const openLoginBtn = $("openLoginBtn");
+const openSignupBtn = $("openSignupBtn");
+const beginStoryBtn = $("beginStoryBtn");
+const closeAuthBtn = $("closeAuthBtn");
+const togglePassBtn = $("togglePassBtn");
+const logoutBtn = $("logoutBtn");
+const guestNav = $("guestNav");
+const userNav = $("userNav");
+const headerUserLabel = $("headerUserLabel");
+const dashboardWrap = $("dashboardWrap");
     const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
     const SUGGESTED_ATTRS = ["Kind", "Hardworking", "Honest", "Loyal", "Romantic", "Ambitious", "Good listener"];
     const FAQS = [
