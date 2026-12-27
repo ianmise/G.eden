@@ -75,7 +75,6 @@
     .geden-member-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .geden-status-msg { font-size: 0.8rem; color: #6ee7b7; margin: 4px 0 8px; min-height: 16px; }
 
-    /* Admin KPI Grid & Traffic Graph */
     .admin-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-bottom: 12px; }
     .admin-kpi { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 10px 12px; }
     .admin-kpi small { display: block; color: #ffd1dc; font-size: 0.72rem; }
@@ -217,7 +216,6 @@
       <div class="geden-dashboard-wrap" id="dashboardWrap">
         <div class="geden-dash-shell">
           <aside class="geden-dash-sidebar" id="dashSidebar">
-            <!-- Member nav -->
             <button type="button" class="geden-dash-nav-btn member-nav active" data-view="update">Update my profile</button>
             <button type="button" class="geden-dash-nav-btn member-nav" data-view="preview">See my profile</button>
             <button type="button" class="geden-dash-nav-btn member-nav" data-view="media">Upload / Remove Photo / Video</button>
@@ -227,7 +225,6 @@
             <button type="button" class="geden-dash-nav-btn member-nav" data-view="messages">Messages &amp; Chats</button>
             <button type="button" class="geden-dash-nav-btn member-nav" data-view="faq">&#10084;&#65039; FAQ</button>
             <button type="button" class="geden-dash-nav-btn member-nav" data-view="quotes">Quote of the day &amp; week</button>
-            <!-- Admin-only oversight nav (no profile/matching) -->
             <button type="button" class="geden-dash-nav-btn admin-nav" data-view="admin" style="display:none;">Admin Dashboard</button>
             <button type="button" class="geden-dash-nav-btn admin-nav" data-view="confessions" style="display:none;">Confession Wall Oversight</button>
           </aside>
@@ -241,7 +238,6 @@
               </div>
             </div>
 
-            <!-- Member Views -->
             <div class="dash-view" id="view-update">
               <input id="profDisplayName" class="geden-input" placeholder="Display name / nickname" />
               <select id="profGender" class="geden-select"><option value="unspecified">Gender (optional)</option><option value="man">Man</option><option value="woman">Woman</option></select>
@@ -364,13 +360,11 @@
               <div class="geden-faq-item"><h5>Quote of the Week</h5><p id="dashQotw"></p></div>
             </div>
 
-            <!-- FULL ADMIN OVERSIGHT DASHBOARD -->
             <div class="dash-view" id="view-admin" style="display:none;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
                 <strong>Platform Oversight (Read-Only Admin Mode)</strong>
                 <button type="button" class="geden-btn primary" id="refreshAdminBtn">Refresh Telemetry</button>
               </div>
-
               <div class="admin-kpi-grid">
                 <div class="admin-kpi"><small>Total Signups</small><strong id="kpiTotalSignups">0</strong></div>
                 <div class="admin-kpi"><small>Signups Today</small><strong id="kpiTodaySignups">0</strong></div>
@@ -381,15 +375,13 @@
                 <div class="admin-kpi"><small>Matchups Needed</small><strong id="kpiNeedMatch">0</strong></div>
                 <div class="admin-kpi"><small>Complete Matchups</small><strong id="kpiMatched">0</strong></div>
               </div>
-
               <div class="admin-graph-box">
                 <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:6px;">
                   <strong>Traffic Graph: Logins vs. Signups by Hour</strong>
-                  <span style="color:#60a5fa;">■ Logins</span> <span style="color:#f472b6;">■ Signups</span>
+                  <span><span style="color:#60a5fa;">&#9632; Logins</span> <span style="color:#f472b6;">&#9632; Signups</span></span>
                 </div>
                 <svg id="trafficSvg" viewBox="0 0 600 160" aria-label="Traffic graph"></svg>
               </div>
-
               <div class="geden-faq-item">
                 <h5>Manual Matchup Pairing</h5>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -399,12 +391,10 @@
                 </div>
                 <div class="geden-status-msg" id="matchStatusMsg"></div>
               </div>
-
               <div class="geden-faq-item">
                 <h5>Block Alerts &amp; Suspicious Reports</h5>
                 <div id="adminAlertsBox">Loading alerts...</div>
               </div>
-
               <div class="geden-faq-item">
                 <h5>Search &amp; Inspect All Profiles (Email, Phone, Username, Name)</h5>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -434,7 +424,6 @@
     </section>
   </div>
 
-  <!-- WebRTC Call Modal -->
   <div class="geden-call-overlay" id="callOverlay">
     <div class="geden-call-card">
       <h3 id="callTitle" style="margin:0 0 4px;">Call</h3>
@@ -448,7 +437,6 @@
     </div>
   </div>
 
-  <!-- 15 Full Disclaimers Modal -->
   <div class="geden-modal-overlay" id="gedenDisclaimersModal" role="dialog" aria-modal="true" aria-labelledby="disclaimersHeading">
     <div class="geden-modal-box">
       <div class="geden-modal-header"><h2 id="disclaimersHeading">g.eden Disclaimers (15)</h2><button type="button" class="geden-modal-close" id="closeDisclaimersBtn">&times;</button></div>
@@ -494,7 +482,7 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js?v=11"></script>
+  <script type="module" src="./auth.js?v=12"></script>
   <script type="module">
     import {
       signupAccount, loginUser, logoutUser, watchAuth, updateUserProfile,
@@ -505,38 +493,152 @@
       postConfession, subscribeConfessions, deleteConfession,
       fetchCalendarEvents, saveCalendarEvent, deleteCalendarEvent, saveUserFavorites,
       createCallRoom, subscribeCallRoom, addCallCandidate, subscribeCallCandidates, endCallRoom, db,
-    } from "./auth.js?v=11";
+    } from "./auth.js?v=12";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-const $ = (id) => document.getElementById(id);
-const viewFaq = $("view-faq");
-const panelTitle = $("panelTitle");
-const panelText = $("panelText");
-const dashTitle = $("dashTitle");
-const dashUsername = $("dashUsername");
-const authModal = $("authModal");
-const authForm = $("authForm");
-const authTitle = $("authTitle");
-const authEmail = $("authEmail");
-const authUsername = $("authUsername");
-const authPassword = $("authPassword");
-const authConfirm = $("authConfirm");
-const authAgeCheck = $("authAgeCheck");
-const authSignupFields = $("authSignupFields");
-const authConfirmWrap = $("authConfirmWrap");
-const authSubmitBtn = $("authSubmitBtn");
-const authSwitchText = $("authSwitchText");
-const authSwitchBtn = $("authSwitchBtn");
-const authMsg = $("authMsg");
-const openLoginBtn = $("openLoginBtn");
-const openSignupBtn = $("openSignupBtn");
-const beginStoryBtn = $("beginStoryBtn");
-const closeAuthBtn = $("closeAuthBtn");
-const togglePassBtn = $("togglePassBtn");
-const logoutBtn = $("logoutBtn");
-const guestNav = $("guestNav");
-const userNav = $("userNav");
-const headerUserLabel = $("headerUserLabel");
-const dashboardWrap = $("dashboardWrap");
+
+    const $ = (id) => document.getElementById(id);
+    const viewFaq = $("view-faq");
+    const panelTitle = $("panelTitle");
+    const panelText = $("panelText");
+    const dashTitle = $("dashTitle");
+    const dashUsername = $("dashUsername");
+    const dashQotd = $("dashQotd");
+    const dashQotw = $("dashQotw");
+    const publicQuoteOfDay = $("publicQuoteOfDay");
+    const publicQuoteOfWeek = $("publicQuoteOfWeek");
+    const themeSlotLabel = $("themeSlotLabel");
+    const beltTrack = $("beltTrack");
+    const pauseBeltBtn = $("pauseBeltBtn");
+    const beginStoryBtn = $("beginStoryBtn");
+    const sidebar = $("dashSidebar");
+    const hamburgerBtn = $("hamburgerBtn");
+    const guestNav = $("guestNav");
+    const userNav = $("userNav");
+    const headerUserLabel = $("headerUserLabel");
+    const dashboardWrap = $("dashboardWrap");
+    const logoutBtn = $("logoutBtn");
+
+    const authModal = $("authModal");
+    const authForm = $("authForm");
+    const authTitle = $("authTitle");
+    const authEmail = $("authEmail");
+    const authUsername = $("authUsername");
+    const authPassword = $("authPassword");
+    const authConfirm = $("authConfirm");
+    const authAgeCheck = $("authAgeCheck");
+    const authSignupFields = $("authSignupFields");
+    const authConfirmWrap = $("authConfirmWrap");
+    const authSubmitBtn = $("authSubmitBtn");
+    const authSwitchText = $("authSwitchText");
+    const authSwitchBtn = $("authSwitchBtn");
+    const authMsg = $("authMsg");
+    const openLoginBtn = $("openLoginBtn");
+    const openSignupBtn = $("openSignupBtn");
+    const closeAuthBtn = $("closeAuthBtn");
+    const togglePassBtn = $("togglePassBtn");
+
+    const disclaimersModal = $("gedenDisclaimersModal");
+    const closeDisclaimersBtn = $("closeDisclaimersBtn");
+
+    const profDisplayName = $("profDisplayName");
+    const profGender = $("profGender");
+    const customAttrInput = $("customAttrInput");
+    const addAttrBtn = $("addAttrBtn");
+    const attrGrid = $("attrGrid");
+    const profLikes = $("profLikes");
+    const profDislikes = $("profDislikes");
+    const profBio = $("profBio");
+    const privShowProfile = $("privShowProfile");
+    const privShowAttrs = $("privShowAttrs");
+    const privShowBio = $("privShowBio");
+    const privShowMedia = $("privShowMedia");
+    const privShowPhone = $("privShowPhone");
+    const profPhone = $("profPhone");
+    const sendEmailVerifyBtn = $("sendEmailVerifyBtn");
+    const checkEmailVerifyBtn = $("checkEmailVerifyBtn");
+    const emailVerifyStatus = $("emailVerifyStatus");
+    const saveProfileBtn = $("saveProfileBtn");
+    const saveProfileMsg = $("saveProfileMsg");
+    const myProfilePreview = $("myProfilePreview");
+    const mediaStatus = $("mediaStatus");
+    const mediaGrid = $("mediaGrid");
+    const favoritesList = $("favoritesList");
+
+    const confessionInput = $("confessionInput");
+    const confessionAnonCheck = $("confessionAnonCheck");
+    const postConfessionBtn = $("postConfessionBtn");
+    const confessionStatus = $("confessionStatus");
+    const confessionsFeed = $("confessionsFeed");
+
+    const calPrevBtn = $("calPrevBtn");
+    const calNextBtn = $("calNextBtn");
+    const calMonthLabel = $("calMonthLabel");
+    const calSelectedLabel = $("calSelectedLabel");
+    const calGrid = $("calGrid");
+    const calEventTitle = $("calEventTitle");
+    const calEventNotes = $("calEventNotes");
+    const saveCalEventBtn = $("saveCalEventBtn");
+    const clearCalFormBtn = $("clearCalFormBtn");
+    const calStatusMsg = $("calStatusMsg");
+    const calDayEvents = $("calDayEvents");
+
+    const searchInput = $("searchInput");
+    const genderFilter = $("genderFilter");
+    const searchBtn = $("searchBtn");
+    const searchStatusMsg = $("searchStatusMsg");
+    const searchResults = $("searchResults");
+    const reqUsernameInput = $("reqUsernameInput");
+    const sendReqBtn = $("sendReqBtn");
+    const refreshReqsBtn = $("refreshReqsBtn");
+    const reqStatusMsg = $("reqStatusMsg");
+    const requestsList = $("requestsList");
+    const chatArea = $("chatArea");
+    const chatPartnerName = $("chatPartnerName");
+    const chatThreadLabel = $("chatThreadLabel");
+    const icebreakersRow = $("icebreakersRow");
+    const icebreakerStatusMsg = $("icebreakerStatusMsg");
+    const chatLog = $("chatLog");
+    const chatInput = $("chatInput");
+    const sendChatBtn = $("sendChatBtn");
+    const recordVoiceBtn = $("recordVoiceBtn");
+    const voicePreviewBar = $("voicePreviewBar");
+    const voicePreviewAudio = $("voicePreviewAudio");
+    const sendVoiceNoteBtn = $("sendVoiceNoteBtn");
+    const cancelVoiceNoteBtn = $("cancelVoiceNoteBtn");
+    const voiceCallBtn = $("voiceCallBtn");
+    const videoCallBtn = $("videoCallBtn");
+    const reportBtn = $("reportBtn");
+    const reportMsg = $("reportMsg");
+
+    const callOverlay = $("callOverlay");
+    const callTitle = $("callTitle");
+    const callStatus = $("callStatus");
+    const localVideo = $("localVideo");
+    const remoteVideo = $("remoteVideo");
+    const toggleMuteBtn = $("toggleMuteBtn");
+    const toggleCamBtn = $("toggleCamBtn");
+    const hangupBtn = $("hangupBtn");
+
+    const refreshAdminBtn = $("refreshAdminBtn");
+    const kpiTotalSignups = $("kpiTotalSignups");
+    const kpiTodaySignups = $("kpiTodaySignups");
+    const kpiWeekSignups = $("kpiWeekSignups");
+    const kpiMen = $("kpiMen");
+    const kpiWomen = $("kpiWomen");
+    const kpiAlerts = $("kpiAlerts");
+    const kpiNeedMatch = $("kpiNeedMatch");
+    const kpiMatched = $("kpiMatched");
+    const trafficSvg = $("trafficSvg");
+    const matchUserA = $("matchUserA");
+    const matchUserB = $("matchUserB");
+    const createMatchBtn = $("createMatchBtn");
+    const matchStatusMsg = $("matchStatusMsg");
+    const adminAlertsBox = $("adminAlertsBox");
+    const adminSearchInput = $("adminSearchInput");
+    const adminSearchBtn = $("adminSearchBtn");
+    const adminUsersList = $("adminUsersList");
+    const adminInspector = $("adminInspector");
+
     const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
     const SUGGESTED_ATTRS = ["Kind", "Hardworking", "Honest", "Loyal", "Romantic", "Ambitious", "Good listener"];
     const FAQS = [
@@ -556,7 +658,7 @@ const dashboardWrap = $("dashboardWrap");
     document.documentElement.style.setProperty("--top-bg", t.top);
     document.documentElement.style.setProperty("--bottom-bg", t.bottom);
     document.documentElement.style.setProperty("--card-pad", t.pad);
-    document.getElementById("themeSlotLabel").textContent = `Quote of the Day · 2h Theme #${(slot % 12) + 1}`;
+    themeSlotLabel.textContent = `Quote of the Day · 2h Theme #${(slot % 12) + 1}`;
 
     (async function loadQuotes() {
       let daily = ["Real love feels like coming home after a long journey."];
@@ -567,10 +669,8 @@ const dashboardWrap = $("dashboardWrap");
       publicQuoteOfDay.textContent = d; publicQuoteOfWeek.textContent = w; dashQotd.textContent = d; dashQotw.textContent = w;
     })();
 
-    const beltTrack = document.getElementById("beltTrack");
     pauseBeltBtn.addEventListener("click", () => { pauseBeltBtn.textContent = beltTrack.classList.toggle("paused") ? "Resume Belt" : "Pause Belt"; });
 
-    const disclaimersModal = document.getElementById("gedenDisclaimersModal");
     const closeDisclaimers = () => { disclaimersModal.classList.remove("open"); document.body.style.overflow = ""; };
     closeDisclaimersBtn.addEventListener("click", closeDisclaimers);
     disclaimersModal.addEventListener("click", (e) => { if (e.target === disclaimersModal) closeDisclaimers(); });
@@ -589,13 +689,12 @@ const dashboardWrap = $("dashboardWrap");
 
     viewFaq.innerHTML = FAQS.map(([q, a]) => `<div class="geden-faq-item"><h5>${q}</h5><p>${a}</p></div>`).join("");
 
-    const sidebar = document.getElementById("dashSidebar");
     hamburgerBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
 
     function openDashView(viewName) {
       document.querySelectorAll(".geden-dash-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === viewName));
       document.querySelectorAll(".dash-view").forEach((el) => (el.style.display = "none"));
-      document.getElementById("view-" + viewName).style.display = "block";
+      $("view-" + viewName).style.display = "block";
       dashTitle.textContent = viewName === "admin" ? "Admin Dashboard" : viewName.replace(/^\w/, (c) => c.toUpperCase());
       sidebar.classList.remove("open");
       if (viewName === "preview") renderMyPreview();
@@ -607,7 +706,6 @@ const dashboardWrap = $("dashboardWrap");
     }
     document.querySelectorAll(".geden-dash-nav-btn").forEach((btn) => btn.addEventListener("click", () => openDashView(btn.dataset.view)));
 
-    const authModal = document.getElementById("authModal");
     let authMode = "login";
     function setAuthMode(mode, keepMsg = false) {
       authMode = mode;
@@ -656,7 +754,7 @@ const dashboardWrap = $("dashboardWrap");
       });
     }
     function bindMediaInput(id) {
-      document.getElementById(id).addEventListener("change", (e) => {
+      $(id).addEventListener("change", (e) => {
         const f = e.target.files?.[0]; if (!f) return;
         const isVideo = f.type.startsWith("video/");
         if (isVideo && f.size > MAX_VIDEO_BYTES) { mediaStatus.textContent = "Video exceeds 10 MB limit."; return; }
@@ -728,7 +826,6 @@ const dashboardWrap = $("dashboardWrap");
       if (activeUser?.uid) try { await postConfession({ uid: activeUser.uid, username: activeUser.username, text, isAnonymous, anonLabel }); } catch {}
     });
 
-    // Calendar (Jan 1, 2027 -> infinity)
     let calYear = 2027, calMonth = 0, calSelectedKey = "2027-01-01", calEditingId = null, calEvents = [];
     const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     function renderCalendar() {
@@ -766,7 +863,6 @@ const dashboardWrap = $("dashboardWrap");
     });
     clearCalFormBtn.addEventListener("click", () => { calEditingId = null; calEventTitle.value = ""; calEventNotes.value = ""; });
 
-    // Icebreakers & Member Search
     const hr = new Date().getHours();
     const starters = hr < 12 ? ["Good morning! How are you?", "What are you looking forward to today?"] : hr < 18 ? ["Good afternoon! How is your day coming?", "How's your day going?"] : ["Good evening! How was your day?", "How are you unwinding tonight?"];
     starters.forEach((s) => { const b = document.createElement("button"); b.type = "button"; b.className = "geden-chip"; b.textContent = s; b.onclick = () => { chatInput.value = s; chatInput.focus(); icebreakerStatusMsg.textContent = `Ready to send: "${s}"`; }; icebreakersRow.appendChild(b); });
@@ -859,7 +955,6 @@ const dashboardWrap = $("dashboardWrap");
       }
     });
 
-    // Voice Notes
     let mediaRecorder = null, voiceChunks = [], voiceStartMs = 0, pendingVoiceDataUrl = "", pendingVoiceSec = 0;
     recordVoiceBtn.addEventListener("click", async () => {
       if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); recordVoiceBtn.textContent = "Record Voice Note"; return; }
@@ -886,7 +981,6 @@ const dashboardWrap = $("dashboardWrap");
     });
     cancelVoiceNoteBtn.addEventListener("click", () => { pendingVoiceDataUrl = ""; voicePreviewBar.style.display = "none"; });
 
-    // WebRTC Calls
     let pc = null, localStream = null, activeCallId = null, unsubCall = null, isMuted = false, isCamOff = false;
     async function startCall(withVideo) {
       if (!activeThreadId || !activeUser?.uid) { icebreakerStatusMsg.textContent = "Open a chat first."; return; }
@@ -924,7 +1018,6 @@ const dashboardWrap = $("dashboardWrap");
       reportMsg.textContent = `Report ${res.id} sent with ${res.forwardedMessages.length} message(s).`;
     });
 
-    // ADMIN DASHBOARD LOGIC
     function renderTrafficGraph(logs) {
       const loginsByHr = Array(24).fill(0), signupsByHr = Array(24).fill(0);
       logs.forEach((l) => {
@@ -1024,7 +1117,6 @@ const dashboardWrap = $("dashboardWrap");
       catch (e) { matchStatusMsg.textContent = e.message; }
     });
 
-    // Auth
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = authEmail.value.trim().toLowerCase(), password = authPassword.value;
@@ -1063,10 +1155,7 @@ const dashboardWrap = $("dashboardWrap");
       document.querySelectorAll(".member-nav").forEach((b) => (b.style.display = admin ? "none" : "block"));
       document.querySelectorAll(".admin-nav").forEach((b) => (b.style.display = admin ? "block" : "none"));
 
-      if (admin) {
-        openDashView("admin");
-        return;
-      }
+      if (admin) { openDashView("admin"); return; }
 
       openDashView("update");
       profDisplayName.value = data.displayName || ""; profGender.value = data.gender || "unspecified";
