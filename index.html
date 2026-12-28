@@ -161,19 +161,6 @@
           <div class="geden-slide"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-angela-roma-7479899.jpg" alt="" onerror="this.parentElement.remove()"></div>
-
-          <div class="geden-slide geden-about-card" aria-hidden="true"><h2>Where two <em>worlds</em> find the same sky.</h2><p>Meet for love, companionship, or friendship according to your preferences.</p></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-tim-samuel-5845304.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-silverkblack-39219352.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-ron-lach-9586538.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-rebornfilmes-34572489.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-rdne-5637806.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-megan-ruth-192440753-11494612.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-luis-delgado-1453683203-34639852.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-angela-roma-7479899.jpg" alt="" onerror="this.parentElement.remove()"></div>
         </div>
       </div>
       <div class="geden-belt-controls">
@@ -382,6 +369,13 @@
                 <svg id="trafficSvg" viewBox="0 0 600 160" aria-label="Traffic graph"></svg>
               </div>
               <div class="geden-faq-item">
+                <h5>Suggested Matches (Systematic Auto-Pairing)</h5>
+                <p style="font-size:0.78rem;color:#ffd1dc;margin:0 0 8px;">
+                  Scores members by shared intents, attributes, and gender fit. Only low-overlap pairs need your manual review.
+                </p>
+                <div id="autoMatchesBox">Loading suggestions...</div>
+              </div>
+              <div class="geden-faq-item">
                 <h5>Manual Matchup Pairing</h5>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <input id="matchUserA" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Username A" />
@@ -403,20 +397,31 @@
                 <div id="adminUsersList" style="margin-top:8px;"></div>
                 <div id="adminInspector" class="admin-inspector" style="display:none;"></div>
               </div>
+              <div class="geden-faq-item">
+                <h5>Where to find us (Admin Only)</h5>
+                <input id="cfgEmail" class="geden-input" placeholder="Contact email (e.g. g.eden@gmail.com)" />
+                <input id="cfgWhatsapp" class="geden-input" placeholder="WhatsApp digits (e.g. 254700000000)" />
+                <input id="cfgFacebook" class="geden-input" placeholder="Facebook URL" />
+                <input id="cfgSnapchat" class="geden-input" placeholder="Snapchat URL" />
+                <input id="cfgX" class="geden-input" placeholder="X (Twitter) URL" />
+                <input id="cfgTiktok" class="geden-input" placeholder="TikTok URL" />
+                <button type="button" class="geden-btn primary" id="saveFooterCfgBtn">Save Footer Links</button>
+                <div class="geden-status-msg" id="footerCfgStatus"></div>
+              </div>
             </div>
           </main>
         </div>
       </div>
 
-      <footer class="geden-footer-box">
+      <footer class="geden-footer-box" id="siteFooter">
         <h3>Where to find us</h3>
         <div class="geden-socials">
-          <a href="mailto:g.eden@gmail.com" class="geden-social-link full">g.eden@gmail.com</a>
-          <a href="https://wa.me/254700000000" target="_blank" rel="noopener" class="geden-social-link full">WhatsApp: +254700000000</a>
-          <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="geden-social-link">Facebook</a>
-          <a href="https://www.snapchat.com/" target="_blank" rel="noopener" class="geden-social-link">Snapchat</a>
-          <a href="https://x.com/" target="_blank" rel="noopener" class="geden-social-link">X (Twitter)</a>
-          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="geden-social-link">TikTok</a>
+          <a id="footerEmailLink" href="mailto:g.eden@gmail.com" class="geden-social-link full">g.eden@gmail.com</a>
+          <a id="footerWhatsappLink" href="https://wa.me/254700000000" target="_blank" rel="noopener" class="geden-social-link full">WhatsApp: +254700000000</a>
+          <a id="footerFacebookLink" href="https://www.facebook.com/" target="_blank" rel="noopener" class="geden-social-link">Facebook</a>
+          <a id="footerSnapchatLink" href="https://www.snapchat.com/" target="_blank" rel="noopener" class="geden-social-link">Snapchat</a>
+          <a id="footerXLink" href="https://x.com/" target="_blank" rel="noopener" class="geden-social-link">X (Twitter)</a>
+          <a id="footerTiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener" class="geden-social-link">TikTok</a>
         </div>
         <p style="margin:12px 0 0;font-size:0.78rem;color:rgba(255,255,255,0.75);">&copy; 2026 g.eden. All rights reserved.</p>
       </footer>
@@ -481,7 +486,7 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js?v=14"></script>
+  <script type="module" src="./auth.js?v=15"></script>
   <script type="module">
     import {
       signupAccount, loginUser, logoutUser, watchAuth, updateUserProfile,
@@ -492,51 +497,38 @@
       postConfession, subscribeConfessions, deleteConfession,
       fetchCalendarEvents, saveCalendarEvent, deleteCalendarEvent, saveUserFavorites,
       createCallRoom, subscribeCallRoom, addCallCandidate, subscribeCallCandidates, endCallRoom, db,
-    } from "./auth.js?v=14";
+    } from "./auth.js?v=15";
     import { doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const RTC_ICE_SERVERS = [
-      { urls: "stun:stun.l.google.com:19302" },
-      { urls: "stun:stun1.l.google.com:19302" },
-      // Add a TURN server here for cross-carrier / mobile data calls:
-      // { urls: "turn:YOUR_TURN_HOST:3478", username: "USER", credential: "PASS" }
-    ];
-
+    const RTC_ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }];
     const $ = (id) => document.getElementById(id);
     const viewFaq = $("view-faq"), panelTitle = $("panelTitle"), panelText = $("panelText"), dashTitle = $("dashTitle"), dashUsername = $("dashUsername");
     const dashQotd = $("dashQotd"), dashQotw = $("dashQotw"), publicQuoteOfDay = $("publicQuoteOfDay"), publicQuoteOfWeek = $("publicQuoteOfWeek"), themeSlotLabel = $("themeSlotLabel");
     const beltTrack = $("beltTrack"), pauseBeltBtn = $("pauseBeltBtn"), beginStoryBtn = $("beginStoryBtn"), sidebar = $("dashSidebar"), hamburgerBtn = $("hamburgerBtn");
     const guestNav = $("guestNav"), userNav = $("userNav"), headerUserLabel = $("headerUserLabel"), dashboardWrap = $("dashboardWrap"), logoutBtn = $("logoutBtn");
-
     const authModal = $("authModal"), authForm = $("authForm"), authTitle = $("authTitle"), authEmail = $("authEmail"), authUsername = $("authUsername");
     const authPassword = $("authPassword"), authConfirm = $("authConfirm"), authAgeCheck = $("authAgeCheck"), authSignupFields = $("authSignupFields");
     const authConfirmWrap = $("authConfirmWrap"), authSubmitBtn = $("authSubmitBtn"), authSwitchText = $("authSwitchText"), authSwitchBtn = $("authSwitchBtn");
     const authMsg = $("authMsg"), openLoginBtn = $("openLoginBtn"), openSignupBtn = $("openSignupBtn"), closeAuthBtn = $("closeAuthBtn"), togglePassBtn = $("togglePassBtn");
-
     const disclaimersModal = $("gedenDisclaimersModal"), closeDisclaimersBtn = $("closeDisclaimersBtn");
-
     const profDisplayName = $("profDisplayName"), profGender = $("profGender"), customAttrInput = $("customAttrInput"), addAttrBtn = $("addAttrBtn"), attrGrid = $("attrGrid");
     const profLikes = $("profLikes"), profDislikes = $("profDislikes"), profBio = $("profBio");
     const privShowProfile = $("privShowProfile"), privShowAttrs = $("privShowAttrs"), privShowBio = $("privShowBio"), privShowMedia = $("privShowMedia"), privShowPhone = $("privShowPhone");
     const profPhone = $("profPhone"), sendEmailVerifyBtn = $("sendEmailVerifyBtn"), checkEmailVerifyBtn = $("checkEmailVerifyBtn"), emailVerifyStatus = $("emailVerifyStatus");
     const saveProfileBtn = $("saveProfileBtn"), saveProfileMsg = $("saveProfileMsg"), myProfilePreview = $("myProfilePreview"), mediaStatus = $("mediaStatus"), mediaGrid = $("mediaGrid"), favoritesList = $("favoritesList");
-
     const confessionInput = $("confessionInput"), confessionAnonCheck = $("confessionAnonCheck"), postConfessionBtn = $("postConfessionBtn"), confessionStatus = $("confessionStatus"), confessionsFeed = $("confessionsFeed");
     const calPrevBtn = $("calPrevBtn"), calNextBtn = $("calNextBtn"), calMonthLabel = $("calMonthLabel"), calSelectedLabel = $("calSelectedLabel"), calGrid = $("calGrid");
     const calEventTitle = $("calEventTitle"), calEventNotes = $("calEventNotes"), saveCalEventBtn = $("saveCalEventBtn"), clearCalFormBtn = $("clearCalFormBtn"), calStatusMsg = $("calStatusMsg"), calDayEvents = $("calDayEvents");
-
     const incomingCallBanner = $("incomingCallBanner"), incomingCallText = $("incomingCallText"), acceptCallBtn = $("acceptCallBtn"), declineCallBtn = $("declineCallBtn");
     const searchInput = $("searchInput"), genderFilter = $("genderFilter"), searchBtn = $("searchBtn"), searchStatusMsg = $("searchStatusMsg"), searchResults = $("searchResults");
     const reqUsernameInput = $("reqUsernameInput"), sendReqBtn = $("sendReqBtn"), refreshReqsBtn = $("refreshReqsBtn"), reqStatusMsg = $("reqStatusMsg"), requestsList = $("requestsList");
     const chatArea = $("chatArea"), chatPartnerName = $("chatPartnerName"), chatThreadLabel = $("chatThreadLabel"), icebreakersRow = $("icebreakersRow"), icebreakerStatusMsg = $("icebreakerStatusMsg");
     const chatLog = $("chatLog"), chatInput = $("chatInput"), sendChatBtn = $("sendChatBtn"), recordVoiceBtn = $("recordVoiceBtn"), voicePreviewBar = $("voicePreviewBar");
     const voicePreviewAudio = $("voicePreviewAudio"), sendVoiceNoteBtn = $("sendVoiceNoteBtn"), cancelVoiceNoteBtn = $("cancelVoiceNoteBtn"), voiceCallBtn = $("voiceCallBtn"), videoCallBtn = $("videoCallBtn"), reportBtn = $("reportBtn"), reportMsg = $("reportMsg");
-
     const callOverlay = $("callOverlay"), callTitle = $("callTitle"), callStatus = $("callStatus"), localVideo = $("localVideo"), remoteVideo = $("remoteVideo"), toggleMuteBtn = $("toggleMuteBtn"), toggleCamBtn = $("toggleCamBtn"), hangupBtn = $("hangupBtn");
-
     const refreshAdminBtn = $("refreshAdminBtn"), kpiTotalSignups = $("kpiTotalSignups"), kpiTodaySignups = $("kpiTodaySignups"), kpiWeekSignups = $("kpiWeekSignups");
     const kpiMen = $("kpiMen"), kpiWomen = $("kpiWomen"), kpiAlerts = $("kpiAlerts"), kpiNeedMatch = $("kpiNeedMatch"), kpiMatched = $("kpiMatched");
-    const trafficSvg = $("trafficSvg"), matchUserA = $("matchUserA"), matchUserB = $("matchUserB"), createMatchBtn = $("createMatchBtn"), matchStatusMsg = $("matchStatusMsg");
+    const trafficSvg = $("trafficSvg"), autoMatchesBox = $("autoMatchesBox"), matchUserA = $("matchUserA"), matchUserB = $("matchUserB"), createMatchBtn = $("createMatchBtn"), matchStatusMsg = $("matchStatusMsg");
     const adminAlertsBox = $("adminAlertsBox"), adminSearchInput = $("adminSearchInput"), adminSearchBtn = $("adminSearchBtn"), adminUsersList = $("adminUsersList"), adminInspector = $("adminInspector");
 
     const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
@@ -548,16 +540,7 @@
       ["What media can I upload?", "Respectful photos and videos up to 10 MB."],
       ["How do I report someone?", "Tap Report Account in chat to forward the latest 5 messages with IDs."],
     ];
-    const THEMES = [
-      { top: "linear-gradient(135deg,#ff8fab,#ff2e63)", bottom: "linear-gradient(160deg,#881337,#3b0724)", pad: "18px" },
-      { top: "linear-gradient(135deg,#ffb3c6,#e11d48)", bottom: "linear-gradient(160deg,#9f1239,#4c0519)", pad: "22px" },
-      { top: "linear-gradient(135deg,#ffc2d1,#fb7185)", bottom: "linear-gradient(160deg,#831843,#2e0619)", pad: "20px" },
-    ];
     const slot = Math.floor(new Date().getHours() / 2);
-    const t = THEMES[slot % THEMES.length];
-    document.documentElement.style.setProperty("--top-bg", t.top);
-    document.documentElement.style.setProperty("--bottom-bg", t.bottom);
-    document.documentElement.style.setProperty("--card-pad", t.pad);
     themeSlotLabel.textContent = `Quote of the Day · 2h Theme #${(slot % 12) + 1}`;
 
     (async function loadQuotes() {
@@ -566,6 +549,28 @@
       const d = daily[Math.floor(Date.now() / 86400000) % daily.length], w = weekly[Math.floor(Date.now() / 604800000) % weekly.length];
       publicQuoteOfDay.textContent = d; publicQuoteOfWeek.textContent = w; dashQotd.textContent = d; dashQotw.textContent = w;
     })();
+
+    function applyFooterConfig(cfg = {}) {
+      const email = cfg.email || "g.eden@gmail.com";
+      const wa = (cfg.whatsapp || "254700000000").replace(/\D/g, "");
+      $("footerEmailLink").href = `mailto:${email}`; $("footerEmailLink").textContent = email;
+      $("footerWhatsappLink").href = `https://wa.me/${wa}`; $("footerWhatsappLink").textContent = `WhatsApp: +${wa}`;
+      $("footerFacebookLink").href = cfg.facebook || "https://www.facebook.com/";
+      $("footerSnapchatLink").href = cfg.snapchat || "https://www.snapchat.com/";
+      $("footerXLink").href = cfg.x || "https://x.com/";
+      $("footerTiktokLink").href = cfg.tiktok || "https://www.tiktok.com/";
+    }
+    async function loadFooterConfig() {
+      try {
+        const snap = await getDoc(doc(db, "siteConfig", "footer"));
+        const cfg = snap.exists() ? snap.data() : {};
+        applyFooterConfig(cfg);
+        $("cfgEmail").value = cfg.email || ""; $("cfgWhatsapp").value = cfg.whatsapp || "";
+        $("cfgFacebook").value = cfg.facebook || ""; $("cfgSnapchat").value = cfg.snapchat || "";
+        $("cfgX").value = cfg.x || ""; $("cfgTiktok").value = cfg.tiktok || "";
+      } catch {}
+    }
+    loadFooterConfig();
 
     pauseBeltBtn.addEventListener("click", () => { pauseBeltBtn.textContent = beltTrack.classList.toggle("paused") ? "Resume Belt" : "Pause Belt"; });
     const closeDisclaimers = () => { disclaimersModal.classList.remove("open"); document.body.style.overflow = ""; };
@@ -607,8 +612,7 @@
       if (!keepMsg) { authMsg.textContent = ""; authMsg.className = "geden-auth-msg"; }
       const s = mode === "signup";
       authTitle.textContent = s ? "Create your g.eden account" : "Log in to g.eden";
-      authSignupFields.style.display = s ? "block" : "none";
-      authConfirmWrap.style.display = s ? "block" : "none";
+      authSignupFields.style.display = s ? "block" : "none"; authConfirmWrap.style.display = s ? "block" : "none";
       authSubmitBtn.textContent = s ? "Sign up" : "Log in";
       authSwitchText.textContent = s ? "Already have an account?" : "New to g.eden?";
       authSwitchBtn.textContent = s ? "Log in" : "Sign up";
@@ -810,11 +814,9 @@
     }
 
     let pc = null, localStream = null, activeCallId = null, unsubCall = null, incomingRoom = null, isMuted = false, isCamOff = false;
-
     function watchCallForThread(threadId) {
       if (unsubCall) { unsubCall(); unsubCall = null; }
-      const candidateIds = [`${threadId}_video`, `${threadId}_voice`];
-      candidateIds.forEach((cid) => {
+      [`${threadId}_video`, `${threadId}_voice`].forEach((cid) => {
         subscribeCallRoom(cid, (room) => {
           if (!room || room.status === "ended") {
             if (activeCallId === cid) hangupCall(false);
@@ -832,7 +834,6 @@
         });
       });
     }
-
     function openChatWith(partnerUsername, threadId) {
       if (unsubscribeThread) { unsubscribeThread(); unsubscribeThread = null; }
       activeChatPartner = (partnerUsername || "").toLowerCase();
@@ -863,7 +864,6 @@
     }
     async function loadRequests() { if (!activeUser?.username) { renderReqs(); return; } try { const remote = await fetchMyRequests(activeUser.username); if (remote.length) reqs = remote; } catch {} renderReqs(); }
     refreshReqsBtn.addEventListener("click", loadRequests);
-
     async function sendRequestToUser(target, btnEl = null) {
       const clean = (target || "").trim().toLowerCase(); if (!clean) { reqStatusMsg.textContent = "Enter a username first."; return; }
       const threadId = buildThreadId(activeUser?.username || "me", clean);
@@ -887,8 +887,7 @@
     let mediaRecorder = null, voiceChunks = [], voiceStartMs = 0, pendingVoiceDataUrl = "", pendingVoiceSec = 0;
     recordVoiceBtn.addEventListener("click", async () => {
       if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); recordVoiceBtn.textContent = "Record Voice Note"; return; }
-      if (!navigator.mediaDevices?.getUserMedia) { icebreakerStatusMsg.textContent = "Voice recording not supported."; return; }
-      if (!confirm("g.eden needs microphone permission to record a voice note. Allow?")) { icebreakerStatusMsg.textContent = "Microphone permission cancelled."; return; }
+      if (!navigator.mediaDevices?.getUserMedia || !confirm("g.eden needs microphone permission to record a voice note. Allow?")) return;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const mimeType = MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : (MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "");
@@ -897,10 +896,10 @@
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach((t) => t.stop()); pendingVoiceSec = Math.max(1, Math.round((Date.now() - voiceStartMs) / 1000));
           const blob = new Blob(voiceChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-          const r = new FileReader(); r.onload = () => { pendingVoiceDataUrl = r.result; voicePreviewAudio.src = pendingVoiceDataUrl; voicePreviewBar.style.display = "flex"; icebreakerStatusMsg.textContent = `Voice note recorded (${pendingVoiceSec}s).`; };
+          const r = new FileReader(); r.onload = () => { pendingVoiceDataUrl = r.result; voicePreviewAudio.src = pendingVoiceDataUrl; voicePreviewBar.style.display = "flex"; };
           r.readAsDataURL(blob);
         };
-        mediaRecorder.start(); recordVoiceBtn.textContent = "Stop Recording"; icebreakerStatusMsg.textContent = "Recording...";
+        mediaRecorder.start(); recordVoiceBtn.textContent = "Stop Recording";
       } catch (err) { icebreakerStatusMsg.textContent = `Microphone error: ${err.message}`; }
     });
     sendVoiceNoteBtn.addEventListener("click", async () => {
@@ -913,44 +912,33 @@
     cancelVoiceNoteBtn.addEventListener("click", () => { pendingVoiceDataUrl = ""; voicePreviewBar.style.display = "none"; });
 
     async function startCall(withVideo) {
-      if (!activeThreadId || !activeUser?.uid) { icebreakerStatusMsg.textContent = "Open a chat first."; return; }
-      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo }); }
-      catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
+      if (!activeThreadId || !activeUser?.uid) return;
+      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo }); } catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
       activeCallId = `${activeThreadId}_${withVideo ? "video" : "voice"}`;
       callOverlay.classList.add("open"); callTitle.textContent = `${withVideo ? "Video" : "Voice"} Call with @${activeChatPartner}`; callStatus.textContent = "Calling... waiting for other user to accept"; localVideo.srcObject = localStream;
       pc = new RTCPeerConnection({ iceServers: RTC_ICE_SERVERS });
       localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
       pc.ontrack = (e) => { remoteVideo.srcObject = e.streams[0]; callStatus.textContent = "Connected"; };
-      pc.oniceconnectionstatechange = () => { if (pc?.iceConnectionState) callStatus.textContent = `ICE: ${pc.iceConnectionState}`; };
       const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
       await createCallRoom(activeCallId, { callerUid: activeUser.uid, callerUsername: activeUser.username, withVideo, offer: { type: offer.type, sdp: offer.sdp }, status: "ringing" });
       pc.onicecandidate = (e) => { if (e.candidate) addCallCandidate(activeCallId, "caller", e.candidate.toJSON()).catch(() => {}); };
       subscribeCallCandidates(activeCallId, "callee", (c) => { pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
     }
-
     acceptCallBtn.addEventListener("click", async () => {
       if (!incomingRoom || !activeUser?.uid) return;
       const room = incomingRoom; incomingCallBanner.classList.remove("open"); incomingRoom = null;
-      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: !!room.withVideo }); }
-      catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
-      activeCallId = room.callId;
-      callOverlay.classList.add("open"); callTitle.textContent = `${room.withVideo ? "Video" : "Voice"} Call with @${room.callerUsername || "member"}`; callStatus.textContent = "Answering..."; localVideo.srcObject = localStream;
+      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: !!room.withVideo }); } catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
+      activeCallId = room.callId; callOverlay.classList.add("open"); callTitle.textContent = `${room.withVideo ? "Video" : "Voice"} Call with @${room.callerUsername || "member"}`; callStatus.textContent = "Answering..."; localVideo.srcObject = localStream;
       pc = new RTCPeerConnection({ iceServers: RTC_ICE_SERVERS });
       localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
       pc.ontrack = (e) => { remoteVideo.srcObject = e.streams[0]; callStatus.textContent = "Connected"; };
-      pc.oniceconnectionstatechange = () => { if (pc?.iceConnectionState) callStatus.textContent = `ICE: ${pc.iceConnectionState}`; };
       pc.onicecandidate = (e) => { if (e.candidate) addCallCandidate(activeCallId, "callee", e.candidate.toJSON()).catch(() => {}); };
       subscribeCallCandidates(activeCallId, "caller", (c) => { pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
       await pc.setRemoteDescription(new RTCSessionDescription(room.offer));
       const answer = await pc.createAnswer(); await pc.setLocalDescription(answer);
       await setDoc(doc(db, "callRooms", activeCallId), { answer: { type: answer.type, sdp: answer.sdp }, status: "answered" }, { merge: true });
     });
-    declineCallBtn.addEventListener("click", async () => {
-      if (!incomingRoom) return;
-      const cid = incomingRoom.callId; incomingCallBanner.classList.remove("open"); incomingRoom = null;
-      try { await endCallRoom(cid); } catch {}
-    });
-
+    declineCallBtn.addEventListener("click", async () => { if (!incomingRoom) return; const cid = incomingRoom.callId; incomingCallBanner.classList.remove("open"); incomingRoom = null; try { await endCallRoom(cid); } catch {} });
     async function hangupCall(notifyRemote = true) {
       if (pc) { pc.close(); pc = null; }
       if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
@@ -966,6 +954,23 @@
       const res = await submitReportWithLatestMessages({ reporterUid: activeUser.uid, reporterUsername: activeUser.username, reportedUsername: activeChatPartner, threadId: activeThreadId, reason: "Reported from chat", messages: currentThreadMessages });
       reportMsg.textContent = `Report ${res.id} sent with ${res.forwardedMessages.length} message(s).`;
     });
+
+    function computeCompatibilityMatches(members) {
+      const pairs = [];
+      for (let i = 0; i < members.length; i++) {
+        for (let j = i + 1; j < members.length; j++) {
+          const a = members[i], b = members[j];
+          const intentsA = a.lookingFor || [], intentsB = b.lookingFor || [];
+          const sharedIntents = intentsA.filter((x) => intentsB.includes(x));
+          const attrsA = a.attributes || [], attrsB = b.attributes || [];
+          const sharedAttrs = attrsA.filter((x) => attrsB.includes(x));
+          const oppositeGender = (a.gender === "man" && b.gender === "woman") || (a.gender === "woman" && b.gender === "man");
+          const score = sharedIntents.length * 3 + sharedAttrs.length * 2 + (oppositeGender ? 2 : 0);
+          if (score >= 3) pairs.push({ a, b, score, sharedIntents, sharedAttrs });
+        }
+      }
+      return pairs.sort((x, y) => y.score - x.score).slice(0, 10);
+    }
 
     function renderTrafficGraph(logs) {
       const loginsByHr = Array(24).fill(0), signupsByHr = Array(24).fill(0);
@@ -994,15 +999,13 @@
           </div>
         </div>
       `).join("") || "<p style='font-size:0.82rem;color:#ffd1dc;'>No matching profiles.</p>";
-
       adminUsersList.querySelectorAll("[data-inspect]").forEach((btn) => btn.addEventListener("click", () => {
         const u = adminCache.users.find((x) => x.uid === btn.dataset.inspect); if (!u) return;
         adminInspector.style.display = "block";
         adminInspector.innerHTML = `<strong>Profile Inspector: @${u.username}</strong><p>Name: ${u.displayName || "—"} | Gender: ${u.gender || "—"} | Email: ${u.email || "—"} | Phone: ${u.phone || "—"}</p><p>Intents: ${(u.lookingFor || []).join(", ") || "—"} | Attributes: ${(u.attributes || []).join(", ") || "—"}</p><p>Bio: ${u.bio || "—"}</p>`;
       }));
       adminUsersList.querySelectorAll("[data-block]").forEach((btn) => btn.addEventListener("click", async () => {
-        const nextBlocked = btn.dataset.blocked !== "true";
-        await setUserBlockedStatus(btn.dataset.block, nextBlocked); loadAdmin();
+        await setUserBlockedStatus(btn.dataset.block, btn.dataset.blocked !== "true"); loadAdmin();
       }));
     }
 
@@ -1011,47 +1014,34 @@
       try {
         let data = { users: [], reports: [], requests: [], trafficLogs: [] };
         try { data = await fetchAdminModerationData(); } catch (e) { lastErr = e.message; }
-        if (!data.users?.length) {
-          const snap = await getDocs(collection(db, "users"));
-          data.users = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
-        }
+        if (!data.users?.length) { const snap = await getDocs(collection(db, "users")); data.users = snap.docs.map((d) => ({ uid: d.id, ...d.data() })); }
         adminCache = data;
         const members = data.users.filter((u) => u.role !== "admin");
         const now = Date.now(), dayAgo = now - 86400000, weekAgo = now - 7 * 86400000;
         const toMs = (ts) => ts?.toMillis ? ts.toMillis() : (ts?.seconds ? ts.seconds * 1000 : 0);
-
         kpiTotalSignups.textContent = members.length;
         kpiTodaySignups.textContent = members.filter((u) => toMs(u.createdAt) >= dayAgo).length;
         kpiWeekSignups.textContent = members.filter((u) => toMs(u.createdAt) >= weekAgo).length;
         kpiMen.textContent = members.filter((u) => u.gender === "man").length;
         kpiWomen.textContent = members.filter((u) => u.gender === "woman").length;
-
         const openAlerts = (data.reports || []).filter((r) => r.status !== "resolved");
         kpiAlerts.textContent = openAlerts.length;
-
         const acceptedReqs = (data.requests || []).filter((r) => r.status === "accepted");
         const matchedUsers = new Set(acceptedReqs.flatMap((r) => [(r.fromUsername || "").toLowerCase(), (r.toUsername || "").toLowerCase()]));
         kpiMatched.textContent = acceptedReqs.length;
         kpiNeedMatch.textContent = Math.max(0, members.filter((u) => !matchedUsers.has((u.username || "").toLowerCase())).length);
-
         renderTrafficGraph(data.trafficLogs || []);
-        adminAlertsBox.innerHTML = openAlerts.length ? openAlerts.map((r) => `
-          <div class="geden-member-card">
-            <div><strong>Alert: @${r.reportedUsername}</strong> — ${r.reason || "Reported"}<div style="font-size:0.75rem;color:#ffd1dc;">By @${r.reporterUsername} · ${(r.forwardedMessages || []).map((m) => `[${m.msgId}] ${m.text}`).join(" | ")}</div></div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="geden-btn danger" data-alert-block="${r.reportedUsername}">Block Account</button>
-              <button type="button" class="geden-btn" data-alert-resolve="${r.id}">Dismiss</button>
-            </div>
-          </div>
-        `).join("") : `<p style='font-size:0.82rem;color:#6ee7b7;'>No pending block/report alerts.${lastErr ? ` (Note: ${lastErr})` : ""}</p>`;
 
-        adminAlertsBox.querySelectorAll("[data-alert-block]").forEach((btn) => btn.addEventListener("click", async () => {
-          const target = adminCache.users.find((u) => (u.username || "").toLowerCase() === btn.dataset.alertBlock.toLowerCase());
-          if (target) { await setUserBlockedStatus(target.uid, true); loadAdmin(); }
-        }));
-        adminAlertsBox.querySelectorAll("[data-alert-resolve]").forEach((btn) => btn.addEventListener("click", async () => {
-          await resolveReport(btn.dataset.alertResolve, "resolved"); loadAdmin();
-        }));
+        const suggestions = computeCompatibilityMatches(members);
+        autoMatchesBox.innerHTML = suggestions.length
+          ? suggestions.map((p) => `<div class="geden-member-card"><div><strong>@${p.a.username}</strong> &harr; <strong>@${p.b.username}</strong><div style="font-size:0.75rem;color:#ffd1dc;">Score ${p.score} · Intents: ${p.sharedIntents.join(", ") || "—"} · Traits: ${p.sharedAttrs.join(", ") || "—"}</div></div><button type="button" class="geden-btn primary" data-pair-a="${p.a.username}" data-pair-b="${p.b.username}">Confirm Pair</button></div>`).join("")
+          : "<p style='font-size:0.82rem;color:#ffd1dc;'>No close matches yet; use Manual Matchup Pairing below.</p>";
+        autoMatchesBox.querySelectorAll("[data-pair-a]").forEach((btn) => btn.addEventListener("click", async () => { await adminCreateMatch(btn.dataset.pairA, btn.dataset.pairB); loadAdmin(); }));
+
+        adminAlertsBox.innerHTML = openAlerts.length ? openAlerts.map((r) => `<div class="geden-member-card"><div><strong>Alert: @${r.reportedUsername}</strong> — ${r.reason || "Reported"}<div style="font-size:0.75rem;color:#ffd1dc;">By @${r.reporterUsername} · ${(r.forwardedMessages || []).map((m) => `[${m.msgId}] ${m.text}`).join(" | ")}</div></div><div style="display:flex;gap:6px;"><button type="button" class="geden-btn danger" data-alert-block="${r.reportedUsername}">Block Account</button><button type="button" class="geden-btn" data-alert-resolve="${r.id}">Dismiss</button></div></div>`).join("")
+          : `<p style='font-size:0.82rem;color:#6ee7b7;'>No pending block/report alerts.${lastErr ? ` (Note: ${lastErr})` : ""}</p>`;
+        adminAlertsBox.querySelectorAll("[data-alert-block]").forEach((btn) => btn.addEventListener("click", async () => { const target = adminCache.users.find((u) => (u.username || "").toLowerCase() === btn.dataset.alertBlock.toLowerCase()); if (target) { await setUserBlockedStatus(target.uid, true); loadAdmin(); } }));
+        adminAlertsBox.querySelectorAll("[data-alert-resolve]").forEach((btn) => btn.addEventListener("click", async () => { await resolveReport(btn.dataset.alertResolve, "resolved"); loadAdmin(); }));
         renderAdminUsers(adminSearchInput.value);
       } catch (e) { adminAlertsBox.textContent = `Admin Firestore read error (check rules): ${e.message}`; }
     }
@@ -1061,6 +1051,12 @@
     createMatchBtn.addEventListener("click", async () => {
       try { await adminCreateMatch(matchUserA.value, matchUserB.value); matchStatusMsg.textContent = `Paired @${matchUserA.value.trim().toLowerCase()} & @${matchUserB.value.trim().toLowerCase()}.`; matchUserA.value = ""; matchUserB.value = ""; loadAdmin(); }
       catch (e) { matchStatusMsg.textContent = e.message; }
+    });
+    $("saveFooterCfgBtn").addEventListener("click", async () => {
+      if (activeUser?.role !== "admin") { $("footerCfgStatus").textContent = "Only the admin can update these links."; return; }
+      const cfg = { email: $("cfgEmail").value.trim() || "g.eden@gmail.com", whatsapp: $("cfgWhatsapp").value.trim() || "254700000000", facebook: $("cfgFacebook").value.trim() || "https://www.facebook.com/", snapchat: $("cfgSnapchat").value.trim() || "https://www.snapchat.com/", x: $("cfgX").value.trim() || "https://x.com/", tiktok: $("cfgTiktok").value.trim() || "https://www.tiktok.com/", updatedAt: serverTimestamp() };
+      try { await setDoc(doc(db, "siteConfig", "footer"), cfg, { merge: true }); applyFooterConfig(cfg); $("footerCfgStatus").textContent = "Footer links saved for all visitors."; }
+      catch (err) { $("footerCfgStatus").textContent = `Save failed: ${err.message}`; }
     });
 
     authForm.addEventListener("submit", async (e) => {
@@ -1098,14 +1094,10 @@
       activeUser = { uid: user.uid, email: user.email, username: data.username || user.email.split("@")[0], role: admin ? "admin" : "user" };
       guestNav.style.display = "none"; userNav.classList.add("show");
       headerUserLabel.textContent = `Hi, ${admin ? "Admin" : activeUser.username}`;
-      dashUsername.textContent = activeUser.username;
-      dashboardWrap.classList.add("open");
-
+      dashUsername.textContent = activeUser.username; dashboardWrap.classList.add("open");
       document.querySelectorAll(".member-nav").forEach((b) => (b.style.display = admin ? "none" : "block"));
       document.querySelectorAll(".admin-nav").forEach((b) => (b.style.display = admin ? "block" : "none"));
-
       if (admin) { openDashView("admin"); return; }
-
       openDashView("update");
       profDisplayName.value = data.displayName || ""; profGender.value = data.gender || "unspecified";
       selectedIntents = Array.isArray(data.lookingFor) ? [...data.lookingFor] : ["love"];
