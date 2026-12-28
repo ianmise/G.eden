@@ -52,7 +52,7 @@
     .geden-dash-sidebar { background: rgba(45, 5, 24, 0.95); border-right: 1px solid rgba(255,255,255,0.14); padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
     .geden-dash-nav-btn { width: 100%; text-align: left; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
     .geden-dash-nav-btn.active { background: linear-gradient(90deg, #ff1e42, #ff7597); border: none; }
-    .geden-dash-main { padding: 18px 16px; }
+    .geden-dash-main { padding: 18px 16px; min-width: 0; }
     .geden-dash-topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .geden-hamburger { display: none; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 6px 10px; font-size: 1.1rem; cursor: pointer; }
     @media (max-width: 720px) { .geden-dash-shell { grid-template-columns: 1fr; } .geden-hamburger { display: inline-block; } .geden-dash-sidebar { display: none; } .geden-dash-sidebar.open { display: flex; } }
@@ -69,9 +69,9 @@
     .geden-faq-item { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
     .geden-faq-item h5 { margin: 0 0 4px; color: #ffd1dc; font-size: 0.9rem; }
     .geden-faq-item p { margin: 0; font-size: 0.84rem; line-height: 1.45; }
-    .geden-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+    .geden-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
     .geden-media-card { position: relative; border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.18); }
-    .geden-media-card img, .geden-media-card video { width: 100%; height: 95px; object-fit: cover; display: block; }
+    .geden-media-card img, .geden-media-card video { width: 100%; height: 120px; object-fit: cover; display: block; }
     .geden-member-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .geden-status-msg { font-size: 0.8rem; color: #6ee7b7; margin: 4px 0 8px; min-height: 16px; }
 
@@ -83,13 +83,15 @@
     .admin-graph-box svg { width: 100%; height: 170px; display: block; }
     .admin-inspector { background: rgba(0,0,0,0.4); border: 1px solid #ff9ebb; border-radius: 14px; padding: 12px; margin-top: 10px; }
 
+    .geden-incoming-banner { display: none; background: rgba(16, 185, 129, 0.22); border: 1px solid #6ee7b7; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .geden-incoming-banner.open { display: flex; }
     .geden-chat-header { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .geden-chat-log { max-height: 240px; overflow-y: auto; background: rgba(0,0,0,0.45); border-radius: 14px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
-    .geden-bubble { max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4; word-wrap: break-word; }
+    .geden-chat-log { max-height: 360px; overflow-y: auto; overflow-x: visible; background: rgba(0,0,0,0.45); border-radius: 14px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 10px; }
+    .geden-bubble { width: 100%; max-width: 100%; min-width: 0; padding: 10px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4; word-break: break-word; }
     .geden-bubble.sent { align-self: flex-end; background: #1d4ed8; color: #fff; border-bottom-right-radius: 4px; }
     .geden-bubble.received { align-self: flex-start; background: #065f46; color: #ecfdf5; border-bottom-left-radius: 4px; }
-    .geden-bubble-meta { font-size: 0.68rem; opacity: 0.85; display: block; margin-bottom: 2px; }
-    .geden-bubble audio { width: 100%; max-width: 240px; height: 32px; margin-top: 4px; }
+    .geden-bubble-meta { font-size: 0.7rem; opacity: 0.9; display: block; margin-bottom: 4px; }
+    .geden-bubble audio { width: 100%; max-width: 100%; min-width: 0; height: 40px; margin-top: 6px; display: block; }
 
     .geden-cal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .geden-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 12px; }
@@ -159,11 +161,6 @@
           <div class="geden-slide"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide"><img src="images/pexels-angela-roma-7479899.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-studio-rocha-1298474155-32505095.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-gasti50-31001422.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-ezgibircan-18254205.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-seljansalim-31559049.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-ramon-rangel-661975902-34619766.jpg" alt="" onerror="this.parentElement.remove()"></div>
 
           <div class="geden-slide geden-about-card" aria-hidden="true"><h2>Where two <em>worlds</em> find the same sky.</h2><p>Meet for love, companionship, or friendship according to your preferences.</p></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="" onerror="this.parentElement.remove()"></div>
@@ -177,11 +174,6 @@
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="" onerror="this.parentElement.remove()"></div>
           <div class="geden-slide" aria-hidden="true"><img src="images/pexels-angela-roma-7479899.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-studio-rocha-1298474155-32505095.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-gasti50-31001422.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-ezgibircan-18254205.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-seljansalim-31559049.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide" aria-hidden="true"><img src="images/pexels-ramon-rangel-661975902-34619766.jpg" alt="" onerror="this.parentElement.remove()"></div>
         </div>
       </div>
       <div class="geden-belt-controls">
@@ -308,6 +300,13 @@
             </div>
 
             <div class="dash-view" id="view-messages" style="display:none;">
+              <div class="geden-incoming-banner" id="incomingCallBanner">
+                <div><strong id="incomingCallText">Incoming call...</strong></div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="geden-btn primary" id="acceptCallBtn">Accept</button>
+                  <button type="button" class="geden-btn danger" id="declineCallBtn">Decline</button>
+                </div>
+              </div>
               <div class="geden-chip-row" id="searchIntentChips">
                 <button type="button" class="geden-chip active" data-filter="all">All Intents</button>
                 <button type="button" class="geden-chip" data-filter="love">Love</button>
@@ -345,7 +344,7 @@
                   <button type="button" class="geden-btn" id="recordVoiceBtn">Record Voice Note</button>
                 </div>
                 <div id="voicePreviewBar" style="display:none;margin-top:6px;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <audio id="voicePreviewAudio" controls style="height:30px;"></audio>
+                  <audio id="voicePreviewAudio" controls style="height:36px;"></audio>
                   <button type="button" class="geden-btn primary" id="sendVoiceNoteBtn">Send Voice Note</button>
                   <button type="button" class="geden-btn danger" id="cancelVoiceNoteBtn">Discard</button>
                 </div>
@@ -362,7 +361,7 @@
 
             <div class="dash-view" id="view-admin" style="display:none;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-                <strong>Platform Oversight (Read-Only Admin Mode)</strong>
+                <strong>Platform Oversight (Admin Mode)</strong>
                 <button type="button" class="geden-btn primary" id="refreshAdminBtn">Refresh Telemetry</button>
               </div>
               <div class="admin-kpi-grid">
@@ -482,7 +481,7 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js?v=12"></script>
+  <script type="module" src="./auth.js?v=14"></script>
   <script type="module">
     import {
       signupAccount, loginUser, logoutUser, watchAuth, updateUserProfile,
@@ -493,151 +492,52 @@
       postConfession, subscribeConfessions, deleteConfession,
       fetchCalendarEvents, saveCalendarEvent, deleteCalendarEvent, saveUserFavorites,
       createCallRoom, subscribeCallRoom, addCallCandidate, subscribeCallCandidates, endCallRoom, db,
-    } from "./auth.js?v=12";
-    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    } from "./auth.js?v=14";
+    import { doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const RTC_ICE_SERVERS = [
+      { urls: "stun:stun.l.google.com:19302" },
+      { urls: "stun:stun1.l.google.com:19302" },
+      // Add a TURN server here for cross-carrier / mobile data calls:
+      // { urls: "turn:YOUR_TURN_HOST:3478", username: "USER", credential: "PASS" }
+    ];
 
     const $ = (id) => document.getElementById(id);
-    const viewFaq = $("view-faq");
-    const panelTitle = $("panelTitle");
-    const panelText = $("panelText");
-    const dashTitle = $("dashTitle");
-    const dashUsername = $("dashUsername");
-    const dashQotd = $("dashQotd");
-    const dashQotw = $("dashQotw");
-    const publicQuoteOfDay = $("publicQuoteOfDay");
-    const publicQuoteOfWeek = $("publicQuoteOfWeek");
-    const themeSlotLabel = $("themeSlotLabel");
-    const beltTrack = $("beltTrack");
-    const pauseBeltBtn = $("pauseBeltBtn");
-    const beginStoryBtn = $("beginStoryBtn");
-    const sidebar = $("dashSidebar");
-    const hamburgerBtn = $("hamburgerBtn");
-    const guestNav = $("guestNav");
-    const userNav = $("userNav");
-    const headerUserLabel = $("headerUserLabel");
-    const dashboardWrap = $("dashboardWrap");
-    const logoutBtn = $("logoutBtn");
+    const viewFaq = $("view-faq"), panelTitle = $("panelTitle"), panelText = $("panelText"), dashTitle = $("dashTitle"), dashUsername = $("dashUsername");
+    const dashQotd = $("dashQotd"), dashQotw = $("dashQotw"), publicQuoteOfDay = $("publicQuoteOfDay"), publicQuoteOfWeek = $("publicQuoteOfWeek"), themeSlotLabel = $("themeSlotLabel");
+    const beltTrack = $("beltTrack"), pauseBeltBtn = $("pauseBeltBtn"), beginStoryBtn = $("beginStoryBtn"), sidebar = $("dashSidebar"), hamburgerBtn = $("hamburgerBtn");
+    const guestNav = $("guestNav"), userNav = $("userNav"), headerUserLabel = $("headerUserLabel"), dashboardWrap = $("dashboardWrap"), logoutBtn = $("logoutBtn");
 
-    const authModal = $("authModal");
-    const authForm = $("authForm");
-    const authTitle = $("authTitle");
-    const authEmail = $("authEmail");
-    const authUsername = $("authUsername");
-    const authPassword = $("authPassword");
-    const authConfirm = $("authConfirm");
-    const authAgeCheck = $("authAgeCheck");
-    const authSignupFields = $("authSignupFields");
-    const authConfirmWrap = $("authConfirmWrap");
-    const authSubmitBtn = $("authSubmitBtn");
-    const authSwitchText = $("authSwitchText");
-    const authSwitchBtn = $("authSwitchBtn");
-    const authMsg = $("authMsg");
-    const openLoginBtn = $("openLoginBtn");
-    const openSignupBtn = $("openSignupBtn");
-    const closeAuthBtn = $("closeAuthBtn");
-    const togglePassBtn = $("togglePassBtn");
+    const authModal = $("authModal"), authForm = $("authForm"), authTitle = $("authTitle"), authEmail = $("authEmail"), authUsername = $("authUsername");
+    const authPassword = $("authPassword"), authConfirm = $("authConfirm"), authAgeCheck = $("authAgeCheck"), authSignupFields = $("authSignupFields");
+    const authConfirmWrap = $("authConfirmWrap"), authSubmitBtn = $("authSubmitBtn"), authSwitchText = $("authSwitchText"), authSwitchBtn = $("authSwitchBtn");
+    const authMsg = $("authMsg"), openLoginBtn = $("openLoginBtn"), openSignupBtn = $("openSignupBtn"), closeAuthBtn = $("closeAuthBtn"), togglePassBtn = $("togglePassBtn");
 
-    const disclaimersModal = $("gedenDisclaimersModal");
-    const closeDisclaimersBtn = $("closeDisclaimersBtn");
+    const disclaimersModal = $("gedenDisclaimersModal"), closeDisclaimersBtn = $("closeDisclaimersBtn");
 
-    const profDisplayName = $("profDisplayName");
-    const profGender = $("profGender");
-    const customAttrInput = $("customAttrInput");
-    const addAttrBtn = $("addAttrBtn");
-    const attrGrid = $("attrGrid");
-    const profLikes = $("profLikes");
-    const profDislikes = $("profDislikes");
-    const profBio = $("profBio");
-    const privShowProfile = $("privShowProfile");
-    const privShowAttrs = $("privShowAttrs");
-    const privShowBio = $("privShowBio");
-    const privShowMedia = $("privShowMedia");
-    const privShowPhone = $("privShowPhone");
-    const profPhone = $("profPhone");
-    const sendEmailVerifyBtn = $("sendEmailVerifyBtn");
-    const checkEmailVerifyBtn = $("checkEmailVerifyBtn");
-    const emailVerifyStatus = $("emailVerifyStatus");
-    const saveProfileBtn = $("saveProfileBtn");
-    const saveProfileMsg = $("saveProfileMsg");
-    const myProfilePreview = $("myProfilePreview");
-    const mediaStatus = $("mediaStatus");
-    const mediaGrid = $("mediaGrid");
-    const favoritesList = $("favoritesList");
+    const profDisplayName = $("profDisplayName"), profGender = $("profGender"), customAttrInput = $("customAttrInput"), addAttrBtn = $("addAttrBtn"), attrGrid = $("attrGrid");
+    const profLikes = $("profLikes"), profDislikes = $("profDislikes"), profBio = $("profBio");
+    const privShowProfile = $("privShowProfile"), privShowAttrs = $("privShowAttrs"), privShowBio = $("privShowBio"), privShowMedia = $("privShowMedia"), privShowPhone = $("privShowPhone");
+    const profPhone = $("profPhone"), sendEmailVerifyBtn = $("sendEmailVerifyBtn"), checkEmailVerifyBtn = $("checkEmailVerifyBtn"), emailVerifyStatus = $("emailVerifyStatus");
+    const saveProfileBtn = $("saveProfileBtn"), saveProfileMsg = $("saveProfileMsg"), myProfilePreview = $("myProfilePreview"), mediaStatus = $("mediaStatus"), mediaGrid = $("mediaGrid"), favoritesList = $("favoritesList");
 
-    const confessionInput = $("confessionInput");
-    const confessionAnonCheck = $("confessionAnonCheck");
-    const postConfessionBtn = $("postConfessionBtn");
-    const confessionStatus = $("confessionStatus");
-    const confessionsFeed = $("confessionsFeed");
+    const confessionInput = $("confessionInput"), confessionAnonCheck = $("confessionAnonCheck"), postConfessionBtn = $("postConfessionBtn"), confessionStatus = $("confessionStatus"), confessionsFeed = $("confessionsFeed");
+    const calPrevBtn = $("calPrevBtn"), calNextBtn = $("calNextBtn"), calMonthLabel = $("calMonthLabel"), calSelectedLabel = $("calSelectedLabel"), calGrid = $("calGrid");
+    const calEventTitle = $("calEventTitle"), calEventNotes = $("calEventNotes"), saveCalEventBtn = $("saveCalEventBtn"), clearCalFormBtn = $("clearCalFormBtn"), calStatusMsg = $("calStatusMsg"), calDayEvents = $("calDayEvents");
 
-    const calPrevBtn = $("calPrevBtn");
-    const calNextBtn = $("calNextBtn");
-    const calMonthLabel = $("calMonthLabel");
-    const calSelectedLabel = $("calSelectedLabel");
-    const calGrid = $("calGrid");
-    const calEventTitle = $("calEventTitle");
-    const calEventNotes = $("calEventNotes");
-    const saveCalEventBtn = $("saveCalEventBtn");
-    const clearCalFormBtn = $("clearCalFormBtn");
-    const calStatusMsg = $("calStatusMsg");
-    const calDayEvents = $("calDayEvents");
+    const incomingCallBanner = $("incomingCallBanner"), incomingCallText = $("incomingCallText"), acceptCallBtn = $("acceptCallBtn"), declineCallBtn = $("declineCallBtn");
+    const searchInput = $("searchInput"), genderFilter = $("genderFilter"), searchBtn = $("searchBtn"), searchStatusMsg = $("searchStatusMsg"), searchResults = $("searchResults");
+    const reqUsernameInput = $("reqUsernameInput"), sendReqBtn = $("sendReqBtn"), refreshReqsBtn = $("refreshReqsBtn"), reqStatusMsg = $("reqStatusMsg"), requestsList = $("requestsList");
+    const chatArea = $("chatArea"), chatPartnerName = $("chatPartnerName"), chatThreadLabel = $("chatThreadLabel"), icebreakersRow = $("icebreakersRow"), icebreakerStatusMsg = $("icebreakerStatusMsg");
+    const chatLog = $("chatLog"), chatInput = $("chatInput"), sendChatBtn = $("sendChatBtn"), recordVoiceBtn = $("recordVoiceBtn"), voicePreviewBar = $("voicePreviewBar");
+    const voicePreviewAudio = $("voicePreviewAudio"), sendVoiceNoteBtn = $("sendVoiceNoteBtn"), cancelVoiceNoteBtn = $("cancelVoiceNoteBtn"), voiceCallBtn = $("voiceCallBtn"), videoCallBtn = $("videoCallBtn"), reportBtn = $("reportBtn"), reportMsg = $("reportMsg");
 
-    const searchInput = $("searchInput");
-    const genderFilter = $("genderFilter");
-    const searchBtn = $("searchBtn");
-    const searchStatusMsg = $("searchStatusMsg");
-    const searchResults = $("searchResults");
-    const reqUsernameInput = $("reqUsernameInput");
-    const sendReqBtn = $("sendReqBtn");
-    const refreshReqsBtn = $("refreshReqsBtn");
-    const reqStatusMsg = $("reqStatusMsg");
-    const requestsList = $("requestsList");
-    const chatArea = $("chatArea");
-    const chatPartnerName = $("chatPartnerName");
-    const chatThreadLabel = $("chatThreadLabel");
-    const icebreakersRow = $("icebreakersRow");
-    const icebreakerStatusMsg = $("icebreakerStatusMsg");
-    const chatLog = $("chatLog");
-    const chatInput = $("chatInput");
-    const sendChatBtn = $("sendChatBtn");
-    const recordVoiceBtn = $("recordVoiceBtn");
-    const voicePreviewBar = $("voicePreviewBar");
-    const voicePreviewAudio = $("voicePreviewAudio");
-    const sendVoiceNoteBtn = $("sendVoiceNoteBtn");
-    const cancelVoiceNoteBtn = $("cancelVoiceNoteBtn");
-    const voiceCallBtn = $("voiceCallBtn");
-    const videoCallBtn = $("videoCallBtn");
-    const reportBtn = $("reportBtn");
-    const reportMsg = $("reportMsg");
+    const callOverlay = $("callOverlay"), callTitle = $("callTitle"), callStatus = $("callStatus"), localVideo = $("localVideo"), remoteVideo = $("remoteVideo"), toggleMuteBtn = $("toggleMuteBtn"), toggleCamBtn = $("toggleCamBtn"), hangupBtn = $("hangupBtn");
 
-    const callOverlay = $("callOverlay");
-    const callTitle = $("callTitle");
-    const callStatus = $("callStatus");
-    const localVideo = $("localVideo");
-    const remoteVideo = $("remoteVideo");
-    const toggleMuteBtn = $("toggleMuteBtn");
-    const toggleCamBtn = $("toggleCamBtn");
-    const hangupBtn = $("hangupBtn");
-
-    const refreshAdminBtn = $("refreshAdminBtn");
-    const kpiTotalSignups = $("kpiTotalSignups");
-    const kpiTodaySignups = $("kpiTodaySignups");
-    const kpiWeekSignups = $("kpiWeekSignups");
-    const kpiMen = $("kpiMen");
-    const kpiWomen = $("kpiWomen");
-    const kpiAlerts = $("kpiAlerts");
-    const kpiNeedMatch = $("kpiNeedMatch");
-    const kpiMatched = $("kpiMatched");
-    const trafficSvg = $("trafficSvg");
-    const matchUserA = $("matchUserA");
-    const matchUserB = $("matchUserB");
-    const createMatchBtn = $("createMatchBtn");
-    const matchStatusMsg = $("matchStatusMsg");
-    const adminAlertsBox = $("adminAlertsBox");
-    const adminSearchInput = $("adminSearchInput");
-    const adminSearchBtn = $("adminSearchBtn");
-    const adminUsersList = $("adminUsersList");
-    const adminInspector = $("adminInspector");
+    const refreshAdminBtn = $("refreshAdminBtn"), kpiTotalSignups = $("kpiTotalSignups"), kpiTodaySignups = $("kpiTodaySignups"), kpiWeekSignups = $("kpiWeekSignups");
+    const kpiMen = $("kpiMen"), kpiWomen = $("kpiWomen"), kpiAlerts = $("kpiAlerts"), kpiNeedMatch = $("kpiNeedMatch"), kpiMatched = $("kpiMatched");
+    const trafficSvg = $("trafficSvg"), matchUserA = $("matchUserA"), matchUserB = $("matchUserB"), createMatchBtn = $("createMatchBtn"), matchStatusMsg = $("matchStatusMsg");
+    const adminAlertsBox = $("adminAlertsBox"), adminSearchInput = $("adminSearchInput"), adminSearchBtn = $("adminSearchBtn"), adminUsersList = $("adminUsersList"), adminInspector = $("adminInspector");
 
     const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
     const SUGGESTED_ATTRS = ["Kind", "Hardworking", "Honest", "Loyal", "Romantic", "Ambitious", "Good listener"];
@@ -661,16 +561,13 @@
     themeSlotLabel.textContent = `Quote of the Day · 2h Theme #${(slot % 12) + 1}`;
 
     (async function loadQuotes() {
-      let daily = ["Real love feels like coming home after a long journey."];
-      let weekly = ["This week, let consistency speak louder than promises."];
+      let daily = ["Real love feels like coming home after a long journey."], weekly = ["This week, let consistency speak louder than promises."];
       try { const r = await fetch("./quotes.json"); if (r.ok) { const j = await r.json(); if (j.daily?.length) daily = j.daily; if (j.weekly?.length) weekly = j.weekly; } } catch {}
-      const d = daily[Math.floor(Date.now() / 86400000) % daily.length];
-      const w = weekly[Math.floor(Date.now() / 604800000) % weekly.length];
+      const d = daily[Math.floor(Date.now() / 86400000) % daily.length], w = weekly[Math.floor(Date.now() / 604800000) % weekly.length];
       publicQuoteOfDay.textContent = d; publicQuoteOfWeek.textContent = w; dashQotd.textContent = d; dashQotw.textContent = w;
     })();
 
     pauseBeltBtn.addEventListener("click", () => { pauseBeltBtn.textContent = beltTrack.classList.toggle("paused") ? "Resume Belt" : "Pause Belt"; });
-
     const closeDisclaimers = () => { disclaimersModal.classList.remove("open"); document.body.style.overflow = ""; };
     closeDisclaimersBtn.addEventListener("click", closeDisclaimers);
     disclaimersModal.addEventListener("click", (e) => { if (e.target === disclaimersModal) closeDisclaimers(); });
@@ -686,9 +583,7 @@
       btn.classList.add("active");
       [panelTitle.textContent, panelText.textContent] = tabCopy[btn.dataset.tab];
     }));
-
     viewFaq.innerHTML = FAQS.map(([q, a]) => `<div class="geden-faq-item"><h5>${q}</h5><p>${a}</p></div>`).join("");
-
     hamburgerBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
 
     function openDashView(viewName) {
@@ -729,6 +624,14 @@
     let userMedia = [], userFavorites = [], activeThreadId = null, activeChatPartner = "", currentThreadMessages = [], unsubscribeThread = null, unsubscribeConfessions = null, localThreads = {};
     let adminCache = { users: [], reports: [], requests: [], trafficLogs: [] };
 
+    async function recordTraffic(type, email, username) {
+      try {
+        const now = new Date();
+        const id = `${type}_${now.getTime()}_${Math.random().toString(36).slice(2, 7)}`;
+        await setDoc(doc(db, "trafficLogs", id), { type, email: email || "", username: username || "", hour: now.getHours(), createdAt: serverTimestamp() });
+      } catch {}
+    }
+
     function renderAttrs() {
       attrGrid.innerHTML = "";
       allAttrs.forEach((a) => {
@@ -747,7 +650,7 @@
       mediaGrid.innerHTML = "";
       userMedia.forEach((item, idx) => {
         const card = document.createElement("div"); card.className = "geden-media-card";
-        card.innerHTML = item.type === "video" ? `<video src="${item.url}" controls></video>` : `<img src="${item.url}" alt="" />`;
+        card.innerHTML = item.type === "video" ? `<video src="${item.url}" controls playsinline></video>` : `<img src="${item.url}" alt="" />`;
         const del = document.createElement("button"); del.type = "button"; del.className = "geden-btn danger"; del.style.cssText = "width:100%;border-radius:0;padding:4px;"; del.textContent = "Remove";
         del.onclick = () => { userMedia.splice(idx, 1); renderMedia(); };
         card.appendChild(del); mediaGrid.appendChild(card);
@@ -831,8 +734,7 @@
     function renderCalendar() {
       calMonthLabel.textContent = `${MONTHS[calMonth]} ${calYear}`; calSelectedLabel.textContent = calSelectedKey;
       calGrid.innerHTML = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d) => `<div class="geden-cal-dow">${d}</div>`).join("");
-      const firstDow = new Date(Date.UTC(calYear, calMonth, 1)).getUTCDay();
-      const daysInMonth = new Date(Date.UTC(calYear, calMonth + 1, 0)).getUTCDate();
+      const firstDow = new Date(Date.UTC(calYear, calMonth, 1)).getUTCDay(), daysInMonth = new Date(Date.UTC(calYear, calMonth + 1, 0)).getUTCDate();
       for (let i = 0; i < firstDow; i++) calGrid.insertAdjacentHTML("beforeend", `<div class="geden-cal-day empty"></div>`);
       for (let day = 1; day <= daysInMonth; day++) {
         const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
@@ -884,7 +786,7 @@
       const matches = profiles.filter((p) => p.showProfile && !p.blocked && (gender === "all" || p.gender === gender) && (searchIntentFilter === "all" || p.lookingFor.includes(searchIntentFilter)) && (!term || `${p.username} ${p.gender} ${p.lookingFor.join(" ")} ${(p.attributes || []).join(" ")}`.toLowerCase().includes(term)));
       searchStatusMsg.textContent = `Showing ${matches.length} profile(s)` + (usedFallback ? " (sample directory)" : "");
       searchResults.innerHTML = matches.length ? "" : "<p style='font-size:0.82rem;color:#ffd1dc;'>No matching public profiles.</p>";
-      matches.slice(0, 10).forEach((p) => {
+      matches.slice(0, 12).forEach((p) => {
         const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<div><strong>@${p.username}</strong> <small>(${p.gender || "open"})</small></div>`;
         const fav = document.createElement("button"); fav.type = "button"; fav.className = "geden-btn"; fav.textContent = userFavorites.includes(p.username.toLowerCase()) ? "Saved" : "Favorite"; fav.onclick = () => toggleFavorite(p.username);
         const req = document.createElement("button"); req.type = "button"; req.className = "geden-btn primary"; req.textContent = "Send Request"; req.onclick = () => sendRequestToUser(p.username, req);
@@ -899,10 +801,36 @@
       if (!currentThreadMessages.length) { chatLog.innerHTML = `<div style="font-size:0.8rem;color:#ffd1dc;text-align:center;">No messages with @${activeChatPartner} yet.</div>`; return; }
       chatLog.innerHTML = currentThreadMessages.map((m) => {
         const isMine = (m.senderUsername || "").toLowerCase() === myUname || m.senderUid === activeUser?.uid;
-        const body = m.type === "voice" && m.audioDataUrl ? `<div>Voice note (${m.audioDurationSec || 0}s)</div><audio controls src="${m.audioDataUrl}"></audio>` : (m.text || "");
+        const body = m.type === "voice" && m.audioDataUrl
+          ? `<div>Voice note (${m.audioDurationSec || 0}s)</div><audio controls preload="metadata" playsinline src="${m.audioDataUrl}"></audio>`
+          : (m.text || "");
         return `<div class="geden-bubble ${isMine ? "sent" : "received"}"><span class="geden-bubble-meta">${isMine ? "You" : `@${m.senderUsername || activeChatPartner}`}</span>${body}</div>`;
       }).join("");
       chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    let pc = null, localStream = null, activeCallId = null, unsubCall = null, incomingRoom = null, isMuted = false, isCamOff = false;
+
+    function watchCallForThread(threadId) {
+      if (unsubCall) { unsubCall(); unsubCall = null; }
+      const candidateIds = [`${threadId}_video`, `${threadId}_voice`];
+      candidateIds.forEach((cid) => {
+        subscribeCallRoom(cid, (room) => {
+          if (!room || room.status === "ended") {
+            if (activeCallId === cid) hangupCall(false);
+            if (incomingRoom?.callId === cid) { incomingRoom = null; incomingCallBanner.classList.remove("open"); }
+            return;
+          }
+          if (room.offer && !room.answer && room.callerUid !== activeUser?.uid && activeCallId !== cid) {
+            incomingRoom = { ...room, callId: cid };
+            incomingCallText.textContent = `Incoming ${room.withVideo ? "Video" : "Voice"} Call from @${room.callerUsername || "member"}`;
+            incomingCallBanner.classList.add("open");
+          }
+          if (activeCallId === cid && room.answer && pc && !pc.currentRemoteDescription) {
+            pc.setRemoteDescription(new RTCSessionDescription(room.answer)).then(() => { callStatus.textContent = "Connected"; }).catch(() => {});
+          }
+        });
+      });
     }
 
     function openChatWith(partnerUsername, threadId) {
@@ -912,6 +840,7 @@
       chatPartnerName.textContent = `@${activeChatPartner}`; chatThreadLabel.textContent = activeThreadId; chatArea.style.display = "block";
       renderThreadMessages(localThreads[activeThreadId] || []);
       try { unsubscribeThread = subscribeToThread(activeThreadId, (msgs) => { localThreads[activeThreadId] = msgs; renderThreadMessages(msgs); }); } catch {}
+      watchCallForThread(activeThreadId);
     }
 
     let reqs = [{ id: "demo_1", fromUsername: "member_01", toUsername: "", direction: "incoming", status: "pending" }];
@@ -962,12 +891,14 @@
       if (!confirm("g.eden needs microphone permission to record a voice note. Allow?")) { icebreakerStatusMsg.textContent = "Microphone permission cancelled."; return; }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        voiceChunks = []; voiceStartMs = Date.now(); mediaRecorder = new MediaRecorder(stream);
+        const mimeType = MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : (MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "");
+        voiceChunks = []; voiceStartMs = Date.now(); mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
         mediaRecorder.ondataavailable = (e) => { if (e.data.size) voiceChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach((t) => t.stop()); pendingVoiceSec = Math.max(1, Math.round((Date.now() - voiceStartMs) / 1000));
+          const blob = new Blob(voiceChunks, { type: mediaRecorder.mimeType || "audio/webm" });
           const r = new FileReader(); r.onload = () => { pendingVoiceDataUrl = r.result; voicePreviewAudio.src = pendingVoiceDataUrl; voicePreviewBar.style.display = "flex"; icebreakerStatusMsg.textContent = `Voice note recorded (${pendingVoiceSec}s).`; };
-          r.readAsDataURL(new Blob(voiceChunks, { type: "audio/webm" }));
+          r.readAsDataURL(blob);
         };
         mediaRecorder.start(); recordVoiceBtn.textContent = "Stop Recording"; icebreakerStatusMsg.textContent = "Recording...";
       } catch (err) { icebreakerStatusMsg.textContent = `Microphone error: ${err.message}`; }
@@ -981,31 +912,49 @@
     });
     cancelVoiceNoteBtn.addEventListener("click", () => { pendingVoiceDataUrl = ""; voicePreviewBar.style.display = "none"; });
 
-    let pc = null, localStream = null, activeCallId = null, unsubCall = null, isMuted = false, isCamOff = false;
     async function startCall(withVideo) {
       if (!activeThreadId || !activeUser?.uid) { icebreakerStatusMsg.textContent = "Open a chat first."; return; }
-      if (!confirm(withVideo ? "Start WebRTC video call (camera + mic permission)?" : "Start WebRTC voice call (mic permission)?")) return;
       try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo }); }
       catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
       activeCallId = `${activeThreadId}_${withVideo ? "video" : "voice"}`;
-      callOverlay.classList.add("open"); callTitle.textContent = `${withVideo ? "Video" : "Voice"} Call with @${activeChatPartner}`; callStatus.textContent = "Connecting..."; localVideo.srcObject = localStream;
-      pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+      callOverlay.classList.add("open"); callTitle.textContent = `${withVideo ? "Video" : "Voice"} Call with @${activeChatPartner}`; callStatus.textContent = "Calling... waiting for other user to accept"; localVideo.srcObject = localStream;
+      pc = new RTCPeerConnection({ iceServers: RTC_ICE_SERVERS });
       localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
-      pc.ontrack = (e) => { remoteVideo.srcObject = e.streams[0]; };
+      pc.ontrack = (e) => { remoteVideo.srcObject = e.streams[0]; callStatus.textContent = "Connected"; };
+      pc.oniceconnectionstatechange = () => { if (pc?.iceConnectionState) callStatus.textContent = `ICE: ${pc.iceConnectionState}`; };
       const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
       await createCallRoom(activeCallId, { callerUid: activeUser.uid, callerUsername: activeUser.username, withVideo, offer: { type: offer.type, sdp: offer.sdp }, status: "ringing" });
       pc.onicecandidate = (e) => { if (e.candidate) addCallCandidate(activeCallId, "caller", e.candidate.toJSON()).catch(() => {}); };
       subscribeCallCandidates(activeCallId, "callee", (c) => { pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
-      unsubCall = subscribeCallRoom(activeCallId, async (room) => {
-        if (room.answer && !pc.currentRemoteDescription) { await pc.setRemoteDescription(new RTCSessionDescription(room.answer)); callStatus.textContent = "Connected"; }
-        if (room.status === "ended") hangupCall(false);
-      });
     }
+
+    acceptCallBtn.addEventListener("click", async () => {
+      if (!incomingRoom || !activeUser?.uid) return;
+      const room = incomingRoom; incomingCallBanner.classList.remove("open"); incomingRoom = null;
+      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: !!room.withVideo }); }
+      catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
+      activeCallId = room.callId;
+      callOverlay.classList.add("open"); callTitle.textContent = `${room.withVideo ? "Video" : "Voice"} Call with @${room.callerUsername || "member"}`; callStatus.textContent = "Answering..."; localVideo.srcObject = localStream;
+      pc = new RTCPeerConnection({ iceServers: RTC_ICE_SERVERS });
+      localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
+      pc.ontrack = (e) => { remoteVideo.srcObject = e.streams[0]; callStatus.textContent = "Connected"; };
+      pc.oniceconnectionstatechange = () => { if (pc?.iceConnectionState) callStatus.textContent = `ICE: ${pc.iceConnectionState}`; };
+      pc.onicecandidate = (e) => { if (e.candidate) addCallCandidate(activeCallId, "callee", e.candidate.toJSON()).catch(() => {}); };
+      subscribeCallCandidates(activeCallId, "caller", (c) => { pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
+      await pc.setRemoteDescription(new RTCSessionDescription(room.offer));
+      const answer = await pc.createAnswer(); await pc.setLocalDescription(answer);
+      await setDoc(doc(db, "callRooms", activeCallId), { answer: { type: answer.type, sdp: answer.sdp }, status: "answered" }, { merge: true });
+    });
+    declineCallBtn.addEventListener("click", async () => {
+      if (!incomingRoom) return;
+      const cid = incomingRoom.callId; incomingCallBanner.classList.remove("open"); incomingRoom = null;
+      try { await endCallRoom(cid); } catch {}
+    });
+
     async function hangupCall(notifyRemote = true) {
-      if (unsubCall) { unsubCall(); unsubCall = null; }
       if (pc) { pc.close(); pc = null; }
       if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
-      if (notifyRemote && activeCallId) await endCallRoom(activeCallId);
+      if (notifyRemote && activeCallId) { try { await endCallRoom(activeCallId); } catch {} }
       activeCallId = null; isMuted = false; isCamOff = false; toggleMuteBtn.textContent = "Mute"; toggleCamBtn.textContent = "Camera Off"; callOverlay.classList.remove("open");
     }
     voiceCallBtn.addEventListener("click", () => startCall(false)); videoCallBtn.addEventListener("click", () => startCall(true)); hangupBtn.addEventListener("click", () => hangupCall(true));
@@ -1020,17 +969,11 @@
 
     function renderTrafficGraph(logs) {
       const loginsByHr = Array(24).fill(0), signupsByHr = Array(24).fill(0);
-      logs.forEach((l) => {
-        const h = typeof l.hour === "number" ? l.hour : 12;
-        if (l.type === "signup") signupsByHr[h]++; else loginsByHr[h]++;
-      });
-      const maxVal = Math.max(1, ...loginsByHr, ...signupsByHr);
-      const barW = 600 / 24;
+      logs.forEach((l) => { const h = typeof l.hour === "number" ? l.hour : 12; if (l.type === "signup") signupsByHr[h]++; else loginsByHr[h]++; });
+      const maxVal = Math.max(1, ...loginsByHr, ...signupsByHr), barW = 600 / 24;
       let bars = "";
       for (let h = 0; h < 24; h++) {
-        const x = h * barW + 2;
-        const lh = (loginsByHr[h] / maxVal) * 115;
-        const sh = (signupsByHr[h] / maxVal) * 115;
+        const x = h * barW + 2, lh = (loginsByHr[h] / maxVal) * 115, sh = (signupsByHr[h] / maxVal) * 115;
         bars += `<rect x="${x}" y="${135 - lh}" width="${barW * 0.42}" height="${lh}" fill="#60a5fa" rx="2" />`;
         bars += `<rect x="${x + barW * 0.44}" y="${135 - sh}" width="${barW * 0.42}" height="${sh}" fill="#f472b6" rx="2" />`;
         if (h % 4 === 0) bars += `<text x="${x + 6}" y="152" fill="#ffd1dc" font-size="10">${String(h).padStart(2, "0")}:00</text>`;
@@ -1042,7 +985,7 @@
       const q = (term || "").trim().toLowerCase();
       const members = adminCache.users.filter((u) => u.role !== "admin");
       const filtered = members.filter((u) => !q || `${u.email || ""} ${u.phone || ""} ${u.username || ""} ${u.displayName || ""}`.toLowerCase().includes(q));
-      adminUsersList.innerHTML = filtered.slice(0, 25).map((u) => `
+      adminUsersList.innerHTML = filtered.slice(0, 50).map((u) => `
         <div class="geden-member-card">
           <div><strong>@${u.username || "user"}</strong> · ${u.displayName || "—"}<div style="font-size:0.75rem;color:#ffd1dc;">${u.email || ""} · ${u.phone || "no phone"} · ${u.gender || "unspecified"} ${u.blocked ? "· BLOCKED" : ""}</div></div>
           <div style="display:flex;gap:6px;">
@@ -1059,18 +1002,22 @@
       }));
       adminUsersList.querySelectorAll("[data-block]").forEach((btn) => btn.addEventListener("click", async () => {
         const nextBlocked = btn.dataset.blocked !== "true";
-        await setUserBlockedStatus(btn.dataset.block, nextBlocked);
-        loadAdmin();
+        await setUserBlockedStatus(btn.dataset.block, nextBlocked); loadAdmin();
       }));
     }
 
     async function loadAdmin() {
+      let lastErr = "";
       try {
-        const data = await fetchAdminModerationData();
+        let data = { users: [], reports: [], requests: [], trafficLogs: [] };
+        try { data = await fetchAdminModerationData(); } catch (e) { lastErr = e.message; }
+        if (!data.users?.length) {
+          const snap = await getDocs(collection(db, "users"));
+          data.users = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+        }
         adminCache = data;
         const members = data.users.filter((u) => u.role !== "admin");
-        const now = Date.now();
-        const dayAgo = now - 86400000, weekAgo = now - 7 * 86400000;
+        const now = Date.now(), dayAgo = now - 86400000, weekAgo = now - 7 * 86400000;
         const toMs = (ts) => ts?.toMillis ? ts.toMillis() : (ts?.seconds ? ts.seconds * 1000 : 0);
 
         kpiTotalSignups.textContent = members.length;
@@ -1079,15 +1026,15 @@
         kpiMen.textContent = members.filter((u) => u.gender === "man").length;
         kpiWomen.textContent = members.filter((u) => u.gender === "woman").length;
 
-        const openAlerts = data.reports.filter((r) => r.status !== "resolved");
+        const openAlerts = (data.reports || []).filter((r) => r.status !== "resolved");
         kpiAlerts.textContent = openAlerts.length;
 
-        const acceptedReqs = data.requests.filter((r) => r.status === "accepted");
+        const acceptedReqs = (data.requests || []).filter((r) => r.status === "accepted");
         const matchedUsers = new Set(acceptedReqs.flatMap((r) => [(r.fromUsername || "").toLowerCase(), (r.toUsername || "").toLowerCase()]));
         kpiMatched.textContent = acceptedReqs.length;
         kpiNeedMatch.textContent = Math.max(0, members.filter((u) => !matchedUsers.has((u.username || "").toLowerCase())).length);
 
-        renderTrafficGraph(data.trafficLogs);
+        renderTrafficGraph(data.trafficLogs || []);
         adminAlertsBox.innerHTML = openAlerts.length ? openAlerts.map((r) => `
           <div class="geden-member-card">
             <div><strong>Alert: @${r.reportedUsername}</strong> — ${r.reason || "Reported"}<div style="font-size:0.75rem;color:#ffd1dc;">By @${r.reporterUsername} · ${(r.forwardedMessages || []).map((m) => `[${m.msgId}] ${m.text}`).join(" | ")}</div></div>
@@ -1096,7 +1043,7 @@
               <button type="button" class="geden-btn" data-alert-resolve="${r.id}">Dismiss</button>
             </div>
           </div>
-        `).join("") : "<p style='font-size:0.82rem;color:#6ee7b7;'>No pending block/report alerts.</p>";
+        `).join("") : `<p style='font-size:0.82rem;color:#6ee7b7;'>No pending block/report alerts.${lastErr ? ` (Note: ${lastErr})` : ""}</p>`;
 
         adminAlertsBox.querySelectorAll("[data-alert-block]").forEach((btn) => btn.addEventListener("click", async () => {
           const target = adminCache.users.find((u) => (u.username || "").toLowerCase() === btn.dataset.alertBlock.toLowerCase());
@@ -1105,9 +1052,8 @@
         adminAlertsBox.querySelectorAll("[data-alert-resolve]").forEach((btn) => btn.addEventListener("click", async () => {
           await resolveReport(btn.dataset.alertResolve, "resolved"); loadAdmin();
         }));
-
         renderAdminUsers(adminSearchInput.value);
-      } catch (e) { adminAlertsBox.textContent = `Admin load error: ${e.message}`; }
+      } catch (e) { adminAlertsBox.textContent = `Admin Firestore read error (check rules): ${e.message}`; }
     }
     refreshAdminBtn.addEventListener("click", loadAdmin);
     adminSearchBtn.addEventListener("click", () => renderAdminUsers(adminSearchInput.value));
@@ -1124,9 +1070,12 @@
         if (authMode === "signup") {
           if (!authAgeCheck.checked) { authMsg.textContent = "Confirm legal age first."; authMsg.className = "geden-auth-msg error"; return; }
           const res = await signupAccount({ email, username: authUsername.value, password, confirmPassword: authConfirm.value });
+          await recordTraffic("signup", email, authUsername.value.trim().toLowerCase());
           authEmail.value = res.email; authPassword.value = ""; authMsg.textContent = "Sign up successful! Please log in."; authMsg.className = "geden-auth-msg ok"; setAuthMode("login", true);
         } else {
-          const u = await loginUser({ email, password }); notifiedUid = u.uid; authMsg.textContent = "Logged in!"; authMsg.className = "geden-auth-msg ok"; setTimeout(() => authModal.classList.remove("open"), 400);
+          const u = await loginUser({ email, password }); notifiedUid = u.uid;
+          await recordTraffic("login", email, email.split("@")[0]);
+          authMsg.textContent = "Logged in!"; authMsg.className = "geden-auth-msg ok"; setTimeout(() => authModal.classList.remove("open"), 400);
         }
       } catch (err) { authMsg.textContent = err.message; authMsg.className = "geden-auth-msg error"; }
     });
@@ -1145,7 +1094,7 @@
       let data = {};
       try { const snap = await getDoc(doc(db, "users", user.uid)); data = snap.exists() ? snap.data() : {}; } catch {}
       const admin = isAdminEmail(user.email);
-      if (admin && notifiedUid !== user.uid) { notifiedUid = user.uid; await notifyAdminLogin(user.email); }
+      if (admin && notifiedUid !== user.uid) { notifiedUid = user.uid; try { await notifyAdminLogin(user.email); } catch {} }
       activeUser = { uid: user.uid, email: user.email, username: data.username || user.email.split("@")[0], role: admin ? "admin" : "user" };
       guestNav.style.display = "none"; userNav.classList.add("show");
       headerUserLabel.textContent = `Hi, ${admin ? "Admin" : activeUser.username}`;
