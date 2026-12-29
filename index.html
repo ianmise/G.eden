@@ -10,7 +10,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #fff; min-height: 100dvh; background: var(--bottom-bg); }
     .geden-page { min-height: 100dvh; display: flex; flex-direction: column; }
-    .geden-header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: rgba(46, 5, 22, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.18); }
+    .geden-header { position: sticky; top: 0; z-100; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: rgba(46, 5, 22, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.18); }
     .geden-brand { color: #fff; text-decoration: none; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
     .geden-nav-actions, .geden-user-badge { display: flex; align-items: center; gap: 8px; }
     .geden-user-badge { display: none; font-size: 0.85rem; font-weight: 600; }
@@ -32,10 +32,10 @@
 
     .geden-hearts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
     .geden-heart-btn { background: none; border: none; cursor: pointer; display: flex; justify-content: center; }
-    .geden-heart-shape { position: relative; width: 82px; height: 74px; display: flex; align-items: center; justify-content: center; }
+    .geden-heart-shape { position: relative; width: 92px; height: 80px; display: flex; align-items: center; justify-content: center; }
     .geden-heart-shape svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .heart-pink { fill: #ff6b9d; } .heart-red { fill: #e50914; } .heart-purple { fill: #9b5de5; } .heart-yellow { fill: #facc15; }
-    .geden-heart-label { position: relative; z-index: 2; font-size: 0.72rem; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.75); }
+    .geden-heart-label { position: relative; z-index: 2; font-size: 0.64rem; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.75); white-space: nowrap; }
     .geden-heart-btn[data-tab="disclaimers"] .geden-heart-label { color: #1d030e; text-shadow: none; }
     .geden-inline-panel { background: rgba(0,0,0,0.35); border-radius: 14px; padding: 14px; text-align: left; }
     .geden-inline-panel h3 { margin: 0 0 6px; color: #ffd1dc; }
@@ -561,6 +561,7 @@
 
     const RTC_ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }];
     const $ = (id) => document.getElementById(id);
+    const safeLower = (v) => (typeof v === "string" ? v.trim().toLowerCase() : "");
 
     async function compressImageFile(file) {
       if (!file?.type?.startsWith("image/")) return file;
@@ -824,7 +825,7 @@
     });
 
     async function toggleFavorite(u) {
-      const c = (u || "").toLowerCase();
+      const c = safeLower(u);
       if (!c) return;
       userFavorites = userFavorites.includes(c) ? userFavorites.filter((x) => x !== c) : [...userFavorites, c];
       if (activeUser?.uid) try { await saveUserFavorites(activeUser.uid, userFavorites); } catch {}
@@ -835,9 +836,11 @@
       if (!userFavorites.length) { $("favoritesList").innerHTML = "<p style='font-size:0.84rem;color:#ffd1dc;'>No favorites saved yet.</p>"; return; }
       $("favoritesList").innerHTML = "";
       userFavorites.forEach((u) => {
-        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<strong>${u}</strong>`;
-        const b1 = document.createElement("button"); b1.type = "button"; b1.className = "geden-btn primary"; b1.textContent = "Open"; b1.onclick = () => { openDashView("messages"); openChatWith(u); };
-        const b2 = document.createElement("button"); b2.type = "button"; b2.className = "geden-btn danger"; b2.textContent = "Remove"; b2.onclick = () => toggleFavorite(u);
+        const cleanU = safeLower(u);
+        if (!cleanU) return;
+        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<strong>${cleanU}</strong>`;
+        const b1 = document.createElement("button"); b1.type = "button"; b1.className = "geden-btn primary"; b1.textContent = "Open"; b1.onclick = () => { openDashView("messages"); openChatWith(cleanU); };
+        const b2 = document.createElement("button"); b2.type = "button"; b2.className = "geden-btn danger"; b2.textContent = "Remove"; b2.onclick = () => toggleFavorite(cleanU);
         row.append(b1, b2); $("favoritesList").appendChild(row);
       });
     }
@@ -947,22 +950,34 @@
     );
 
     async function runSearch() {
-      const term = $("searchInput").value.trim().toLowerCase(), gender = $("genderFilter").value;
-      const profiles = await fetchPublicProfiles();
-      const matches = profiles.filter((p) =>
-        !blockedPeers.has((p.username || "").toLowerCase())
-        && (gender === "all" || p.gender === gender)
-        && (searchIntentFilter === "all" || (p.lookingFor || []).includes(searchIntentFilter))
-        && (!term || `${p.username} ${p.gender || ""} ${(p.lookingFor || []).join(" ")} ${(p.attributes || []).join(" ")}`.toLowerCase().includes(term))
-      );
-      $("searchStatusMsg").textContent = `Showing ${matches.length} profile(s)`;
-      $("searchResults").innerHTML = "";
-      matches.slice(0, 12).forEach((p) => {
-        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<div><strong>${p.username}</strong> <small>(${p.gender || "open"})</small></div>`;
-        const fav = document.createElement("button"); fav.type = "button"; fav.className = "geden-btn"; fav.textContent = userFavorites.includes(p.username.toLowerCase()) ? "Saved" : "Favorite"; fav.onclick = () => toggleFavorite(p.username);
-        const req = document.createElement("button"); req.type = "button"; req.className = "geden-btn primary"; req.textContent = "Send Request"; req.onclick = () => sendRequestToUser(p.username, req);
-        row.append(fav, req); $("searchResults").appendChild(row);
-      });
+      try {
+        const term = safeLower($("searchInput").value);
+        const gender = safeLower($("genderFilter").value) || "all";
+        const profiles = (await fetchPublicProfiles()) || [];
+        const matches = profiles.filter((p) => {
+          if (!p || typeof p.username !== "string" || !p.username.trim()) return false;
+          const uname = safeLower(p.username);
+          if (blockedPeers.has(uname)) return false;
+          const pGender = safeLower(p.gender);
+          const intents = Array.isArray(p.lookingFor) ? p.lookingFor.map(safeLower) : [];
+          const attrs = Array.isArray(p.attributes) ? p.attributes.map(safeLower) : [];
+          if (gender !== "all" && pGender !== gender) return false;
+          if (searchIntentFilter !== "all" && !intents.includes(searchIntentFilter)) return false;
+          if (!term) return true;
+          return `${uname} ${pGender} ${intents.join(" ")} ${attrs.join(" ")}`.includes(term);
+        });
+        $("searchStatusMsg").textContent = `Showing ${matches.length} profile(s)`;
+        $("searchResults").innerHTML = "";
+        matches.slice(0, 12).forEach((p) => {
+          const uname = safeLower(p.username);
+          const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<div><strong>${p.username}</strong> <small>(${p.gender || "open"})</small></div>`;
+          const fav = document.createElement("button"); fav.type = "button"; fav.className = "geden-btn"; fav.textContent = userFavorites.includes(uname) ? "Saved" : "Favorite"; fav.onclick = () => toggleFavorite(uname);
+          const req = document.createElement("button"); req.type = "button"; req.className = "geden-btn primary"; req.textContent = "Send Request"; req.onclick = () => sendRequestToUser(uname, req);
+          row.append(fav, req); $("searchResults").appendChild(row);
+        });
+      } catch (err) {
+        $("searchStatusMsg").textContent = `Search unavailable: ${err?.message || "try again"}`;
+      }
     }
     $("searchBtn").addEventListener("click", runSearch);
     $("genderFilter").addEventListener("change", runSearch);
@@ -992,7 +1007,7 @@
 
     function openChatWith(partnerUsername, threadId) {
       if (unsubscribeThread) { unsubscribeThread(); unsubscribeThread = null; }
-      activeChatPartner = (partnerUsername || "").toLowerCase();
+      activeChatPartner = safeLower(partnerUsername);
       activeThreadId = threadId || buildThreadId(activeUser?.username || "me", activeChatPartner);
       $("inboxSection").style.display = "none";
       $("chatArea").style.display = "block";
@@ -1018,13 +1033,13 @@
 
     function renderThreadMessages(msgs) {
       currentThreadMessages = msgs || [];
-      const myUname = (activeUser?.username || "").toLowerCase();
+      const myUname = safeLower(activeUser?.username);
       if (!currentThreadMessages.length) {
         $("chatLog").innerHTML = `<div style="font-size:0.8rem;color:#ffd1dc;text-align:center;">No messages with ${activeChatPartner} yet.</div>`;
         return;
       }
       $("chatLog").innerHTML = currentThreadMessages.map((m) => {
-        const isMine = (m.senderUsername || "").toLowerCase() === myUname || m.senderUid === activeUser?.uid;
+        const isMine = safeLower(m.senderUsername) === myUname || m.senderUid === activeUser?.uid;
         const body = m.type === "voice" && m.audioDataUrl
           ? `<div>Voice note (${m.audioDurationSec || 0}s)</div><audio controls preload="metadata" playsinline src="${m.audioDataUrl}"></audio>`
           : (m.text || "");
@@ -1054,15 +1069,15 @@
         fetchMyMatches(activeUser.username).catch(() => []),
       ]);
       allReqs = reqs;
-      const me = activeUser.username.toLowerCase();
+      const me = safeLower(activeUser.username);
       const friendMap = new Map();
       matches.forEach((m) => {
-        const peer = (m.participants || []).map((x) => String(x).toLowerCase()).find((x) => x !== me);
+        const peer = (m.participants || []).map(safeLower).find((x) => x && x !== me);
         if (peer && !friendMap.has(peer)) friendMap.set(peer, { peer, threadId: m.pairId || buildThreadId(me, peer) });
       });
       reqs.forEach((r) => {
         if (r.status === "accepted" || r.status === "confirmed") {
-          const peer = (r.direction === "incoming" ? r.fromUsername : r.toUsername || "").toLowerCase();
+          const peer = safeLower(r.direction === "incoming" ? r.fromUsername : r.toUsername);
           if (peer && !friendMap.has(peer)) friendMap.set(peer, { peer, threadId: r.threadId || buildThreadId(me, peer) });
         }
       });
@@ -1114,7 +1129,7 @@
     window.__declineFriendReq = async (id) => { await respondToRequest(id, "declined"); await loadRequests(); };
 
     async function sendRequestToUser(target, btnEl = null) {
-      const clean = (target || "").trim().toLowerCase();
+      const clean = safeLower(target);
       if (!clean || !activeUser?.uid) return;
       const existing = allReqs.find((r) => r.fromUsername === activeUser.username && r.toUsername === clean && r.status === "pending");
       if (existing?.createdAtMs) {
@@ -1247,13 +1262,13 @@
     }
 
     function findAdminUser(queryStr) {
-      const q = (queryStr || "").trim().toLowerCase();
+      const q = safeLower(queryStr);
       if (!q) return null;
       return adminCache.users.find((u) =>
-        (u.username || "").toLowerCase() === q
-        || (u.email || "").toLowerCase() === q
-        || (u.username || "").toLowerCase().includes(q)
-        || (u.email || "").toLowerCase().includes(q)
+        safeLower(u.username) === q
+        || safeLower(u.email) === q
+        || safeLower(u.username).includes(q)
+        || safeLower(u.email).includes(q)
       ) || null;
     }
 
@@ -1276,7 +1291,7 @@
     });
 
     function renderAdminUsers(term = "") {
-      const q = (term || "").trim().toLowerCase();
+      const q = safeLower(term);
       const members = adminCache.users.filter((u) => u.role !== "admin" && (!q || `${u.email || ""} ${u.phone || ""} ${u.username || ""} ${u.displayName || ""}`.toLowerCase().includes(q)));
       $("adminUsersList").innerHTML = members.slice(0, 50).map((u) => {
         const suspActive = Number(u.suspendedUntil || 0) > Date.now();
@@ -1342,9 +1357,9 @@
       const openAlerts = (data.reports || []).filter((r) => r.status !== "resolved");
       $("kpiAlerts").textContent = openAlerts.length;
       const matchedCount = (data.matches || []).length;
-      const matchedUsers = new Set((data.matches || []).flatMap((m) => (m.participants || []).map((x) => String(x).toLowerCase())));
+      const matchedUsers = new Set((data.matches || []).flatMap((m) => (m.participants || []).map(safeLower).filter(Boolean)));
       $("kpiMatched").textContent = matchedCount;
-      $("kpiNeedMatch").textContent = Math.max(0, members.filter((u) => !matchedUsers.has((u.username || "").toLowerCase())).length);
+      $("kpiNeedMatch").textContent = Math.max(0, members.filter((u) => !matchedUsers.has(safeLower(u.username))).length);
       renderTrafficGraph(logs);
 
       const suggestions = computeCompatibilityMatches(members);
@@ -1359,7 +1374,7 @@
         ? openAlerts.map((r) => `<div class="geden-member-card"><div><strong>Alert: ${r.reportedUsername}</strong> — ${r.reason || "Reported"}</div><div style="display:flex;gap:6px;"><button type="button" class="geden-btn danger" data-alert-block="${r.reportedUsername}">Block Account</button><button type="button" class="geden-btn" data-alert-resolve="${r.id}">Dismiss</button></div></div>`).join("")
         : "<p style='font-size:0.82rem;color:#6ee7b7;'>No pending block/report alerts.</p>";
       $("adminAlertsBox").querySelectorAll("[data-alert-block]").forEach((btn) =>
-        btn.addEventListener("click", async () => { const t = adminCache.users.find((u) => (u.username || "").toLowerCase() === btn.dataset.alertBlock.toLowerCase()); if (t) { await setUserBlockedStatus(t.uid, true); loadAdmin(); } })
+        btn.addEventListener("click", async () => { const t = adminCache.users.find((u) => safeLower(u.username) === safeLower(btn.dataset.alertBlock)); if (t) { await setUserBlockedStatus(t.uid, true); loadAdmin(); } })
       );
       $("adminAlertsBox").querySelectorAll("[data-alert-resolve]").forEach((btn) =>
         btn.addEventListener("click", async () => { await resolveReport(btn.dataset.alertResolve, "resolved"); loadAdmin(); })
@@ -1426,8 +1441,8 @@
       try { const snap = await getDoc(doc(db, "users", user.uid)); data = snap.exists() ? snap.data() : {}; } catch {}
       const admin = isAdminEmail(user.email);
       if (admin && notifiedUid !== user.uid) { notifiedUid = user.uid; try { await notifyAdminLogin(user.email); } catch {} }
-      activeUser = { uid: user.uid, email: user.email, username: data.username || user.email.split("@")[0], role: admin ? "admin" : "user" };
-      blockedPeers = new Set((data.blockedUsers || []).map((x) => String(x).toLowerCase()));
+      activeUser = { uid: user.uid, email: user.email, username: safeLower(data.username) || user.email.split("@")[0], role: admin ? "admin" : "user" };
+      blockedPeers = new Set((data.blockedUsers || []).map(safeLower).filter(Boolean));
       $("guestNav").style.display = "none"; $("userNav").classList.add("show");
       $("headerUserLabel").textContent = `Hi, ${admin ? "Admin" : activeUser.username}`;
       $("dashUsername").textContent = activeUser.username;
@@ -1444,7 +1459,8 @@
       selectedAttrs.forEach((a) => { if (!allAttrs.includes(a)) allAttrs.push(a); });
       renderAttrs();
       $("profLikes").value = data.likes || ""; $("profDislikes").value = data.dislikes || ""; $("profBio").value = data.bio || ""; $("profPhone").value = data.phone || "";
-      userMedia = Array.isArray(data.media) ? [...data.media] : []; userFavorites = Array.isArray(data.favorites) ? [...data.favorites] : [];
+      userMedia = Array.isArray(data.media) ? [...data.media] : [];
+      userFavorites = Array.isArray(data.favorites) ? data.favorites.map(safeLower).filter(Boolean) : [];
       renderMedia(); renderFavorites();
       const p = data.privacy || {};
       $("privShowProfile").checked = p.showProfile !== false; $("privShowAttrs").checked = p.showAttributes !== false; $("privShowBio").checked = p.showBio !== false; $("privShowMedia").checked = p.showMedia !== false; $("privShowPhone").checked = p.showPhone === true;
