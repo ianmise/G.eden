@@ -16,16 +16,12 @@
     .geden-user-badge { display: none; font-size: 0.85rem; font-weight: 600; }
     .geden-user-badge.show { display: flex; }
 
-    .geden-top-zone { background: var(--top-bg); padding-bottom: 18px; }
-    .geden-belt-viewport { width: 100%; overflow: hidden; padding: 20px 0 10px; }
-    .geden-belt-track { display: flex; gap: 14px; width: max-content; animation: beltRTL 55s linear infinite; }
-    .geden-belt-viewport:hover .geden-belt-track, .geden-belt-track.paused { animation-play-state: paused; }
-    @keyframes beltRTL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .geden-slide { flex: 0 0 240px; height: 300px; border-radius: 20px; overflow: hidden; background: rgba(40,6,20,0.65); border: 1px solid rgba(255,255,255,0.25); }
-    .geden-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .geden-about-card { background: linear-gradient(160deg, #ff2e63, #881337); padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-    .geden-about-card h2 { margin: 0; font-family: Georgia, serif; font-size: 1.45rem; }
-    .geden-about-card p { margin: 0; font-size: 0.9rem; line-height: 1.45; }
+    .geden-top-zone { background: var(--top-bg); padding: 16px 12px 18px; }
+    .belt-single-wrap { max-width: 460px; margin: 0 auto; height: 300px; border-radius: 20px; overflow: hidden; background: rgba(40,6,20,0.65); border: 1px solid rgba(255,255,255,0.25); position: relative; }
+    .belt-single-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.45s ease, transform 0.55s ease; }
+    .belt-fade-out { opacity: 0; transform: translateX(-24px) scale(0.96); }
+    .belt-slide-in { animation: beltPopIn 0.55s ease forwards; }
+    @keyframes beltPopIn { from { opacity: 0; transform: translateX(48px) scale(0.92); } to { opacity: 1; transform: translateX(0) scale(1); } }
     .geden-belt-controls { display: flex; justify-content: center; gap: 12px; padding: 10px 14px 0; flex-wrap: wrap; }
 
     .geden-bottom-zone { background: var(--bottom-bg); padding: 18px 14px 28px; flex: 1; }
@@ -45,6 +41,9 @@
     .geden-inline-panel { background: rgba(0,0,0,0.35); border-radius: 14px; padding: 14px; text-align: left; }
     .geden-inline-panel h3 { margin: 0 0 6px; color: #ffd1dc; }
     .geden-inline-panel p { margin: 0; line-height: 1.5; font-size: 0.92rem; }
+
+    .ad-banner-slot { max-width: 540px; margin: 14px auto 0; padding: 12px; border-radius: 16px; background: rgba(255,255,255,0.1); border: 1px dashed #ff9ebb; text-align: center; display: none; }
+    .ad-banner-slot.show { display: block; }
 
     .geden-dashboard-wrap { max-width: 920px; margin: 18px auto 0; display: none; }
     .geden-dashboard-wrap.open { display: block; }
@@ -87,18 +86,19 @@
     .geden-incoming-banner.open { display: flex; }
     .geden-chat-header { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .geden-chat-log { max-height: 360px; overflow-y: auto; overflow-x: visible; background: rgba(0,0,0,0.45); border-radius: 14px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 10px; }
-    .geden-bubble { width: 100%; max-width: 100%; min-width: 0; padding: 10px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4; word-break: break-word; }
+    .geden-bubble { max-width: 88%; min-width: 0; padding: 10px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4; word-break: break-word; }
     .geden-bubble.sent { align-self: flex-end; background: #1d4ed8; color: #fff; border-bottom-right-radius: 4px; }
     .geden-bubble.received { align-self: flex-start; background: #065f46; color: #ecfdf5; border-bottom-left-radius: 4px; }
     .geden-bubble-meta { font-size: 0.7rem; opacity: 0.9; display: block; margin-bottom: 4px; }
     .geden-bubble audio { width: 100%; max-width: 100%; min-width: 0; height: 40px; margin-top: 6px; display: block; }
 
-    .geden-cal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .geden-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 12px; }
-    .geden-cal-dow { text-align: center; font-size: 0.72rem; color: #ffd1dc; font-weight: 700; padding: 4px 0; }
-    .geden-cal-day { min-height: 54px; border-radius: 10px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 5px; text-align: left; color: #fff; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.78rem; }
+    .geden-cal-pink { background: #ffc0cb; color: #2b111b; border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+    .geden-cal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .geden-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .geden-cal-dow { text-align: center; font-size: 0.74rem; color: #15803d; font-weight: 800; padding: 4px 0; }
+    .geden-cal-day { min-height: 54px; border-radius: 10px; background: rgba(255,255,255,0.78); border: 1px solid rgba(21,128,61,0.35); padding: 5px; text-align: left; color: #1f0a12; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.78rem; }
     .geden-cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
-    .geden-cal-day.selected { border-color: #ff9ebb; background: rgba(255,46,99,0.32); }
+    .geden-cal-day.selected { border-color: #e11d48; outline: 2px solid #e11d48; background: #ffe4e6; }
     .geden-cal-dot { font-size: 0.65rem; background: #10b981; color: #052e16; font-weight: 700; border-radius: 6px; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .geden-call-overlay { position: fixed; inset: 0; z-index: 10005; background: rgba(12, 2, 8, 0.94); display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -147,21 +147,8 @@
     </header>
 
     <section class="geden-top-zone">
-      <div class="geden-belt-viewport">
-        <div class="geden-belt-track" id="beltTrack">
-          <div class="geden-slide geden-about-card"><h2>Where two <em>worlds</em> find the same sky.</h2><p>Meet for love, companionship, or friendship according to your preferences.</p></div>
-          <div class="geden-slide"><img src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-tim-samuel-5845304.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-silverkblack-39219352.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-ron-lach-9586538.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-rebornfilmes-34572489.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-rdne-5637806.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-megan-ruth-192440753-11494612.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-luis-delgado-1453683203-34639852.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-thorl5-2154653228-33602624.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-camera-treasure-928922-12163465.jpg" alt="" onerror="this.parentElement.remove()"></div>
-          <div class="geden-slide"><img src="images/pexels-angela-roma-7479899.jpg" alt="" onerror="this.parentElement.remove()"></div>
-        </div>
+      <div class="belt-single-wrap">
+        <img id="beltSingleImg" src="images/pexels-vinicius-quaresma-511530024-32439850.jpg" alt="g.eden featured photo" />
       </div>
       <div class="geden-belt-controls">
         <button type="button" class="geden-btn" id="pauseBeltBtn">Pause Belt</button>
@@ -190,7 +177,10 @@
           <h3 id="panelTitle">Vision</h3>
           <p id="panelText">To make genuine, lasting human connection effortless and accessible to everyone.</p>
         </div>
+        <div id="publicAnonNotice" class="geden-status-msg" style="margin-top:8px;"></div>
       </div>
+
+      <div class="ad-banner-slot" id="publicAdSlot"></div>
 
       <div class="geden-dashboard-wrap" id="dashboardWrap">
         <div class="geden-dash-shell">
@@ -246,33 +236,53 @@
             </div>
 
             <div class="dash-view" id="view-preview" style="display:none;"><div id="myProfilePreview" class="geden-faq-item"></div></div>
+
             <div class="dash-view" id="view-media" style="display:none;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <label class="geden-btn primary">Gallery<input type="file" id="mediaGalleryInput" accept="image/*,video/*" style="display:none;" /></label>
                 <label class="geden-btn">Camera<input type="file" id="mediaCameraInput" accept="image/*,video/*" capture="environment" style="display:none;" /></label>
               </div>
+              <div id="mediaDraftBar" style="display:none;margin-top:10px;" class="geden-faq-item">
+                <div id="mediaDraftPreview"></div>
+                <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                  <button type="button" class="geden-btn primary" id="mediaSaveBtn">Save</button>
+                  <button type="button" class="geden-btn" id="mediaRetakeBtn">Retake</button>
+                  <button type="button" class="geden-btn danger" id="mediaDeleteBtn">Delete</button>
+                </div>
+              </div>
               <p id="mediaStatus" style="font-size:0.8rem;color:#ff9ebb;"></p>
               <div class="geden-media-grid" id="mediaGrid"></div>
             </div>
+
             <div class="dash-view" id="view-favorites" style="display:none;"><div id="favoritesList"></div></div>
 
             <div class="dash-view" id="view-confessions" style="display:none;">
-              <textarea id="confessionInput" class="geden-textarea" rows="3" placeholder="Share a confession or thought..."></textarea>
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                <label style="display:flex;gap:6px;align-items:center;font-size:0.84rem;"><input type="checkbox" id="confessionAnonCheck" checked /> Remain anonymous (Anonymous #1, #2...)</label>
-                <button type="button" class="geden-btn primary" id="postConfessionBtn">Post Confession</button>
+              <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <button type="button" class="geden-btn primary" id="showAnonPostBtn">Post Anonymous</button>
+                <button type="button" class="geden-btn" id="showAnonFeedBtn">See Anonymous Posts</button>
+              </div>
+              <div id="anonPostBox">
+                <textarea id="confessionInput" class="geden-textarea" rows="3" placeholder="Share a confession or thought..."></textarea>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                  <label style="display:flex;gap:6px;align-items:center;font-size:0.84rem;"><input type="checkbox" id="confessionAnonCheck" checked /> Remain anonymous</label>
+                  <button type="button" class="geden-btn primary" id="postConfessionBtn">Post Confession</button>
+                </div>
               </div>
               <div class="geden-status-msg" id="confessionStatus"></div>
               <div id="confessionsFeed"></div>
             </div>
 
             <div class="dash-view" id="view-calendar" style="display:none;">
-              <div class="geden-cal-header">
-                <button type="button" class="geden-btn" id="calPrevBtn">&larr; Prev</button>
-                <strong id="calMonthLabel">January 2027</strong>
-                <button type="button" class="geden-btn" id="calNextBtn">Next &rarr;</button>
+              <div class="geden-cal-pink">
+                <div class="geden-cal-header">
+                  <div style="font-weight:800;font-size:1.05rem;">g.eden <span style="color:#e11d48;">&#10084;&#65039;</span> <span id="calMonthLabel">January 2027</span></div>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="geden-btn" style="color:#1f0a12;border-color:#15803d;" id="calPrevBtn">&larr; Prev</button>
+                    <button type="button" class="geden-btn" style="color:#1f0a12;border-color:#15803d;" id="calNextBtn">Next &rarr;</button>
+                  </div>
+                </div>
+                <div class="geden-cal-grid" id="calGrid"></div>
               </div>
-              <div class="geden-cal-grid" id="calGrid"></div>
               <div class="geden-faq-item">
                 <h5>Selected Date: <span id="calSelectedLabel">2027-01-01</span></h5>
                 <input id="calEventTitle" class="geden-input" placeholder="e.g. Meet Mr. Duncan" />
@@ -307,23 +317,30 @@
               </div>
               <div class="geden-status-msg" id="searchStatusMsg"></div>
               <div id="searchResults"></div>
-              <div style="display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap;">
-                <input id="reqUsernameInput" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Send request to username..." />
+
+              <div style="display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="geden-chip active" id="reqTabPendingBtn">Pending Requests</button>
+                <button type="button" class="geden-chip" id="reqTabSentBtn">Sent Requests</button>
+                <input id="reqUsernameInput" class="geden-input" style="margin-bottom:0;flex:1;min-width:140px;" placeholder="Start a new chat / send request..." />
                 <button type="button" class="geden-btn primary" id="sendReqBtn">Send Request</button>
                 <button type="button" class="geden-btn" id="refreshReqsBtn">Refresh</button>
               </div>
               <div class="geden-status-msg" id="reqStatusMsg"></div>
               <div id="requestsList"></div>
+
               <div id="chatArea" style="display:none;margin-top:12px;">
                 <div class="geden-chat-header">
-                  <div><span>Chat with <strong id="chatPartnerName">—</strong></span><div style="font-size:0.72rem;color:#ffd1dc;">Thread: <code id="chatThreadLabel">—</code></div></div>
+                  <div><span id="chatPartnerName">—</span><div style="font-size:0.72rem;color:#ffd1dc;">Thread: <code id="chatThreadLabel">—</code></div></div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;">
                     <button type="button" class="geden-btn" id="voiceCallBtn">Voice Call</button>
                     <button type="button" class="geden-btn primary" id="videoCallBtn">Video Call</button>
+                    <button type="button" class="geden-btn danger" id="blockPeerBtn">Block User</button>
                   </div>
                 </div>
+                <div id="callNoticeMsg" class="geden-status-msg"></div>
                 <div class="geden-chip-row" id="icebreakersRow"></div>
                 <div class="geden-status-msg" id="icebreakerStatusMsg"></div>
+                <div id="replyBar" style="display:none;font-size:0.8rem;color:#ffd1dc;margin-bottom:6px;"></div>
                 <div class="geden-chat-log" id="chatLog"></div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <input id="chatInput" class="geden-input" style="margin-bottom:0;flex:1;min-width:160px;" placeholder="Write a message..." />
@@ -357,6 +374,8 @@
                 <div class="admin-kpi"><small>Signups This Week</small><strong id="kpiWeekSignups">0</strong></div>
                 <div class="admin-kpi"><small>Men Signed Up</small><strong id="kpiMen">0</strong></div>
                 <div class="admin-kpi"><small>Women Signed Up</small><strong id="kpiWomen">0</strong></div>
+                <div class="admin-kpi"><small>12–1 (Sign/Log)</small><strong id="kpiW12_1">0/0</strong></div>
+                <div class="admin-kpi"><small>12–8 (Sign/Log)</small><strong id="kpiW12_8">0/0</strong></div>
                 <div class="admin-kpi"><small>Block / Report Alerts</small><strong id="kpiAlerts">0</strong></div>
                 <div class="admin-kpi"><small>Matchups Needed</small><strong id="kpiNeedMatch">0</strong></div>
                 <div class="admin-kpi"><small>Complete Matchups</small><strong id="kpiMatched">0</strong></div>
@@ -370,9 +389,6 @@
               </div>
               <div class="geden-faq-item">
                 <h5>Suggested Matches (Systematic Auto-Pairing)</h5>
-                <p style="font-size:0.78rem;color:#ffd1dc;margin:0 0 8px;">
-                  Scores members by shared intents, attributes, and gender fit. Only low-overlap pairs need your manual review.
-                </p>
                 <div id="autoMatchesBox">Loading suggestions...</div>
               </div>
               <div class="geden-faq-item">
@@ -380,7 +396,7 @@
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <input id="matchUserA" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Username A" />
                   <input id="matchUserB" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Username B" />
-                  <button type="button" class="geden-btn primary" id="createMatchBtn">Pair Match</button>
+                  <button type="button" class="geden-btn primary" id="createMatchBtn">Confirm Pair</button>
                 </div>
                 <div class="geden-status-msg" id="matchStatusMsg"></div>
               </div>
@@ -389,7 +405,7 @@
                 <div id="adminAlertsBox">Loading alerts...</div>
               </div>
               <div class="geden-faq-item">
-                <h5>Search &amp; Inspect All Profiles (Email, Phone, Username, Name)</h5>
+                <h5>Search &amp; Inspect All Profiles</h5>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <input id="adminSearchInput" class="geden-input" style="margin-bottom:0;flex:1;" placeholder="Search email, phone, username, name..." />
                   <button type="button" class="geden-btn" id="adminSearchBtn">Search</button>
@@ -407,6 +423,14 @@
                 <input id="cfgTiktok" class="geden-input" placeholder="TikTok URL" />
                 <button type="button" class="geden-btn primary" id="saveFooterCfgBtn">Save Footer Links</button>
                 <div class="geden-status-msg" id="footerCfgStatus"></div>
+              </div>
+              <div class="geden-faq-item">
+                <h5>Ads / Income Manager (Admin Only)</h5>
+                <label style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><input type="checkbox" id="cfgAdsEnabled" /> Enable Ads on Site</label>
+                <input id="cfgAdText" class="geden-input" placeholder="Ad headline / sponsor text" />
+                <input type="file" id="cfgAdImageInput" accept="image/*" class="geden-input" />
+                <button type="button" class="geden-btn primary" id="saveAdsCfgBtn">Save Ads</button>
+                <div class="geden-status-msg" id="adsCfgStatus"></div>
               </div>
             </div>
           </main>
@@ -486,50 +510,71 @@
     </div>
   </div>
 
-  <script type="module" src="./auth.js?v=15"></script>
   <script type="module">
     import {
       signupAccount, loginUser, logoutUser, watchAuth, updateUserProfile,
       isAdminEmail, notifyAdminLogin, sendProfileVerificationEmail, refreshCurrentUser,
-      buildThreadId, sendMessageRequestByUsername, respondToRequest, fetchMyRequests,
+      buildThreadId, sendMessageRequestByUsername, respondToRequest, fetchMyRequests, fetchMyMatches,
       sendThreadMessage, subscribeToThread, submitReportWithLatestMessages,
-      fetchPublicProfiles, fetchAdminModerationData, setUserBlockedStatus, resolveReport, adminCreateMatch,
+      fetchPublicProfiles, fetchAdminModerationData, setUserBlockedStatus, setUserSuspension,
+      setUserAdminNote, resolveReport, adminCreateMatch,
       postConfession, subscribeConfessions, deleteConfession,
-      fetchCalendarEvents, saveCalendarEvent, deleteCalendarEvent, saveUserFavorites,
+      fetchCalendarEvents, saveCalendarEvent, deleteCalendarEvent,
+      saveUserFavorites, saveUserBlockedPeers,
       createCallRoom, subscribeCallRoom, addCallCandidate, subscribeCallCandidates, endCallRoom, db,
-    } from "./auth.js?v=15";
-    import { doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    } from "./auth.js?v=30";
+    import { doc, getDoc, setDoc, collection, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const RTC_ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }];
     const $ = (id) => document.getElementById(id);
-    const viewFaq = $("view-faq"), panelTitle = $("panelTitle"), panelText = $("panelText"), dashTitle = $("dashTitle"), dashUsername = $("dashUsername");
-    const dashQotd = $("dashQotd"), dashQotw = $("dashQotw"), publicQuoteOfDay = $("publicQuoteOfDay"), publicQuoteOfWeek = $("publicQuoteOfWeek"), themeSlotLabel = $("themeSlotLabel");
-    const beltTrack = $("beltTrack"), pauseBeltBtn = $("pauseBeltBtn"), beginStoryBtn = $("beginStoryBtn"), sidebar = $("dashSidebar"), hamburgerBtn = $("hamburgerBtn");
-    const guestNav = $("guestNav"), userNav = $("userNav"), headerUserLabel = $("headerUserLabel"), dashboardWrap = $("dashboardWrap"), logoutBtn = $("logoutBtn");
-    const authModal = $("authModal"), authForm = $("authForm"), authTitle = $("authTitle"), authEmail = $("authEmail"), authUsername = $("authUsername");
-    const authPassword = $("authPassword"), authConfirm = $("authConfirm"), authAgeCheck = $("authAgeCheck"), authSignupFields = $("authSignupFields");
-    const authConfirmWrap = $("authConfirmWrap"), authSubmitBtn = $("authSubmitBtn"), authSwitchText = $("authSwitchText"), authSwitchBtn = $("authSwitchBtn");
-    const authMsg = $("authMsg"), openLoginBtn = $("openLoginBtn"), openSignupBtn = $("openSignupBtn"), closeAuthBtn = $("closeAuthBtn"), togglePassBtn = $("togglePassBtn");
-    const disclaimersModal = $("gedenDisclaimersModal"), closeDisclaimersBtn = $("closeDisclaimersBtn");
-    const profDisplayName = $("profDisplayName"), profGender = $("profGender"), customAttrInput = $("customAttrInput"), addAttrBtn = $("addAttrBtn"), attrGrid = $("attrGrid");
-    const profLikes = $("profLikes"), profDislikes = $("profDislikes"), profBio = $("profBio");
-    const privShowProfile = $("privShowProfile"), privShowAttrs = $("privShowAttrs"), privShowBio = $("privShowBio"), privShowMedia = $("privShowMedia"), privShowPhone = $("privShowPhone");
-    const profPhone = $("profPhone"), sendEmailVerifyBtn = $("sendEmailVerifyBtn"), checkEmailVerifyBtn = $("checkEmailVerifyBtn"), emailVerifyStatus = $("emailVerifyStatus");
-    const saveProfileBtn = $("saveProfileBtn"), saveProfileMsg = $("saveProfileMsg"), myProfilePreview = $("myProfilePreview"), mediaStatus = $("mediaStatus"), mediaGrid = $("mediaGrid"), favoritesList = $("favoritesList");
-    const confessionInput = $("confessionInput"), confessionAnonCheck = $("confessionAnonCheck"), postConfessionBtn = $("postConfessionBtn"), confessionStatus = $("confessionStatus"), confessionsFeed = $("confessionsFeed");
-    const calPrevBtn = $("calPrevBtn"), calNextBtn = $("calNextBtn"), calMonthLabel = $("calMonthLabel"), calSelectedLabel = $("calSelectedLabel"), calGrid = $("calGrid");
-    const calEventTitle = $("calEventTitle"), calEventNotes = $("calEventNotes"), saveCalEventBtn = $("saveCalEventBtn"), clearCalFormBtn = $("clearCalFormBtn"), calStatusMsg = $("calStatusMsg"), calDayEvents = $("calDayEvents");
-    const incomingCallBanner = $("incomingCallBanner"), incomingCallText = $("incomingCallText"), acceptCallBtn = $("acceptCallBtn"), declineCallBtn = $("declineCallBtn");
-    const searchInput = $("searchInput"), genderFilter = $("genderFilter"), searchBtn = $("searchBtn"), searchStatusMsg = $("searchStatusMsg"), searchResults = $("searchResults");
-    const reqUsernameInput = $("reqUsernameInput"), sendReqBtn = $("sendReqBtn"), refreshReqsBtn = $("refreshReqsBtn"), reqStatusMsg = $("reqStatusMsg"), requestsList = $("requestsList");
-    const chatArea = $("chatArea"), chatPartnerName = $("chatPartnerName"), chatThreadLabel = $("chatThreadLabel"), icebreakersRow = $("icebreakersRow"), icebreakerStatusMsg = $("icebreakerStatusMsg");
-    const chatLog = $("chatLog"), chatInput = $("chatInput"), sendChatBtn = $("sendChatBtn"), recordVoiceBtn = $("recordVoiceBtn"), voicePreviewBar = $("voicePreviewBar");
-    const voicePreviewAudio = $("voicePreviewAudio"), sendVoiceNoteBtn = $("sendVoiceNoteBtn"), cancelVoiceNoteBtn = $("cancelVoiceNoteBtn"), voiceCallBtn = $("voiceCallBtn"), videoCallBtn = $("videoCallBtn"), reportBtn = $("reportBtn"), reportMsg = $("reportMsg");
-    const callOverlay = $("callOverlay"), callTitle = $("callTitle"), callStatus = $("callStatus"), localVideo = $("localVideo"), remoteVideo = $("remoteVideo"), toggleMuteBtn = $("toggleMuteBtn"), toggleCamBtn = $("toggleCamBtn"), hangupBtn = $("hangupBtn");
-    const refreshAdminBtn = $("refreshAdminBtn"), kpiTotalSignups = $("kpiTotalSignups"), kpiTodaySignups = $("kpiTodaySignups"), kpiWeekSignups = $("kpiWeekSignups");
-    const kpiMen = $("kpiMen"), kpiWomen = $("kpiWomen"), kpiAlerts = $("kpiAlerts"), kpiNeedMatch = $("kpiNeedMatch"), kpiMatched = $("kpiMatched");
-    const trafficSvg = $("trafficSvg"), autoMatchesBox = $("autoMatchesBox"), matchUserA = $("matchUserA"), matchUserB = $("matchUserB"), createMatchBtn = $("createMatchBtn"), matchStatusMsg = $("matchStatusMsg");
-    const adminAlertsBox = $("adminAlertsBox"), adminSearchInput = $("adminSearchInput"), adminSearchBtn = $("adminSearchBtn"), adminUsersList = $("adminUsersList"), adminInspector = $("adminInspector");
+
+    const BELT_IMAGES = [
+      "images/pexels-vinicius-quaresma-511530024-32439850.jpg",
+      "images/pexels-tim-samuel-5845304.jpg",
+      "images/pexels-silverkblack-39219352.jpg",
+      "images/pexels-ron-lach-9586538.jpg",
+      "images/pexels-rebornfilmes-34572489.jpg",
+      "images/pexels-rdne-5637806.jpg",
+      "images/pexels-megan-ruth-192440753-11494612.jpg",
+      "images/pexels-luis-delgado-1453683203-34639852.jpg",
+      "images/pexels-thorl5-2154653228-33602624.jpg",
+      "images/pexels-camera-treasure-928922-12163465.jpg",
+      "images/pexels-angela-roma-7479899.jpg",
+    ];
+    let beltIdx = 0, beltPaused = false;
+    setInterval(() => {
+      if (beltPaused) return;
+      const img = $("beltSingleImg");
+      img.classList.add("belt-fade-out");
+      setTimeout(() => {
+        beltIdx = (beltIdx + 1) % BELT_IMAGES.length;
+        img.src = BELT_IMAGES[beltIdx];
+        img.classList.remove("belt-fade-out");
+        img.classList.remove("belt-slide-in");
+        void img.offsetWidth;
+        img.classList.add("belt-slide-in");
+      }, 450);
+    }, 3000);
+    $("pauseBeltBtn").addEventListener("click", () => {
+      beltPaused = !beltPaused;
+      $("pauseBeltBtn").textContent = beltPaused ? "Resume Belt" : "Pause Belt";
+    });
+
+    async function compressImageFile(file) {
+      if (!file?.type?.startsWith("image/")) return file;
+      try {
+        const bmp = await createImageBitmap(file);
+        const scale = Math.min(1, 1080 / bmp.width);
+        const c = document.createElement("canvas");
+        c.width = Math.round(bmp.width * scale);
+        c.height = Math.round(bmp.height * scale);
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        const blob = await new Promise((res) => c.toBlob((b) => res(b || file), "image/webp", 0.72));
+        return new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: blob.type });
+      } catch {
+        return file;
+      }
+    }
 
     const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
     const SUGGESTED_ATTRS = ["Kind", "Hardworking", "Honest", "Loyal", "Romantic", "Ambitious", "Good listener"];
@@ -541,13 +586,25 @@
       ["How do I report someone?", "Tap Report Account in chat to forward the latest 5 messages with IDs."],
     ];
     const slot = Math.floor(new Date().getHours() / 2);
-    themeSlotLabel.textContent = `Quote of the Day · 2h Theme #${(slot % 12) + 1}`;
+    $("themeSlotLabel").textContent = `Quote of the Day · 2h Theme #${(slot % 12) + 1}`;
 
     (async function loadQuotes() {
-      let daily = ["Real love feels like coming home after a long journey."], weekly = ["This week, let consistency speak louder than promises."];
-      try { const r = await fetch("./quotes.json"); if (r.ok) { const j = await r.json(); if (j.daily?.length) daily = j.daily; if (j.weekly?.length) weekly = j.weekly; } } catch {}
-      const d = daily[Math.floor(Date.now() / 86400000) % daily.length], w = weekly[Math.floor(Date.now() / 604800000) % weekly.length];
-      publicQuoteOfDay.textContent = d; publicQuoteOfWeek.textContent = w; dashQotd.textContent = d; dashQotw.textContent = w;
+      let daily = ["Real love feels like coming home after a long journey."];
+      let weekly = ["This week, let consistency speak louder than promises."];
+      try {
+        const r = await fetch("./quotes.json");
+        if (r.ok) {
+          const j = await r.json();
+          if (j.daily?.length) daily = j.daily;
+          if (j.weekly?.length) weekly = j.weekly;
+        }
+      } catch {}
+      const d = daily[Math.floor(Date.now() / 86400000) % daily.length];
+      const w = weekly[Math.floor(Date.now() / 604800000) % weekly.length];
+      $("publicQuoteOfDay").textContent = d;
+      $("publicQuoteOfWeek").textContent = w;
+      $("dashQotd").textContent = d;
+      $("dashQotw").textContent = w;
     })();
 
     function applyFooterConfig(cfg = {}) {
@@ -560,21 +617,36 @@
       $("footerXLink").href = cfg.x || "https://x.com/";
       $("footerTiktokLink").href = cfg.tiktok || "https://www.tiktok.com/";
     }
-    async function loadFooterConfig() {
+
+    let draftAdUrl = "";
+    async function loadSiteConfig() {
       try {
-        const snap = await getDoc(doc(db, "siteConfig", "footer"));
-        const cfg = snap.exists() ? snap.data() : {};
+        const fSnap = await getDoc(doc(db, "siteConfig", "footer"));
+        const cfg = fSnap.exists() ? fSnap.data() : {};
         applyFooterConfig(cfg);
         $("cfgEmail").value = cfg.email || ""; $("cfgWhatsapp").value = cfg.whatsapp || "";
         $("cfgFacebook").value = cfg.facebook || ""; $("cfgSnapchat").value = cfg.snapchat || "";
         $("cfgX").value = cfg.x || ""; $("cfgTiktok").value = cfg.tiktok || "";
       } catch {}
+      try {
+        const aSnap = await getDoc(doc(db, "siteConfig", "ads"));
+        const ads = aSnap.exists() ? aSnap.data() : {};
+        $("cfgAdsEnabled").checked = !!ads.enabled;
+        $("cfgAdText").value = ads.text || "";
+        draftAdUrl = ads.imageUrl || "";
+        if (ads.enabled && (ads.text || ads.imageUrl)) {
+          $("publicAdSlot").classList.add("show");
+          $("publicAdSlot").innerHTML = `${ads.text ? `<div style="margin-bottom:6px;font-weight:600;">${ads.text}</div>` : ""}${ads.imageUrl ? `<img src="${ads.imageUrl}" alt="Sponsored ad" style="max-width:100%;max-height:130px;border-radius:10px;" />` : ""}`;
+        } else {
+          $("publicAdSlot").classList.remove("show");
+        }
+      } catch {}
     }
-    loadFooterConfig();
+    loadSiteConfig();
 
-    pauseBeltBtn.addEventListener("click", () => { pauseBeltBtn.textContent = beltTrack.classList.toggle("paused") ? "Resume Belt" : "Pause Belt"; });
+    const disclaimersModal = $("gedenDisclaimersModal");
     const closeDisclaimers = () => { disclaimersModal.classList.remove("open"); document.body.style.overflow = ""; };
-    closeDisclaimersBtn.addEventListener("click", closeDisclaimers);
+    $("closeDisclaimersBtn").addEventListener("click", closeDisclaimers);
     disclaimersModal.addEventListener("click", (e) => { if (e.target === disclaimersModal) closeDisclaimers(); });
 
     const tabCopy = {
@@ -582,21 +654,33 @@
       mission: ["Mission", "To create a safe, transparent platform for honest companionship, love, or friendship."],
       motto: ["Motto", "A platform where someone finds love, affection, friendship, or a person to date."],
     };
-    document.querySelectorAll(".geden-heart-btn").forEach((btn) => btn.addEventListener("click", () => {
-      if (btn.dataset.tab === "disclaimers") { disclaimersModal.classList.add("open"); document.body.style.overflow = "hidden"; return; }
-      document.querySelectorAll(".geden-heart-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      [panelTitle.textContent, panelText.textContent] = tabCopy[btn.dataset.tab];
-    }));
-    viewFaq.innerHTML = FAQS.map(([q, a]) => `<div class="geden-faq-item"><h5>${q}</h5><p>${a}</p></div>`).join("");
-    hamburgerBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+    document.querySelectorAll(".geden-heart-btn").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tab === "disclaimers") {
+          disclaimersModal.classList.add("open");
+          document.body.style.overflow = "hidden";
+          return;
+        }
+        document.querySelectorAll(".geden-heart-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        [$("panelTitle").textContent, $("panelText").textContent] = tabCopy[btn.dataset.tab];
+      })
+    );
+    $("view-faq").innerHTML = FAQS.map(([q, a]) => `<div class="geden-faq-item"><h5>${q}</h5><p>${a}</p></div>`).join("");
+    $("hamburgerBtn").addEventListener("click", () => $("dashSidebar").classList.toggle("open"));
+
+    let activeUser = null, notifiedUid = null, allAttrs = [...SUGGESTED_ATTRS], selectedAttrs = [], selectedIntents = ["love"];
+    let searchIntentFilter = "all", userMedia = [], userFavorites = [], blockedPeers = new Set();
+    let activeThreadId = null, activeChatPartner = "", currentThreadMessages = [], unsubscribeThread = null, unsubscribeConfessions = null;
+    let localThreads = {}, reqTab = "pending", allReqs = [], matchedPeers = [], replyTarget = null, forwardedText = "";
+    let adminCache = { users: [], reports: [], requests: [], trafficLogs: [], matches: [] };
 
     function openDashView(viewName) {
       document.querySelectorAll(".geden-dash-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === viewName));
       document.querySelectorAll(".dash-view").forEach((el) => (el.style.display = "none"));
       $("view-" + viewName).style.display = "block";
-      dashTitle.textContent = viewName === "admin" ? "Admin Dashboard" : viewName.replace(/^\w/, (c) => c.toUpperCase());
-      sidebar.classList.remove("open");
+      $("dashTitle").textContent = viewName === "admin" ? "Admin Dashboard" : viewName.replace(/^\w/, (c) => c.toUpperCase());
+      $("dashSidebar").classList.remove("open");
       if (viewName === "preview") renderMyPreview();
       if (viewName === "favorites") renderFavorites();
       if (viewName === "confessions") startConfessionsSub();
@@ -609,24 +693,21 @@
     let authMode = "login";
     function setAuthMode(mode, keepMsg = false) {
       authMode = mode;
-      if (!keepMsg) { authMsg.textContent = ""; authMsg.className = "geden-auth-msg"; }
+      if (!keepMsg) { $("authMsg").textContent = ""; $("authMsg").className = "geden-auth-msg"; }
       const s = mode === "signup";
-      authTitle.textContent = s ? "Create your g.eden account" : "Log in to g.eden";
-      authSignupFields.style.display = s ? "block" : "none"; authConfirmWrap.style.display = s ? "block" : "none";
-      authSubmitBtn.textContent = s ? "Sign up" : "Log in";
-      authSwitchText.textContent = s ? "Already have an account?" : "New to g.eden?";
-      authSwitchBtn.textContent = s ? "Log in" : "Sign up";
+      $("authTitle").textContent = s ? "Create your g.eden account" : "Log in to g.eden";
+      $("authSignupFields").style.display = s ? "block" : "none";
+      $("authConfirmWrap").style.display = s ? "block" : "none";
+      $("authSubmitBtn").textContent = s ? "Sign up" : "Log in";
+      $("authSwitchText").textContent = s ? "Already have an account?" : "New to g.eden?";
+      $("authSwitchBtn").textContent = s ? "Log in" : "Sign up";
     }
-    openLoginBtn.addEventListener("click", () => { setAuthMode("login"); authModal.classList.add("open"); });
-    openSignupBtn.addEventListener("click", () => { setAuthMode("signup"); authModal.classList.add("open"); });
-    beginStoryBtn.addEventListener("click", () => { setAuthMode("signup"); authModal.classList.add("open"); });
-    closeAuthBtn.addEventListener("click", () => authModal.classList.remove("open"));
-    authSwitchBtn.addEventListener("click", () => setAuthMode(authMode === "login" ? "signup" : "login"));
-    togglePassBtn.addEventListener("click", () => { authPassword.type = authPassword.type === "password" ? "text" : "password"; });
-
-    let activeUser = null, notifiedUid = null, allAttrs = [...SUGGESTED_ATTRS], selectedAttrs = [], selectedIntents = ["love"], searchIntentFilter = "all";
-    let userMedia = [], userFavorites = [], activeThreadId = null, activeChatPartner = "", currentThreadMessages = [], unsubscribeThread = null, unsubscribeConfessions = null, localThreads = {};
-    let adminCache = { users: [], reports: [], requests: [], trafficLogs: [] };
+    $("openLoginBtn").addEventListener("click", () => { setAuthMode("login"); $("authModal").classList.add("open"); });
+    $("openSignupBtn").addEventListener("click", () => { setAuthMode("signup"); $("authModal").classList.add("open"); });
+    $("beginStoryBtn").addEventListener("click", () => { setAuthMode("signup"); $("authModal").classList.add("open"); });
+    $("closeAuthBtn").addEventListener("click", () => $("authModal").classList.remove("open"));
+    $("authSwitchBtn").addEventListener("click", () => setAuthMode(authMode === "login" ? "signup" : "login"));
+    $("togglePassBtn").addEventListener("click", () => { $("authPassword").type = $("authPassword").type === "password" ? "text" : "password"; });
 
     async function recordTraffic(type, email, username) {
       try {
@@ -637,86 +718,158 @@
     }
 
     function renderAttrs() {
-      attrGrid.innerHTML = "";
+      $("attrGrid").innerHTML = "";
       allAttrs.forEach((a) => {
-        const b = document.createElement("button"); b.type = "button"; b.className = "geden-chip" + (selectedAttrs.includes(a) ? " active" : ""); b.textContent = a;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "geden-chip" + (selectedAttrs.includes(a) ? " active" : "");
+        b.textContent = a;
         b.onclick = () => { selectedAttrs = selectedAttrs.includes(a) ? selectedAttrs.filter((x) => x !== a) : [...selectedAttrs, a]; renderAttrs(); };
-        attrGrid.appendChild(b);
+        $("attrGrid").appendChild(b);
       });
     }
     renderAttrs();
-    addAttrBtn.addEventListener("click", () => { const v = customAttrInput.value.trim(); if (!v) return; if (!allAttrs.includes(v)) allAttrs.push(v); if (!selectedAttrs.includes(v)) selectedAttrs.push(v); customAttrInput.value = ""; renderAttrs(); });
-    document.querySelectorAll("#intentChips .geden-chip").forEach((c) => c.addEventListener("click", () => {
-      const k = c.dataset.intent; selectedIntents = selectedIntents.includes(k) ? selectedIntents.filter((x) => x !== k) : [...selectedIntents, k]; c.classList.toggle("active", selectedIntents.includes(k));
-    }));
+    $("addAttrBtn").addEventListener("click", () => {
+      const v = $("customAttrInput").value.trim();
+      if (!v) return;
+      if (!allAttrs.includes(v)) allAttrs.push(v);
+      if (!selectedAttrs.includes(v)) selectedAttrs.push(v);
+      $("customAttrInput").value = "";
+      renderAttrs();
+    });
+    document.querySelectorAll("#intentChips .geden-chip").forEach((c) =>
+      c.addEventListener("click", () => {
+        const k = c.dataset.intent;
+        selectedIntents = selectedIntents.includes(k) ? selectedIntents.filter((x) => x !== k) : [...selectedIntents, k];
+        c.classList.toggle("active", selectedIntents.includes(k));
+      })
+    );
+
+    let draftMedia = null;
+    function stageMediaFile(file) {
+      if (!file) return;
+      const isVideo = file.type.startsWith("video/");
+      if (isVideo && file.size > MAX_VIDEO_BYTES) { $("mediaStatus").textContent = "Video exceeds 10 MB limit."; return; }
+      const r = new FileReader();
+      r.onload = () => {
+        draftMedia = { type: isVideo ? "video" : "image", url: r.result };
+        $("mediaDraftPreview").innerHTML = isVideo
+          ? `<video src="${r.result}" controls playsinline style="max-width:100%;max-height:180px;"></video>`
+          : `<img src="${r.result}" alt="Preview" style="max-width:100%;max-height:180px;border-radius:8px;" />`;
+        $("mediaDraftBar").style.display = "block";
+      };
+      r.readAsDataURL(file);
+    }
+    $("mediaGalleryInput").addEventListener("change", async (e) => { const f = e.target.files?.[0]; if (f) stageMediaFile(await compressImageFile(f)); });
+    $("mediaCameraInput").addEventListener("change", async (e) => { const f = e.target.files?.[0]; if (f) stageMediaFile(await compressImageFile(f)); });
+    $("mediaSaveBtn").addEventListener("click", async () => {
+      if (!draftMedia || !activeUser?.uid) return;
+      userMedia.push(draftMedia);
+      draftMedia = null;
+      $("mediaDraftBar").style.display = "none";
+      await updateUserProfile(activeUser.uid, { media: userMedia, dpDataUrl: userMedia.find((m) => m.type === "image")?.url || "" });
+      $("mediaStatus").textContent = "Saved!";
+      renderMedia();
+    });
+    $("mediaRetakeBtn").addEventListener("click", () => { draftMedia = null; $("mediaDraftBar").style.display = "none"; $("mediaCameraInput").click(); });
+    $("mediaDeleteBtn").addEventListener("click", () => { draftMedia = null; $("mediaDraftBar").style.display = "none"; $("mediaStatus").textContent = "Deleted draft."; });
 
     function renderMedia() {
-      mediaGrid.innerHTML = "";
+      $("mediaGrid").innerHTML = "";
       userMedia.forEach((item, idx) => {
-        const card = document.createElement("div"); card.className = "geden-media-card";
+        const card = document.createElement("div");
+        card.className = "geden-media-card";
         card.innerHTML = item.type === "video" ? `<video src="${item.url}" controls playsinline></video>` : `<img src="${item.url}" alt="" />`;
-        const del = document.createElement("button"); del.type = "button"; del.className = "geden-btn danger"; del.style.cssText = "width:100%;border-radius:0;padding:4px;"; del.textContent = "Remove";
-        del.onclick = () => { userMedia.splice(idx, 1); renderMedia(); };
-        card.appendChild(del); mediaGrid.appendChild(card);
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "geden-btn danger";
+        del.style.cssText = "width:100%;border-radius:0;padding:4px;";
+        del.textContent = "Remove";
+        del.onclick = async () => { userMedia.splice(idx, 1); if (activeUser?.uid) await updateUserProfile(activeUser.uid, { media: userMedia }); renderMedia(); };
+        card.appendChild(del);
+        $("mediaGrid").appendChild(card);
       });
     }
-    function bindMediaInput(id) {
-      $(id).addEventListener("change", (e) => {
-        const f = e.target.files?.[0]; if (!f) return;
-        const isVideo = f.type.startsWith("video/");
-        if (isVideo && f.size > MAX_VIDEO_BYTES) { mediaStatus.textContent = "Video exceeds 10 MB limit."; return; }
-        const r = new FileReader();
-        r.onload = () => { userMedia.push({ type: isVideo ? "video" : "image", url: r.result }); mediaStatus.textContent = "Added (tap Save Profile)."; renderMedia(); };
-        r.readAsDataURL(f);
-      });
-    }
-    bindMediaInput("mediaGalleryInput"); bindMediaInput("mediaCameraInput");
 
     function renderMyPreview() {
-      myProfilePreview.innerHTML = `<h5>${profDisplayName.value || activeUser?.username || "Member"}</h5><p>Intents: ${selectedIntents.join(", ") || "None"}</p><p>Attributes: ${privShowAttrs.checked ? (selectedAttrs.join(", ") || "None") : "Hidden"}</p><p>Phone: ${privShowPhone.checked ? (profPhone.value || "—") : "Hidden"}</p>`;
+      $("myProfilePreview").innerHTML = `<h5>${$("profDisplayName").value || activeUser?.username || "Member"}</h5><p>Intents: ${selectedIntents.join(", ") || "None"}</p><p>Attributes: ${$("privShowAttrs").checked ? (selectedAttrs.join(", ") || "None") : "Hidden"}</p><p>Phone: ${$("privShowPhone").checked ? ($("profPhone").value || "—") : "Hidden"}</p>`;
     }
 
-    saveProfileBtn.addEventListener("click", async () => {
+    $("saveProfileBtn").addEventListener("click", async () => {
       if (!activeUser?.uid) return;
       await updateUserProfile(activeUser.uid, {
-        displayName: profDisplayName.value.trim(), gender: profGender.value, lookingFor: selectedIntents, attributes: selectedAttrs,
-        likes: profLikes.value.trim(), dislikes: profDislikes.value.trim(), bio: profBio.value.trim(), phone: profPhone.value.trim(),
-        media: userMedia, dpDataUrl: userMedia.find((m) => m.type === "image")?.url || "", favorites: userFavorites,
-        privacy: { showProfile: privShowProfile.checked, showAttributes: privShowAttrs.checked, showBio: privShowBio.checked, showMedia: privShowMedia.checked, showPhone: privShowPhone.checked },
+        displayName: $("profDisplayName").value.trim(),
+        gender: $("profGender").value,
+        lookingFor: selectedIntents,
+        attributes: selectedAttrs,
+        likes: $("profLikes").value.trim(),
+        dislikes: $("profDislikes").value.trim(),
+        bio: $("profBio").value.trim(),
+        phone: $("profPhone").value.trim(),
+        media: userMedia,
+        dpDataUrl: userMedia.find((m) => m.type === "image")?.url || "",
+        favorites: userFavorites,
+        privacy: {
+          showProfile: $("privShowProfile").checked,
+          showAttributes: $("privShowAttrs").checked,
+          showBio: $("privShowBio").checked,
+          showMedia: $("privShowMedia").checked,
+          showPhone: $("privShowPhone").checked,
+        },
       });
-      saveProfileMsg.textContent = "Saved!"; setTimeout(() => (saveProfileMsg.textContent = ""), 2000);
+      $("saveProfileMsg").textContent = "Saved!";
+      setTimeout(() => ($("saveProfileMsg").textContent = ""), 2000);
     });
 
     async function toggleFavorite(u) {
-      const c = (u || "").toLowerCase(); if (!c) return;
+      const c = (u || "").toLowerCase();
+      if (!c) return;
       userFavorites = userFavorites.includes(c) ? userFavorites.filter((x) => x !== c) : [...userFavorites, c];
       if (activeUser?.uid) try { await saveUserFavorites(activeUser.uid, userFavorites); } catch {}
-      runSearch(); renderFavorites();
+      runSearch();
+      renderFavorites();
     }
     function renderFavorites() {
-      if (!userFavorites.length) { favoritesList.innerHTML = "<p style='font-size:0.84rem;color:#ffd1dc;'>No favorites saved yet.</p>"; return; }
-      favoritesList.innerHTML = "";
+      if (!userFavorites.length) { $("favoritesList").innerHTML = "<p style='font-size:0.84rem;color:#ffd1dc;'>No favorites saved yet.</p>"; return; }
+      $("favoritesList").innerHTML = "";
       userFavorites.forEach((u) => {
-        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<strong>@${u}</strong>`;
+        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<strong>${u}</strong>`;
         const b1 = document.createElement("button"); b1.type = "button"; b1.className = "geden-btn primary"; b1.textContent = "Chat"; b1.onclick = () => { openDashView("messages"); openChatWith(u); };
         const b2 = document.createElement("button"); b2.type = "button"; b2.className = "geden-btn danger"; b2.textContent = "Remove"; b2.onclick = () => toggleFavorite(u);
-        row.append(b1, b2); favoritesList.appendChild(row);
+        row.append(b1, b2); $("favoritesList").appendChild(row);
       });
     }
 
+    $("showAnonPostBtn").addEventListener("click", () => ($("anonPostBox").style.display = "block"));
+    $("showAnonFeedBtn").addEventListener("click", () => ($("anonPostBox").style.display = "none"));
     let localConfessions = [];
     function renderConfessions(list) {
       const isAdmin = activeUser?.role === "admin";
-      confessionsFeed.innerHTML = list.length ? "" : "<p style='font-size:0.84rem;color:#ffd1dc;'>No confessions yet.</p>";
-      list.forEach((c, i) => {
-        const label = c.isAnonymous ? (c.anonLabel || `Anonymous #${list.length - i}`) : `@${c.authorUsername || "member"}`;
-        const card = document.createElement("div"); card.className = "geden-faq-item"; card.innerHTML = `<h5>${label}</h5><p>${c.text}</p>`;
+      $("publicAnonNotice").textContent = list.length ? `Anonymous Wall: ${list.length} confession(s) posted.` : "No anonymous post. Share your confession.";
+      $("confessionsFeed").innerHTML = list.length ? "" : "<p style='font-size:0.84rem;color:#ffd1dc;'>No anonymous post. Share your confession.</p>";
+      list.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = "geden-faq-item";
+        card.innerHTML = `<h5>${c.isAnonymous ? (c.anonLabel || "Anonymous") : (c.authorUsername || "member")}</h5><p>${c.text}</p>`;
+        if (isAdmin) {
+          const rev = document.createElement("button");
+          rev.type = "button";
+          rev.className = "geden-btn";
+          rev.style.marginTop = "6px";
+          rev.textContent = "See the individual";
+          rev.onclick = () => alert(`Admin-only reveal (poster is not notified): ${c.authorUsername || c.authorUid}`);
+          card.appendChild(rev);
+        }
         if (isAdmin || (activeUser?.uid && c.authorUid === activeUser.uid)) {
-          const del = document.createElement("button"); del.type = "button"; del.className = "geden-btn danger"; del.style.marginTop = "6px"; del.textContent = "Delete";
-          del.onclick = async () => { try { await deleteConfession(c.id); } catch {} localConfessions = localConfessions.filter((x) => x.id !== c.id); renderConfessions(localConfessions); };
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "geden-btn danger";
+          del.style.cssText = "margin-top:6px;margin-left:6px;";
+          del.textContent = "Delete";
+          del.onclick = async () => { try { await deleteConfession(c.id); } catch {} };
           card.appendChild(del);
         }
-        confessionsFeed.appendChild(card);
+        $("confessionsFeed").appendChild(card);
       });
     }
     function startConfessionsSub() {
@@ -724,94 +877,94 @@
       try { unsubscribeConfessions = subscribeConfessions((items) => { localConfessions = items; renderConfessions(items); }); }
       catch { renderConfessions(localConfessions); }
     }
-    postConfessionBtn.addEventListener("click", async () => {
-      const text = confessionInput.value.trim(); if (!text) { confessionStatus.textContent = "Type a confession first."; return; }
-      const isAnonymous = confessionAnonCheck.checked; const anonLabel = `Anonymous #${localConfessions.length + 1}`;
-      localConfessions = [{ id: "conf_" + Date.now(), authorUid: activeUser?.uid || "guest", authorUsername: activeUser?.username || "member", isAnonymous, anonLabel, text }, ...localConfessions];
-      renderConfessions(localConfessions); confessionInput.value = "";
-      confessionStatus.textContent = isAnonymous ? `Posted as ${anonLabel}.` : `Posted as @${activeUser?.username}.`;
-      if (activeUser?.uid) try { await postConfession({ uid: activeUser.uid, username: activeUser.username, text, isAnonymous, anonLabel }); } catch {}
+    $("postConfessionBtn").addEventListener("click", async () => {
+      const text = $("confessionInput").value.trim();
+      if (!text) { $("confessionStatus").textContent = "Type a confession first."; return; }
+      const isAnonymous = $("confessionAnonCheck").checked;
+      if (activeUser?.uid) await postConfession({ uid: activeUser.uid, username: activeUser.username, text, isAnonymous, anonLabel: "Anonymous" });
+      $("confessionInput").value = "";
+      $("confessionStatus").textContent = isAnonymous ? "Posted anonymously." : `Posted as ${activeUser?.username}.`;
     });
 
     let calYear = 2027, calMonth = 0, calSelectedKey = "2027-01-01", calEditingId = null, calEvents = [];
     const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     function renderCalendar() {
-      calMonthLabel.textContent = `${MONTHS[calMonth]} ${calYear}`; calSelectedLabel.textContent = calSelectedKey;
-      calGrid.innerHTML = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d) => `<div class="geden-cal-dow">${d}</div>`).join("");
-      const firstDow = new Date(Date.UTC(calYear, calMonth, 1)).getUTCDay(), daysInMonth = new Date(Date.UTC(calYear, calMonth + 1, 0)).getUTCDate();
-      for (let i = 0; i < firstDow; i++) calGrid.insertAdjacentHTML("beforeend", `<div class="geden-cal-day empty"></div>`);
+      $("calMonthLabel").textContent = `${MONTHS[calMonth]} ${calYear}`;
+      $("calSelectedLabel").textContent = calSelectedKey;
+      $("calGrid").innerHTML = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d) => `<div class="geden-cal-dow">${d}</div>`).join("");
+      const firstDow = new Date(Date.UTC(calYear, calMonth, 1)).getUTCDay();
+      const daysInMonth = new Date(Date.UTC(calYear, calMonth + 1, 0)).getUTCDate();
+      for (let i = 0; i < firstDow; i++) $("calGrid").insertAdjacentHTML("beforeend", `<div class="geden-cal-day empty"></div>`);
       for (let day = 1; day <= daysInMonth; day++) {
         const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         const evs = calEvents.filter((e) => e.dateKey === key);
-        const btn = document.createElement("button"); btn.type = "button"; btn.className = "geden-cal-day" + (key === calSelectedKey ? " selected" : "");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "geden-cal-day" + (key === calSelectedKey ? " selected" : "");
         btn.innerHTML = `<span>${day}</span>${evs.length ? `<span class="geden-cal-dot">${evs[0].title}</span>` : ""}`;
-        btn.onclick = () => { calSelectedKey = key; calEditingId = null; calEventTitle.value = ""; calEventNotes.value = ""; renderCalendar(); };
-        calGrid.appendChild(btn);
+        btn.onclick = () => { calSelectedKey = key; calEditingId = null; $("calEventTitle").value = ""; $("calEventNotes").value = ""; renderCalendar(); };
+        $("calGrid").appendChild(btn);
       }
       const list = calEvents.filter((e) => e.dateKey === calSelectedKey);
-      calDayEvents.innerHTML = list.length ? "" : "<div style='font-size:0.8rem;color:#ffd1dc;'>No reminders on this date.</div>";
+      $("calDayEvents").innerHTML = list.length ? "" : "<div style='font-size:0.8rem;color:#ffd1dc;'>No reminders on this date.</div>";
       list.forEach((ev) => {
-        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<div><strong>${ev.title}</strong><div style="font-size:0.78rem;color:#ffd1dc;">${ev.notes || ""}</div></div>`;
-        const ed = document.createElement("button"); ed.type = "button"; ed.className = "geden-btn"; ed.textContent = "Edit"; ed.onclick = () => { calEditingId = ev.id; calEventTitle.value = ev.title; calEventNotes.value = ev.notes || ""; };
-        const dl = document.createElement("button"); dl.type = "button"; dl.className = "geden-btn danger"; dl.textContent = "Delete"; dl.onclick = async () => { calEvents = calEvents.filter((x) => x.id !== ev.id); if (activeUser?.uid) try { await deleteCalendarEvent(activeUser.uid, ev.id); } catch {} renderCalendar(); };
-        row.append(ed, dl); calDayEvents.appendChild(row);
+        const row = document.createElement("div");
+        row.className = "geden-member-card";
+        row.innerHTML = `<div><strong>${ev.title}</strong><div style="font-size:0.78rem;color:#ffd1dc;">${ev.notes || ""}</div></div>`;
+        const ed = document.createElement("button"); ed.type = "button"; ed.className = "geden-btn"; ed.textContent = "Edit"; ed.onclick = () => { calEditingId = ev.id; $("calEventTitle").value = ev.title; $("calEventNotes").value = ev.notes || ""; };
+        const dl = document.createElement("button"); dl.type = "button"; dl.className = "geden-btn danger"; dl.textContent = "Delete"; dl.onclick = async () => { calEvents = calEvents.filter((x) => x.id !== ev.id); if (activeUser?.uid) await deleteCalendarEvent(activeUser.uid, ev.id); renderCalendar(); };
+        row.append(ed, dl);
+        $("calDayEvents").appendChild(row);
       });
     }
-    calPrevBtn.addEventListener("click", () => { if (calYear === 2027 && calMonth === 0) return; calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
-    calNextBtn.addEventListener("click", () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
-    saveCalEventBtn.addEventListener("click", async () => {
-      const title = calEventTitle.value.trim(); if (!title) { calStatusMsg.textContent = "Enter a reminder title."; return; }
-      const notes = calEventNotes.value.trim(); const id = calEditingId || `${calSelectedKey}_${Date.now()}`;
-      calEvents = [...calEvents.filter((e) => e.id !== id), { id, dateKey: calSelectedKey, title, notes }]; calEditingId = null; calEventTitle.value = ""; calEventNotes.value = "";
-      calStatusMsg.textContent = `Saved reminder for ${calSelectedKey}.`;
-      if (activeUser?.uid) try { await saveCalendarEvent(activeUser.uid, { id, dateKey: calSelectedKey, title, notes }); } catch {}
+    $("calPrevBtn").addEventListener("click", () => { if (calYear === 2027 && calMonth === 0) return; calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+    $("calNextBtn").addEventListener("click", () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+    $("saveCalEventBtn").addEventListener("click", async () => {
+      const title = $("calEventTitle").value.trim(); if (!title) { $("calStatusMsg").textContent = "Enter a reminder title."; return; }
+      const id = calEditingId || `${calSelectedKey}_${Date.now()}`;
+      const ev = { id, dateKey: calSelectedKey, title, notes: $("calEventNotes").value.trim() };
+      calEvents = [...calEvents.filter((e) => e.id !== id), ev];
+      calEditingId = null; $("calEventTitle").value = ""; $("calEventNotes").value = "";
+      if (activeUser?.uid) await saveCalendarEvent(activeUser.uid, ev);
+      $("calStatusMsg").textContent = `Saved reminder for ${calSelectedKey}.`;
       renderCalendar();
     });
-    clearCalFormBtn.addEventListener("click", () => { calEditingId = null; calEventTitle.value = ""; calEventNotes.value = ""; });
+    $("clearCalFormBtn").addEventListener("click", () => { calEditingId = null; $("calEventTitle").value = ""; $("calEventNotes").value = ""; });
 
     const hr = new Date().getHours();
     const starters = hr < 12 ? ["Good morning! How are you?", "What are you looking forward to today?"] : hr < 18 ? ["Good afternoon! How is your day coming?", "How's your day going?"] : ["Good evening! How was your day?", "How are you unwinding tonight?"];
-    starters.forEach((s) => { const b = document.createElement("button"); b.type = "button"; b.className = "geden-chip"; b.textContent = s; b.onclick = () => { chatInput.value = s; chatInput.focus(); icebreakerStatusMsg.textContent = `Ready to send: "${s}"`; }; icebreakersRow.appendChild(b); });
+    starters.forEach((s) => { const b = document.createElement("button"); b.type = "button"; b.className = "geden-chip"; b.textContent = s; b.onclick = () => { $("chatInput").value = s; $("chatInput").focus(); $("icebreakerStatusMsg").textContent = `Ready to send: "${s}"`; }; $("icebreakersRow").appendChild(b); });
 
-    document.querySelectorAll("#searchIntentChips .geden-chip").forEach((chip) => chip.addEventListener("click", () => {
-      document.querySelectorAll("#searchIntentChips .geden-chip").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active"); searchIntentFilter = chip.dataset.filter; runSearch();
-    }));
+    document.querySelectorAll("#searchIntentChips .geden-chip").forEach((chip) =>
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#searchIntentChips .geden-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        searchIntentFilter = chip.dataset.filter;
+        runSearch();
+      })
+    );
 
-    const FALLBACK_PROFILES = [
-      { username: "member_01", gender: "woman", lookingFor: ["love", "companionship"], attributes: ["Kind"], showProfile: true, blocked: false },
-      { username: "nehema", gender: "woman", lookingFor: ["friendship"], attributes: ["Good listener"], showProfile: true, blocked: false },
-      { username: "duncan", gender: "man", lookingFor: ["love"], attributes: ["Loyal"], showProfile: true, blocked: false },
-    ];
     async function runSearch() {
-      const term = searchInput.value.trim().toLowerCase(), gender = genderFilter.value;
-      let profiles = [], usedFallback = false;
-      try { profiles = await fetchPublicProfiles(); if (!profiles.length) { profiles = FALLBACK_PROFILES; usedFallback = true; } } catch { profiles = FALLBACK_PROFILES; usedFallback = true; }
-      const matches = profiles.filter((p) => p.showProfile && !p.blocked && (gender === "all" || p.gender === gender) && (searchIntentFilter === "all" || p.lookingFor.includes(searchIntentFilter)) && (!term || `${p.username} ${p.gender} ${p.lookingFor.join(" ")} ${(p.attributes || []).join(" ")}`.toLowerCase().includes(term)));
-      searchStatusMsg.textContent = `Showing ${matches.length} profile(s)` + (usedFallback ? " (sample directory)" : "");
-      searchResults.innerHTML = matches.length ? "" : "<p style='font-size:0.82rem;color:#ffd1dc;'>No matching public profiles.</p>";
+      const term = $("searchInput").value.trim().toLowerCase(), gender = $("genderFilter").value;
+      const profiles = await fetchPublicProfiles();
+      const matches = profiles.filter((p) =>
+        !blockedPeers.has((p.username || "").toLowerCase())
+        && (gender === "all" || p.gender === gender)
+        && (searchIntentFilter === "all" || (p.lookingFor || []).includes(searchIntentFilter))
+        && (!term || `${p.username} ${p.gender || ""} ${(p.lookingFor || []).join(" ")} ${(p.attributes || []).join(" ")}`.toLowerCase().includes(term))
+      );
+      $("searchStatusMsg").textContent = `Showing ${matches.length} profile(s)`;
+      $("searchResults").innerHTML = "";
       matches.slice(0, 12).forEach((p) => {
-        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<div><strong>@${p.username}</strong> <small>(${p.gender || "open"})</small></div>`;
+        const row = document.createElement("div"); row.className = "geden-member-card"; row.innerHTML = `<div><strong>${p.username}</strong> <small>(${p.gender || "open"})</small></div>`;
         const fav = document.createElement("button"); fav.type = "button"; fav.className = "geden-btn"; fav.textContent = userFavorites.includes(p.username.toLowerCase()) ? "Saved" : "Favorite"; fav.onclick = () => toggleFavorite(p.username);
         const req = document.createElement("button"); req.type = "button"; req.className = "geden-btn primary"; req.textContent = "Send Request"; req.onclick = () => sendRequestToUser(p.username, req);
-        row.append(fav, req); searchResults.appendChild(row);
+        row.append(fav, req); $("searchResults").appendChild(row);
       });
     }
-    searchBtn.addEventListener("click", runSearch); genderFilter.addEventListener("change", runSearch); searchInput.addEventListener("keyup", (e) => { if (e.key === "Enter") runSearch(); });
-
-    function renderThreadMessages(msgs) {
-      currentThreadMessages = msgs || [];
-      const myUname = (activeUser?.username || "").toLowerCase();
-      if (!currentThreadMessages.length) { chatLog.innerHTML = `<div style="font-size:0.8rem;color:#ffd1dc;text-align:center;">No messages with @${activeChatPartner} yet.</div>`; return; }
-      chatLog.innerHTML = currentThreadMessages.map((m) => {
-        const isMine = (m.senderUsername || "").toLowerCase() === myUname || m.senderUid === activeUser?.uid;
-        const body = m.type === "voice" && m.audioDataUrl
-          ? `<div>Voice note (${m.audioDurationSec || 0}s)</div><audio controls preload="metadata" playsinline src="${m.audioDataUrl}"></audio>`
-          : (m.text || "");
-        return `<div class="geden-bubble ${isMine ? "sent" : "received"}"><span class="geden-bubble-meta">${isMine ? "You" : `@${m.senderUsername || activeChatPartner}`}</span>${body}</div>`;
-      }).join("");
-      chatLog.scrollTop = chatLog.scrollHeight;
-    }
+    $("searchBtn").addEventListener("click", runSearch);
+    $("genderFilter").addEventListener("change", runSearch);
+    $("searchInput").addEventListener("keyup", (e) => { if (e.key === "Enter") runSearch(); });
 
     let pc = null, localStream = null, activeCallId = null, unsubCall = null, incomingRoom = null, isMuted = false, isCamOff = false;
     function watchCallForThread(threadId) {
@@ -820,139 +973,217 @@
         subscribeCallRoom(cid, (room) => {
           if (!room || room.status === "ended") {
             if (activeCallId === cid) hangupCall(false);
-            if (incomingRoom?.callId === cid) { incomingRoom = null; incomingCallBanner.classList.remove("open"); }
+            if (incomingRoom?.callId === cid) { incomingRoom = null; $("incomingCallBanner").classList.remove("open"); }
             return;
           }
           if (room.offer && !room.answer && room.callerUid !== activeUser?.uid && activeCallId !== cid) {
             incomingRoom = { ...room, callId: cid };
-            incomingCallText.textContent = `Incoming ${room.withVideo ? "Video" : "Voice"} Call from @${room.callerUsername || "member"}`;
-            incomingCallBanner.classList.add("open");
+            $("incomingCallText").textContent = `Incoming ${room.withVideo ? "Video" : "Voice"} Call from ${room.callerUsername || "member"}`;
+            $("incomingCallBanner").classList.add("open");
           }
           if (activeCallId === cid && room.answer && pc && !pc.currentRemoteDescription) {
-            pc.setRemoteDescription(new RTCSessionDescription(room.answer)).then(() => { callStatus.textContent = "Connected"; }).catch(() => {});
+            pc.setRemoteDescription(new RTCSessionDescription(room.answer)).then(() => { $("callStatus").textContent = "Connected"; }).catch(() => {});
           }
         });
       });
     }
+
     function openChatWith(partnerUsername, threadId) {
       if (unsubscribeThread) { unsubscribeThread(); unsubscribeThread = null; }
       activeChatPartner = (partnerUsername || "").toLowerCase();
       activeThreadId = threadId || buildThreadId(activeUser?.username || "me", activeChatPartner);
-      chatPartnerName.textContent = `@${activeChatPartner}`; chatThreadLabel.textContent = activeThreadId; chatArea.style.display = "block";
+      $("chatPartnerName").textContent = activeChatPartner;
+      $("chatThreadLabel").textContent = activeThreadId;
+      $("chatArea").style.display = "block";
+      $("callNoticeMsg").textContent = "";
       renderThreadMessages(localThreads[activeThreadId] || []);
-      try { unsubscribeThread = subscribeToThread(activeThreadId, (msgs) => { localThreads[activeThreadId] = msgs; renderThreadMessages(msgs); }); } catch {}
+      try {
+        unsubscribeThread = subscribeToThread(activeThreadId, (msgs) => {
+          localThreads[activeThreadId] = msgs;
+          renderThreadMessages(msgs);
+        });
+      } catch {}
       watchCallForThread(activeThreadId);
     }
 
-    let reqs = [{ id: "demo_1", fromUsername: "member_01", toUsername: "", direction: "incoming", status: "pending" }];
-    function renderReqs() {
-      requestsList.innerHTML = "";
-      reqs.forEach((r) => {
-        const other = r.direction === "incoming" ? r.fromUsername : r.toUsername;
-        const row = document.createElement("div"); row.className = "geden-member-card";
-        row.innerHTML = `<span><strong>@${other}</strong> (${r.direction}) — ${r.direction === "outgoing" && r.status === "pending" ? "Waiting for response" : r.status}</span>`;
-        if (r.status === "pending" && r.direction === "incoming") {
-          const acc = document.createElement("button"); acc.type = "button"; acc.className = "geden-btn primary"; acc.textContent = "Accept"; acc.onclick = async () => { r.status = "accepted"; try { await respondToRequest(r.id, "accepted"); } catch {} openChatWith(other, r.threadId); renderReqs(); };
-          const dec = document.createElement("button"); dec.type = "button"; dec.className = "geden-btn"; dec.textContent = "Decline"; dec.onclick = async () => { r.status = "declined"; try { await respondToRequest(r.id, "declined"); } catch {} renderReqs(); };
-          row.append(acc, dec);
-        } else if (r.status === "accepted") {
-          const ch = document.createElement("button"); ch.type = "button"; ch.className = "geden-btn primary"; ch.textContent = `Chat with @${other}`; ch.onclick = () => openChatWith(other, r.threadId);
-          row.appendChild(ch);
-        }
-        requestsList.appendChild(row);
-      });
-    }
-    async function loadRequests() { if (!activeUser?.username) { renderReqs(); return; } try { const remote = await fetchMyRequests(activeUser.username); if (remote.length) reqs = remote; } catch {} renderReqs(); }
-    refreshReqsBtn.addEventListener("click", loadRequests);
-    async function sendRequestToUser(target, btnEl = null) {
-      const clean = (target || "").trim().toLowerCase(); if (!clean) { reqStatusMsg.textContent = "Enter a username first."; return; }
-      const threadId = buildThreadId(activeUser?.username || "me", clean);
-      if (btnEl) { btnEl.textContent = "Request sent"; btnEl.disabled = true; }
-      reqs.unshift({ id: "req_" + Date.now(), fromUsername: activeUser?.username || "me", toUsername: clean, threadId, direction: "outgoing", status: "pending" });
-      renderReqs(); reqStatusMsg.textContent = `Request sent successfully to @${clean}. Waiting for response.`;
-      if (activeUser?.uid) try { await sendMessageRequestByUsername({ fromUid: activeUser.uid, fromUsername: activeUser.username, targetUsername: clean }); } catch {}
-    }
-    sendReqBtn.addEventListener("click", async () => { await sendRequestToUser(reqUsernameInput.value); reqUsernameInput.value = ""; });
-
-    sendChatBtn.addEventListener("click", async () => {
-      const text = chatInput.value.trim(); if (!text || !activeThreadId) return;
-      localThreads[activeThreadId] = [...(localThreads[activeThreadId] || []), { id: "local_" + Date.now(), type: "text", senderUid: activeUser?.uid || "me", senderUsername: activeUser?.username || "me", text }];
-      renderThreadMessages(localThreads[activeThreadId]); chatInput.value = ""; icebreakerStatusMsg.textContent = "";
-      if (activeUser?.uid) {
-        try { await sendThreadMessage({ threadId: activeThreadId, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: activeChatPartner, text }); }
-        catch (err) { icebreakerStatusMsg.textContent = `Shown locally; sync error: ${err.message}`; }
+    function renderThreadMessages(msgs) {
+      currentThreadMessages = msgs || [];
+      const myUname = (activeUser?.username || "").toLowerCase();
+      if (!currentThreadMessages.length) {
+        $("chatLog").innerHTML = `<div style="font-size:0.8rem;color:#ffd1dc;text-align:center;">No messages with ${activeChatPartner} yet.</div>`;
+        return;
       }
+      $("chatLog").innerHTML = currentThreadMessages.map((m) => {
+        const isMine = (m.senderUsername || "").toLowerCase() === myUname || m.senderUid === activeUser?.uid;
+        const body = m.type === "voice" && m.audioDataUrl
+          ? `<div>Voice note (${m.audioDurationSec || 0}s)</div><audio controls preload="metadata" playsinline src="${m.audioDataUrl}"></audio>`
+          : (m.text || "");
+        const safeText = encodeURIComponent(m.text || `[${m.type || "voice"}]`);
+        return `<div class="geden-bubble ${isMine ? "sent" : "received"}">
+          <span class="geden-bubble-meta">${isMine ? "You" : (m.senderUsername || activeChatPartner)}</span>
+          ${m.replyTo ? `<small style="display:block;opacity:0.85;border-left:2px solid #fff;padding-left:6px;margin-bottom:4px;">Reply: ${m.replyTo}</small>` : ""}
+          <div>${body}</div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <button type="button" class="geden-btn" style="padding:2px 8px;font-size:0.7rem;" onclick="window.__setReply('${safeText}')">Reply</button>
+            <button type="button" class="geden-btn" style="padding:2px 8px;font-size:0.7rem;" onclick="window.__setForward('${safeText}')">Forward</button>
+          </div>
+        </div>`;
+      }).join("");
+      $("chatLog").scrollTop = $("chatLog").scrollHeight;
+    }
+    window.__setReply = (enc) => { replyTarget = decodeURIComponent(enc); $("replyBar").style.display = "block"; $("replyBar").textContent = `Replying to: ${replyTarget}`; };
+    window.__setForward = (enc) => { forwardedText = decodeURIComponent(enc); $("chatInput").value = forwardedText; };
+
+    $("reqTabPendingBtn").addEventListener("click", () => { reqTab = "pending"; $("reqTabPendingBtn").classList.add("active"); $("reqTabSentBtn").classList.remove("active"); renderReqs(); });
+    $("reqTabSentBtn").addEventListener("click", () => { reqTab = "sent"; $("reqTabSentBtn").classList.add("active"); $("reqTabPendingBtn").classList.remove("active"); renderReqs(); });
+
+    async function loadRequests() {
+      if (!activeUser?.username) return;
+      const [reqs, matches] = await Promise.all([
+        fetchMyRequests(activeUser.username).catch(() => []),
+        fetchMyMatches(activeUser.username).catch(() => []),
+      ]);
+      allReqs = reqs;
+      const me = activeUser.username.toLowerCase();
+      const friendMap = new Map();
+      matches.forEach((m) => {
+        const peer = (m.participants || []).map((x) => String(x).toLowerCase()).find((x) => x !== me);
+        if (peer && !friendMap.has(peer)) friendMap.set(peer, { peer, threadId: m.pairId || buildThreadId(me, peer) });
+      });
+      reqs.forEach((r) => {
+        if (r.status === "accepted" || r.status === "confirmed") {
+          const peer = (r.direction === "incoming" ? r.fromUsername : r.toUsername || "").toLowerCase();
+          if (peer && !friendMap.has(peer)) friendMap.set(peer, { peer, threadId: r.threadId || buildThreadId(me, peer) });
+        }
+      });
+      matchedPeers = [...friendMap.values()];
+      renderReqs();
+    }
+
+    function renderReqs() {
+      const friendsHtml = matchedPeers.map((f) => `<div class="geden-member-card"><strong>${f.peer}</strong><button type="button" class="geden-btn primary" onclick="window.__openFriendChat('${f.peer}','${f.threadId}')">Chat</button></div>`).join("");
+      const filtered = allReqs.filter((r) => r.status === "pending" && (reqTab === "pending" ? r.direction === "incoming" : r.direction === "outgoing"));
+      const reqsHtml = filtered.map((r) => {
+        const other = r.direction === "incoming" ? r.fromUsername : r.toUsername;
+        if (r.direction === "incoming") {
+          return `<div class="geden-member-card"><span><strong>${other}</strong> (incoming)</span><div style="display:flex;gap:6px;"><button type="button" class="geden-btn primary" onclick="window.__acceptFriendReq('${r.id}','${other}','${r.threadId}')">Accept</button><button type="button" class="geden-btn" onclick="window.__declineFriendReq('${r.id}')">Decline</button></div></div>`;
+        }
+        const rem = r.createdAtMs ? Math.max(0, Math.ceil((5 * 86400000 - (Date.now() - r.createdAtMs)) / 86400000)) : 5;
+        return `<div class="geden-member-card"><span><strong>${other}</strong> — Waiting (${rem}d left)</span></div>`;
+      }).join("");
+      $("requestsList").innerHTML = friendsHtml + reqsHtml;
+    }
+    window.__openFriendChat = (peer, tid) => openChatWith(peer, tid);
+    window.__acceptFriendReq = async (id, peer, tid) => {
+      await respondToRequest(id, "accepted", { threadId: tid || buildThreadId(activeUser.username, peer), userA: activeUser.username, userB: peer, mode: "friend_accept" });
+      $("reqStatusMsg").textContent = `You are now friends with ${peer}.`;
+      await loadRequests();
+      openChatWith(peer, tid);
+    };
+    window.__declineFriendReq = async (id) => { await respondToRequest(id, "declined"); await loadRequests(); };
+
+    async function sendRequestToUser(target, btnEl = null) {
+      const clean = (target || "").trim().toLowerCase();
+      if (!clean || !activeUser?.uid) return;
+      const existing = allReqs.find((r) => r.fromUsername === activeUser.username && r.toUsername === clean && r.status === "pending");
+      if (existing?.createdAtMs) {
+        const rem = Math.ceil((5 * 86400000 - (Date.now() - existing.createdAtMs)) / 86400000);
+        if (rem > 0) { $("reqStatusMsg").textContent = `Request pending — wait ${rem} more day(s) to send again.`; return; }
+      }
+      if (btnEl) { btnEl.textContent = "Request sent"; btnEl.disabled = true; }
+      await sendMessageRequestByUsername({ fromUid: activeUser.uid, fromUsername: activeUser.username, targetUsername: clean });
+      $("reqStatusMsg").textContent = `Request sent successfully to ${clean}. Waiting for response.`;
+      await loadRequests();
+    }
+    $("refreshReqsBtn").addEventListener("click", loadRequests);
+    $("sendReqBtn").addEventListener("click", async () => { await sendRequestToUser($("reqUsernameInput").value); $("reqUsernameInput").value = ""; });
+
+    $("sendChatBtn").addEventListener("click", async () => {
+      const text = $("chatInput").value.trim(); if (!text || !activeThreadId) return;
+      if (blockedPeers.has(activeChatPartner)) { $("callNoticeMsg").textContent = "You have blocked this user."; return; }
+      await sendThreadMessage({ threadId: activeThreadId, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: activeChatPartner, text, replyTo: replyTarget, forwardedFrom: forwardedText });
+      $("chatInput").value = ""; replyTarget = null; forwardedText = ""; $("replyBar").style.display = "none";
     });
 
     let mediaRecorder = null, voiceChunks = [], voiceStartMs = 0, pendingVoiceDataUrl = "", pendingVoiceSec = 0;
-    recordVoiceBtn.addEventListener("click", async () => {
-      if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); recordVoiceBtn.textContent = "Record Voice Note"; return; }
+    $("recordVoiceBtn").addEventListener("click", async () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); $("recordVoiceBtn").textContent = "Record Voice Note"; return; }
       if (!navigator.mediaDevices?.getUserMedia || !confirm("g.eden needs microphone permission to record a voice note. Allow?")) return;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const mimeType = MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : (MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "");
-        voiceChunks = []; voiceStartMs = Date.now(); mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        voiceChunks = []; voiceStartMs = Date.now(); mediaRecorder = new MediaRecorder(stream);
         mediaRecorder.ondataavailable = (e) => { if (e.data.size) voiceChunks.push(e.data); };
         mediaRecorder.onstop = () => {
-          stream.getTracks().forEach((t) => t.stop()); pendingVoiceSec = Math.max(1, Math.round((Date.now() - voiceStartMs) / 1000));
+          stream.getTracks().forEach((t) => t.stop());
+          pendingVoiceSec = Math.max(1, Math.round((Date.now() - voiceStartMs) / 1000));
           const blob = new Blob(voiceChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-          const r = new FileReader(); r.onload = () => { pendingVoiceDataUrl = r.result; voicePreviewAudio.src = pendingVoiceDataUrl; voicePreviewBar.style.display = "flex"; };
+          const r = new FileReader(); r.onload = () => { pendingVoiceDataUrl = r.result; $("voicePreviewAudio").src = pendingVoiceDataUrl; $("voicePreviewBar").style.display = "flex"; };
           r.readAsDataURL(blob);
         };
-        mediaRecorder.start(); recordVoiceBtn.textContent = "Stop Recording";
-      } catch (err) { icebreakerStatusMsg.textContent = `Microphone error: ${err.message}`; }
+        mediaRecorder.start(); $("recordVoiceBtn").textContent = "Stop Recording";
+      } catch (err) { $("icebreakerStatusMsg").textContent = `Microphone error: ${err.message}`; }
     });
-    sendVoiceNoteBtn.addEventListener("click", async () => {
+    $("sendVoiceNoteBtn").addEventListener("click", async () => {
       if (!pendingVoiceDataUrl || !activeThreadId) return;
-      localThreads[activeThreadId] = [...(localThreads[activeThreadId] || []), { id: "local_" + Date.now(), type: "voice", senderUid: activeUser?.uid || "me", senderUsername: activeUser?.username || "me", audioDataUrl: pendingVoiceDataUrl, audioDurationSec: pendingVoiceSec }];
-      renderThreadMessages(localThreads[activeThreadId]);
-      if (activeUser?.uid) try { await sendThreadMessage({ threadId: activeThreadId, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: activeChatPartner, audioDataUrl: pendingVoiceDataUrl, audioDurationSec: pendingVoiceSec }); } catch {}
-      pendingVoiceDataUrl = ""; voicePreviewBar.style.display = "none";
+      await sendThreadMessage({ threadId: activeThreadId, senderUid: activeUser.uid, senderUsername: activeUser.username, targetUsername: activeChatPartner, audioDataUrl: pendingVoiceDataUrl, audioDurationSec: pendingVoiceSec });
+      pendingVoiceDataUrl = ""; $("voicePreviewBar").style.display = "none";
     });
-    cancelVoiceNoteBtn.addEventListener("click", () => { pendingVoiceDataUrl = ""; voicePreviewBar.style.display = "none"; });
+    $("cancelVoiceNoteBtn").addEventListener("click", () => { pendingVoiceDataUrl = ""; $("voicePreviewBar").style.display = "none"; });
 
     async function startCall(withVideo) {
       if (!activeThreadId || !activeUser?.uid) return;
-      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo }); } catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
+      if (blockedPeers.has(activeChatPartner)) { $("callNoticeMsg").textContent = "You have blocked this user."; return; }
+      const snap = await getDocs(query(collection(db, "users"), where("username", "==", activeChatPartner)));
+      const target = snap.docs[0]?.data();
+      if (!target?.online) { $("callNoticeMsg").textContent = `${activeChatPartner} is not connected right now, try again later.`; return; }
+      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo }); } catch (err) { $("callNoticeMsg").textContent = `Permission denied: ${err.message}`; return; }
       activeCallId = `${activeThreadId}_${withVideo ? "video" : "voice"}`;
-      callOverlay.classList.add("open"); callTitle.textContent = `${withVideo ? "Video" : "Voice"} Call with @${activeChatPartner}`; callStatus.textContent = "Calling... waiting for other user to accept"; localVideo.srcObject = localStream;
+      $("callOverlay").classList.add("open"); $("callTitle").textContent = `${withVideo ? "Video" : "Voice"} Call with ${activeChatPartner}`; $("callStatus").textContent = `Calling ${activeChatPartner}...`; $("localVideo").srcObject = localStream;
       pc = new RTCPeerConnection({ iceServers: RTC_ICE_SERVERS });
       localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
-      pc.ontrack = (e) => { remoteVideo.srcObject = e.streams[0]; callStatus.textContent = "Connected"; };
+      pc.ontrack = (e) => { $("remoteVideo").srcObject = e.streams[0]; $("callStatus").textContent = "Connected"; };
       const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
       await createCallRoom(activeCallId, { callerUid: activeUser.uid, callerUsername: activeUser.username, withVideo, offer: { type: offer.type, sdp: offer.sdp }, status: "ringing" });
       pc.onicecandidate = (e) => { if (e.candidate) addCallCandidate(activeCallId, "caller", e.candidate.toJSON()).catch(() => {}); };
       subscribeCallCandidates(activeCallId, "callee", (c) => { pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
     }
-    acceptCallBtn.addEventListener("click", async () => {
+    $("acceptCallBtn").addEventListener("click", async () => {
       if (!incomingRoom || !activeUser?.uid) return;
-      const room = incomingRoom; incomingCallBanner.classList.remove("open"); incomingRoom = null;
-      try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: !!room.withVideo }); } catch (err) { icebreakerStatusMsg.textContent = `Permission denied: ${err.message}`; return; }
-      activeCallId = room.callId; callOverlay.classList.add("open"); callTitle.textContent = `${room.withVideo ? "Video" : "Voice"} Call with @${room.callerUsername || "member"}`; callStatus.textContent = "Answering..."; localVideo.srcObject = localStream;
+      const room = incomingRoom; incomingRoom = null; $("incomingCallBanner").classList.remove("open");
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: !!room.withVideo });
+      activeCallId = room.callId; $("callOverlay").classList.add("open"); $("callTitle").textContent = `Call with ${room.callerUsername || "member"}`; $("localVideo").srcObject = localStream;
       pc = new RTCPeerConnection({ iceServers: RTC_ICE_SERVERS });
       localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
-      pc.ontrack = (e) => { remoteVideo.srcObject = e.streams[0]; callStatus.textContent = "Connected"; };
+      pc.ontrack = (e) => { $("remoteVideo").srcObject = e.streams[0]; $("callStatus").textContent = "Connected"; };
       pc.onicecandidate = (e) => { if (e.candidate) addCallCandidate(activeCallId, "callee", e.candidate.toJSON()).catch(() => {}); };
       subscribeCallCandidates(activeCallId, "caller", (c) => { pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
       await pc.setRemoteDescription(new RTCSessionDescription(room.offer));
       const answer = await pc.createAnswer(); await pc.setLocalDescription(answer);
       await setDoc(doc(db, "callRooms", activeCallId), { answer: { type: answer.type, sdp: answer.sdp }, status: "answered" }, { merge: true });
     });
-    declineCallBtn.addEventListener("click", async () => { if (!incomingRoom) return; const cid = incomingRoom.callId; incomingCallBanner.classList.remove("open"); incomingRoom = null; try { await endCallRoom(cid); } catch {} });
+    $("declineCallBtn").addEventListener("click", async () => { if (!incomingRoom) return; const cid = incomingRoom.callId; incomingRoom = null; $("incomingCallBanner").classList.remove("open"); await endCallRoom(cid); });
     async function hangupCall(notifyRemote = true) {
       if (pc) { pc.close(); pc = null; }
       if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
-      if (notifyRemote && activeCallId) { try { await endCallRoom(activeCallId); } catch {} }
-      activeCallId = null; isMuted = false; isCamOff = false; toggleMuteBtn.textContent = "Mute"; toggleCamBtn.textContent = "Camera Off"; callOverlay.classList.remove("open");
+      if (notifyRemote && activeCallId) await endCallRoom(activeCallId).catch(() => {});
+      activeCallId = null; isMuted = false; isCamOff = false; $("callOverlay").classList.remove("open");
     }
-    voiceCallBtn.addEventListener("click", () => startCall(false)); videoCallBtn.addEventListener("click", () => startCall(true)); hangupBtn.addEventListener("click", () => hangupCall(true));
-    toggleMuteBtn.addEventListener("click", () => { if (!localStream) return; isMuted = !isMuted; localStream.getAudioTracks().forEach((t) => (t.enabled = !isMuted)); toggleMuteBtn.textContent = isMuted ? "Unmute" : "Mute"; });
-    toggleCamBtn.addEventListener("click", () => { if (!localStream) return; isCamOff = !isCamOff; localStream.getVideoTracks().forEach((t) => (t.enabled = !isCamOff)); toggleCamBtn.textContent = isCamOff ? "Camera On" : "Camera Off"; });
+    $("voiceCallBtn").addEventListener("click", () => startCall(false));
+    $("videoCallBtn").addEventListener("click", () => startCall(true));
+    $("hangupBtn").addEventListener("click", () => hangupCall(true));
+    $("toggleMuteBtn").addEventListener("click", () => { if (!localStream) return; isMuted = !isMuted; localStream.getAudioTracks().forEach((t) => (t.enabled = !isMuted)); $("toggleMuteBtn").textContent = isMuted ? "Unmute" : "Mute"; });
+    $("toggleCamBtn").addEventListener("click", () => { if (!localStream) return; isCamOff = !isCamOff; localStream.getVideoTracks().forEach((t) => (t.enabled = !isCamOff)); $("toggleCamBtn").textContent = isCamOff ? "Camera On" : "Camera Off"; });
 
-    reportBtn.addEventListener("click", async () => {
+    $("blockPeerBtn").addEventListener("click", async () => {
+      if (!activeUser?.uid || !activeChatPartner) return;
+      blockedPeers.add(activeChatPartner);
+      await saveUserBlockedPeers(activeUser.uid, [...blockedPeers]);
+      $("callNoticeMsg").textContent = `Blocked ${activeChatPartner} (messages & calls stopped; account not banned).`;
+    });
+    $("reportBtn").addEventListener("click", async () => {
       if (!activeUser?.uid) return;
       const res = await submitReportWithLatestMessages({ reporterUid: activeUser.uid, reporterUsername: activeUser.username, reportedUsername: activeChatPartner, threadId: activeThreadId, reason: "Reported from chat", messages: currentThreadMessages });
-      reportMsg.textContent = `Report ${res.id} sent with ${res.forwardedMessages.length} message(s).`;
+      $("reportMsg").textContent = `Report ${res.id} sent with ${res.forwardedMessages.length} message(s).`;
     });
 
     function computeCompatibilityMatches(members) {
@@ -960,12 +1191,10 @@
       for (let i = 0; i < members.length; i++) {
         for (let j = i + 1; j < members.length; j++) {
           const a = members[i], b = members[j];
-          const intentsA = a.lookingFor || [], intentsB = b.lookingFor || [];
-          const sharedIntents = intentsA.filter((x) => intentsB.includes(x));
-          const attrsA = a.attributes || [], attrsB = b.attributes || [];
-          const sharedAttrs = attrsA.filter((x) => attrsB.includes(x));
-          const oppositeGender = (a.gender === "man" && b.gender === "woman") || (a.gender === "woman" && b.gender === "man");
-          const score = sharedIntents.length * 3 + sharedAttrs.length * 2 + (oppositeGender ? 2 : 0);
+          const sharedIntents = (a.lookingFor || []).filter((x) => (b.lookingFor || []).includes(x));
+          const sharedAttrs = (a.attributes || []).filter((x) => (b.attributes || []).includes(x));
+          const opp = (a.gender === "man" && b.gender === "woman") || (a.gender === "woman" && b.gender === "man");
+          const score = sharedIntents.length * 3 + sharedAttrs.length * 2 + (opp ? 2 : 0);
           if (score >= 3) pairs.push({ a, b, score, sharedIntents, sharedAttrs });
         }
       }
@@ -983,108 +1212,144 @@
         bars += `<rect x="${x + barW * 0.44}" y="${135 - sh}" width="${barW * 0.42}" height="${sh}" fill="#f472b6" rx="2" />`;
         if (h % 4 === 0) bars += `<text x="${x + 6}" y="152" fill="#ffd1dc" font-size="10">${String(h).padStart(2, "0")}:00</text>`;
       }
-      trafficSvg.innerHTML = `<line x1="0" y1="135" x2="600" y2="135" stroke="rgba(255,255,255,0.25)" />` + bars;
+      $("trafficSvg").innerHTML = `<line x1="0" y1="135" x2="600" y2="135" stroke="rgba(255,255,255,0.25)" />` + bars;
     }
 
     function renderAdminUsers(term = "") {
       const q = (term || "").trim().toLowerCase();
-      const members = adminCache.users.filter((u) => u.role !== "admin");
-      const filtered = members.filter((u) => !q || `${u.email || ""} ${u.phone || ""} ${u.username || ""} ${u.displayName || ""}`.toLowerCase().includes(q));
-      adminUsersList.innerHTML = filtered.slice(0, 50).map((u) => `
+      const members = adminCache.users.filter((u) => u.role !== "admin" && (!q || `${u.email || ""} ${u.phone || ""} ${u.username || ""} ${u.displayName || ""}`.toLowerCase().includes(q)));
+      $("adminUsersList").innerHTML = members.slice(0, 50).map((u) => `
         <div class="geden-member-card">
-          <div><strong>@${u.username || "user"}</strong> · ${u.displayName || "—"}<div style="font-size:0.75rem;color:#ffd1dc;">${u.email || ""} · ${u.phone || "no phone"} · ${u.gender || "unspecified"} ${u.blocked ? "· BLOCKED" : ""}</div></div>
-          <div style="display:flex;gap:6px;">
+          <div><strong>${u.username || "user"}</strong> · ${u.displayName || "—"}<div style="font-size:0.75rem;color:#ffd1dc;">${u.email || ""} · ${u.blocked ? "BLOCKED" : "Active"}</div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="geden-btn" data-inspect="${u.uid}">Inspect</button>
             <button type="button" class="geden-btn danger" data-block="${u.uid}" data-blocked="${!!u.blocked}">${u.blocked ? "Unblock" : "Block"}</button>
+            <button type="button" class="geden-btn" data-suspend="${u.uid}">Suspend</button>
           </div>
         </div>
       `).join("") || "<p style='font-size:0.82rem;color:#ffd1dc;'>No matching profiles.</p>";
-      adminUsersList.querySelectorAll("[data-inspect]").forEach((btn) => btn.addEventListener("click", () => {
-        const u = adminCache.users.find((x) => x.uid === btn.dataset.inspect); if (!u) return;
-        adminInspector.style.display = "block";
-        adminInspector.innerHTML = `<strong>Profile Inspector: @${u.username}</strong><p>Name: ${u.displayName || "—"} | Gender: ${u.gender || "—"} | Email: ${u.email || "—"} | Phone: ${u.phone || "—"}</p><p>Intents: ${(u.lookingFor || []).join(", ") || "—"} | Attributes: ${(u.attributes || []).join(", ") || "—"}</p><p>Bio: ${u.bio || "—"}</p>`;
-      }));
-      adminUsersList.querySelectorAll("[data-block]").forEach((btn) => btn.addEventListener("click", async () => {
-        await setUserBlockedStatus(btn.dataset.block, btn.dataset.blocked !== "true"); loadAdmin();
-      }));
+
+      $("adminUsersList").querySelectorAll("[data-inspect]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const u = adminCache.users.find((x) => x.uid === btn.dataset.inspect); if (!u) return;
+          $("adminInspector").style.display = "block";
+          $("adminInspector").innerHTML = `<strong>Inspector: ${u.username}</strong><br/>Email: ${u.email || "—"} | Phone: ${u.phone || "—"}<br/><input id="admEditBio" class="geden-input" value="${u.bio || ""}" placeholder="Edit bio..." /><input id="admNoteInp" class="geden-input" value="${u.adminNote || ""}" placeholder="Write note/question/greeting..." /><button type="button" class="geden-btn primary" id="admSaveInspectBtn">Save Edit &amp; Note</button>`;
+          $("admSaveInspectBtn").onclick = async () => {
+            await updateUserProfile(u.uid, { bio: $("admEditBio").value });
+            await setUserAdminNote(u.uid, $("admNoteInp").value);
+            loadAdmin();
+          };
+        })
+      );
+      $("adminUsersList").querySelectorAll("[data-block]").forEach((btn) =>
+        btn.addEventListener("click", async () => { await setUserBlockedStatus(btn.dataset.block, btn.dataset.blocked !== "true"); loadAdmin(); })
+      );
+      $("adminUsersList").querySelectorAll("[data-suspend]").forEach((btn) =>
+        btn.addEventListener("click", async () => {
+          const hrs = Number(prompt("Suspend for how many hours? (e.g. 72 for 3 days)", "72") || "72");
+          const reason = prompt("Suspension reason:") || "Policy review";
+          await setUserSuspension(btn.dataset.suspend, { suspendedUntil: Date.now() + hrs * 3600000, suspensionReason: reason });
+          loadAdmin();
+        })
+      );
     }
 
     async function loadAdmin() {
-      let lastErr = "";
-      try {
-        let data = { users: [], reports: [], requests: [], trafficLogs: [] };
-        try { data = await fetchAdminModerationData(); } catch (e) { lastErr = e.message; }
-        if (!data.users?.length) { const snap = await getDocs(collection(db, "users")); data.users = snap.docs.map((d) => ({ uid: d.id, ...d.data() })); }
-        adminCache = data;
-        const members = data.users.filter((u) => u.role !== "admin");
-        const now = Date.now(), dayAgo = now - 86400000, weekAgo = now - 7 * 86400000;
-        const toMs = (ts) => ts?.toMillis ? ts.toMillis() : (ts?.seconds ? ts.seconds * 1000 : 0);
-        kpiTotalSignups.textContent = members.length;
-        kpiTodaySignups.textContent = members.filter((u) => toMs(u.createdAt) >= dayAgo).length;
-        kpiWeekSignups.textContent = members.filter((u) => toMs(u.createdAt) >= weekAgo).length;
-        kpiMen.textContent = members.filter((u) => u.gender === "man").length;
-        kpiWomen.textContent = members.filter((u) => u.gender === "woman").length;
-        const openAlerts = (data.reports || []).filter((r) => r.status !== "resolved");
-        kpiAlerts.textContent = openAlerts.length;
-        const acceptedReqs = (data.requests || []).filter((r) => r.status === "accepted");
-        const matchedUsers = new Set(acceptedReqs.flatMap((r) => [(r.fromUsername || "").toLowerCase(), (r.toUsername || "").toLowerCase()]));
-        kpiMatched.textContent = acceptedReqs.length;
-        kpiNeedMatch.textContent = Math.max(0, members.filter((u) => !matchedUsers.has((u.username || "").toLowerCase())).length);
-        renderTrafficGraph(data.trafficLogs || []);
+      const data = await fetchAdminModerationData();
+      adminCache = data;
+      const members = data.users.filter((u) => u.role !== "admin");
+      const now = Date.now(), dayAgo = now - 86400000, weekAgo = now - 7 * 86400000;
+      const toMs = (ts) => ts?.toMillis ? ts.toMillis() : (ts?.seconds ? ts.seconds * 1000 : 0);
+      $("kpiTotalSignups").textContent = members.length;
+      $("kpiTodaySignups").textContent = members.filter((u) => toMs(u.createdAt) >= dayAgo).length;
+      $("kpiWeekSignups").textContent = members.filter((u) => toMs(u.createdAt) >= weekAgo).length;
+      $("kpiMen").textContent = members.filter((u) => u.gender === "man").length;
+      $("kpiWomen").textContent = members.filter((u) => u.gender === "woman").length;
+      const logs = data.trafficLogs || [];
+      const countWindow = (a, b, type) => logs.filter((l) => l.type === type && l.hour >= a && l.hour <= b).length;
+      $("kpiW12_1").textContent = `${countWindow(0, 1, "signup")}/${countWindow(0, 1, "login")}`;
+      $("kpiW12_8").textContent = `${countWindow(0, 8, "signup")}/${countWindow(0, 8, "login")}`;
+      const openAlerts = (data.reports || []).filter((r) => r.status !== "resolved");
+      $("kpiAlerts").textContent = openAlerts.length;
+      const matchedCount = (data.matches || []).length;
+      const matchedUsers = new Set((data.matches || []).flatMap((m) => (m.participants || []).map((x) => String(x).toLowerCase())));
+      $("kpiMatched").textContent = matchedCount;
+      $("kpiNeedMatch").textContent = Math.max(0, members.filter((u) => !matchedUsers.has((u.username || "").toLowerCase())).length);
+      renderTrafficGraph(logs);
 
-        const suggestions = computeCompatibilityMatches(members);
-        autoMatchesBox.innerHTML = suggestions.length
-          ? suggestions.map((p) => `<div class="geden-member-card"><div><strong>@${p.a.username}</strong> &harr; <strong>@${p.b.username}</strong><div style="font-size:0.75rem;color:#ffd1dc;">Score ${p.score} · Intents: ${p.sharedIntents.join(", ") || "—"} · Traits: ${p.sharedAttrs.join(", ") || "—"}</div></div><button type="button" class="geden-btn primary" data-pair-a="${p.a.username}" data-pair-b="${p.b.username}">Confirm Pair</button></div>`).join("")
-          : "<p style='font-size:0.82rem;color:#ffd1dc;'>No close matches yet; use Manual Matchup Pairing below.</p>";
-        autoMatchesBox.querySelectorAll("[data-pair-a]").forEach((btn) => btn.addEventListener("click", async () => { await adminCreateMatch(btn.dataset.pairA, btn.dataset.pairB); loadAdmin(); }));
+      const suggestions = computeCompatibilityMatches(members);
+      $("autoMatchesBox").innerHTML = suggestions.length
+        ? suggestions.map((p) => `<div class="geden-member-card"><div><strong>${p.a.username}</strong> &harr; <strong>${p.b.username}</strong><div style="font-size:0.75rem;color:#ffd1dc;">Score ${p.score}</div></div><button type="button" class="geden-btn primary" data-pair-a="${p.a.username}" data-pair-b="${p.b.username}">Confirm Pair</button></div>`).join("")
+        : "<p style='font-size:0.82rem;color:#ffd1dc;'>No close matches yet.</p>";
+      $("autoMatchesBox").querySelectorAll("[data-pair-a]").forEach((btn) =>
+        btn.addEventListener("click", async () => { await adminCreateMatch(btn.dataset.pairA, btn.dataset.pairB, "auto"); $("matchStatusMsg").textContent = "Pair confirmed successfully."; loadAdmin(); })
+      );
 
-        adminAlertsBox.innerHTML = openAlerts.length ? openAlerts.map((r) => `<div class="geden-member-card"><div><strong>Alert: @${r.reportedUsername}</strong> — ${r.reason || "Reported"}<div style="font-size:0.75rem;color:#ffd1dc;">By @${r.reporterUsername} · ${(r.forwardedMessages || []).map((m) => `[${m.msgId}] ${m.text}`).join(" | ")}</div></div><div style="display:flex;gap:6px;"><button type="button" class="geden-btn danger" data-alert-block="${r.reportedUsername}">Block Account</button><button type="button" class="geden-btn" data-alert-resolve="${r.id}">Dismiss</button></div></div>`).join("")
-          : `<p style='font-size:0.82rem;color:#6ee7b7;'>No pending block/report alerts.${lastErr ? ` (Note: ${lastErr})` : ""}</p>`;
-        adminAlertsBox.querySelectorAll("[data-alert-block]").forEach((btn) => btn.addEventListener("click", async () => { const target = adminCache.users.find((u) => (u.username || "").toLowerCase() === btn.dataset.alertBlock.toLowerCase()); if (target) { await setUserBlockedStatus(target.uid, true); loadAdmin(); } }));
-        adminAlertsBox.querySelectorAll("[data-alert-resolve]").forEach((btn) => btn.addEventListener("click", async () => { await resolveReport(btn.dataset.alertResolve, "resolved"); loadAdmin(); }));
-        renderAdminUsers(adminSearchInput.value);
-      } catch (e) { adminAlertsBox.textContent = `Admin Firestore read error (check rules): ${e.message}`; }
+      $("adminAlertsBox").innerHTML = openAlerts.length
+        ? openAlerts.map((r) => `<div class="geden-member-card"><div><strong>Alert: ${r.reportedUsername}</strong> — ${r.reason || "Reported"}</div><div style="display:flex;gap:6px;"><button type="button" class="geden-btn danger" data-alert-block="${r.reportedUsername}">Block Account</button><button type="button" class="geden-btn" data-alert-resolve="${r.id}">Dismiss</button></div></div>`).join("")
+        : "<p style='font-size:0.82rem;color:#6ee7b7;'>No pending block/report alerts.</p>";
+      $("adminAlertsBox").querySelectorAll("[data-alert-block]").forEach((btn) =>
+        btn.addEventListener("click", async () => { const t = adminCache.users.find((u) => (u.username || "").toLowerCase() === btn.dataset.alertBlock.toLowerCase()); if (t) { await setUserBlockedStatus(t.uid, true); loadAdmin(); } })
+      );
+      $("adminAlertsBox").querySelectorAll("[data-alert-resolve]").forEach((btn) =>
+        btn.addEventListener("click", async () => { await resolveReport(btn.dataset.alertResolve, "resolved"); loadAdmin(); })
+      );
+      renderAdminUsers($("adminSearchInput").value);
     }
-    refreshAdminBtn.addEventListener("click", loadAdmin);
-    adminSearchBtn.addEventListener("click", () => renderAdminUsers(adminSearchInput.value));
-    adminSearchInput.addEventListener("keyup", (e) => { if (e.key === "Enter") renderAdminUsers(adminSearchInput.value); });
-    createMatchBtn.addEventListener("click", async () => {
-      try { await adminCreateMatch(matchUserA.value, matchUserB.value); matchStatusMsg.textContent = `Paired @${matchUserA.value.trim().toLowerCase()} & @${matchUserB.value.trim().toLowerCase()}.`; matchUserA.value = ""; matchUserB.value = ""; loadAdmin(); }
-      catch (e) { matchStatusMsg.textContent = e.message; }
+
+    $("refreshAdminBtn").addEventListener("click", loadAdmin);
+    $("adminSearchBtn").addEventListener("click", () => renderAdminUsers($("adminSearchInput").value));
+    $("createMatchBtn").addEventListener("click", async () => {
+      try {
+        await adminCreateMatch($("matchUserA").value, $("matchUserB").value, "manual");
+        $("matchStatusMsg").textContent = "Pair confirmed successfully.";
+        $("matchUserA").value = ""; $("matchUserB").value = "";
+        loadAdmin();
+      } catch (e) { $("matchStatusMsg").textContent = e.message; }
     });
     $("saveFooterCfgBtn").addEventListener("click", async () => {
-      if (activeUser?.role !== "admin") { $("footerCfgStatus").textContent = "Only the admin can update these links."; return; }
       const cfg = { email: $("cfgEmail").value.trim() || "g.eden@gmail.com", whatsapp: $("cfgWhatsapp").value.trim() || "254700000000", facebook: $("cfgFacebook").value.trim() || "https://www.facebook.com/", snapchat: $("cfgSnapchat").value.trim() || "https://www.snapchat.com/", x: $("cfgX").value.trim() || "https://x.com/", tiktok: $("cfgTiktok").value.trim() || "https://www.tiktok.com/", updatedAt: serverTimestamp() };
-      try { await setDoc(doc(db, "siteConfig", "footer"), cfg, { merge: true }); applyFooterConfig(cfg); $("footerCfgStatus").textContent = "Footer links saved for all visitors."; }
-      catch (err) { $("footerCfgStatus").textContent = `Save failed: ${err.message}`; }
+      await setDoc(doc(db, "siteConfig", "footer"), cfg, { merge: true });
+      applyFooterConfig(cfg);
+      $("footerCfgStatus").textContent = "Footer links saved.";
+    });
+    $("cfgAdImageInput").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => (draftAdUrl = r.result); r.readAsDataURL(f); });
+    $("saveAdsCfgBtn").addEventListener("click", async () => {
+      await setDoc(doc(db, "siteConfig", "ads"), { enabled: $("cfgAdsEnabled").checked, text: $("cfgAdText").value.trim(), imageUrl: draftAdUrl, updatedAt: serverTimestamp() }, { merge: true });
+      $("adsCfgStatus").textContent = "Ads saved.";
+      loadSiteConfig();
     });
 
-    authForm.addEventListener("submit", async (e) => {
+    $("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = authEmail.value.trim().toLowerCase(), password = authPassword.value;
+      const email = $("authEmail").value.trim().toLowerCase(), password = $("authPassword").value;
       try {
         if (authMode === "signup") {
-          if (!authAgeCheck.checked) { authMsg.textContent = "Confirm legal age first."; authMsg.className = "geden-auth-msg error"; return; }
-          const res = await signupAccount({ email, username: authUsername.value, password, confirmPassword: authConfirm.value });
-          await recordTraffic("signup", email, authUsername.value.trim().toLowerCase());
-          authEmail.value = res.email; authPassword.value = ""; authMsg.textContent = "Sign up successful! Please log in."; authMsg.className = "geden-auth-msg ok"; setAuthMode("login", true);
+          if (!$("authAgeCheck").checked) { $("authMsg").textContent = "Confirm legal age first."; $("authMsg").className = "geden-auth-msg error"; return; }
+          const res = await signupAccount({ email, username: $("authUsername").value, password, confirmPassword: $("authConfirm").value });
+          await recordTraffic("signup", email, $("authUsername").value.trim().toLowerCase());
+          $("authEmail").value = res.email; $("authPassword").value = "";
+          $("authMsg").textContent = "Sign up successful! Please log in."; $("authMsg").className = "geden-auth-msg ok";
+          setAuthMode("login", true);
         } else {
-          const u = await loginUser({ email, password }); notifiedUid = u.uid;
+          const u = await loginUser({ email, password });
+          notifiedUid = u.uid;
           await recordTraffic("login", email, email.split("@")[0]);
-          authMsg.textContent = "Logged in!"; authMsg.className = "geden-auth-msg ok"; setTimeout(() => authModal.classList.remove("open"), 400);
+          $("authMsg").textContent = "Logged in!"; $("authMsg").className = "geden-auth-msg ok";
+          setTimeout(() => $("authModal").classList.remove("open"), 400);
         }
-      } catch (err) { authMsg.textContent = err.message; authMsg.className = "geden-auth-msg error"; }
+      } catch (err) { $("authMsg").textContent = err.message; $("authMsg").className = "geden-auth-msg error"; }
     });
-    sendEmailVerifyBtn.addEventListener("click", async () => { await sendProfileVerificationEmail(); emailVerifyStatus.textContent = "Fresh verification link sent (check Inbox/Spam)."; });
-    checkEmailVerifyBtn.addEventListener("click", async () => { const u = await refreshCurrentUser(); emailVerifyStatus.textContent = u?.emailVerified ? "Verified" : "Not verified yet"; });
-    logoutBtn.addEventListener("click", () => logoutUser());
+    $("sendEmailVerifyBtn").addEventListener("click", async () => { await sendProfileVerificationEmail(); $("emailVerifyStatus").textContent = "Fresh verification link sent."; });
+    $("checkEmailVerifyBtn").addEventListener("click", async () => { const u = await refreshCurrentUser(); $("emailVerifyStatus").textContent = u?.emailVerified ? "Verified" : "Not verified yet"; });
+    $("logoutBtn").addEventListener("click", () => logoutUser());
 
     watchAuth(async (user) => {
       if (!user) {
         activeUser = null; notifiedUid = null;
         if (unsubscribeThread) { unsubscribeThread(); unsubscribeThread = null; }
         if (unsubscribeConfessions) { unsubscribeConfessions(); unsubscribeConfessions = null; }
-        guestNav.style.display = "flex"; userNav.classList.remove("show"); dashboardWrap.classList.remove("open");
+        $("guestNav").style.display = "flex"; $("userNav").classList.remove("show"); $("dashboardWrap").classList.remove("open");
         return;
       }
       let data = {};
@@ -1092,25 +1357,28 @@
       const admin = isAdminEmail(user.email);
       if (admin && notifiedUid !== user.uid) { notifiedUid = user.uid; try { await notifyAdminLogin(user.email); } catch {} }
       activeUser = { uid: user.uid, email: user.email, username: data.username || user.email.split("@")[0], role: admin ? "admin" : "user" };
-      guestNav.style.display = "none"; userNav.classList.add("show");
-      headerUserLabel.textContent = `Hi, ${admin ? "Admin" : activeUser.username}`;
-      dashUsername.textContent = activeUser.username; dashboardWrap.classList.add("open");
+      blockedPeers = new Set((data.blockedUsers || []).map((x) => String(x).toLowerCase()));
+      $("guestNav").style.display = "none"; $("userNav").classList.add("show");
+      $("headerUserLabel").textContent = `Hi, ${admin ? "Admin" : activeUser.username}`;
+      $("dashUsername").textContent = activeUser.username;
+      $("dashboardWrap").classList.add("open");
       document.querySelectorAll(".member-nav").forEach((b) => (b.style.display = admin ? "none" : "block"));
       document.querySelectorAll(".admin-nav").forEach((b) => (b.style.display = admin ? "block" : "none"));
+      startConfessionsSub();
       if (admin) { openDashView("admin"); return; }
       openDashView("update");
-      profDisplayName.value = data.displayName || ""; profGender.value = data.gender || "unspecified";
+      $("profDisplayName").value = data.displayName || ""; $("profGender").value = data.gender || "unspecified";
       selectedIntents = Array.isArray(data.lookingFor) ? [...data.lookingFor] : ["love"];
       document.querySelectorAll("#intentChips .geden-chip").forEach((c) => c.classList.toggle("active", selectedIntents.includes(c.dataset.intent)));
       selectedAttrs = Array.isArray(data.attributes) ? [...data.attributes] : [];
       selectedAttrs.forEach((a) => { if (!allAttrs.includes(a)) allAttrs.push(a); });
       renderAttrs();
-      profLikes.value = data.likes || ""; profDislikes.value = data.dislikes || ""; profBio.value = data.bio || ""; profPhone.value = data.phone || "";
+      $("profLikes").value = data.likes || ""; $("profDislikes").value = data.dislikes || ""; $("profBio").value = data.bio || ""; $("profPhone").value = data.phone || "";
       userMedia = Array.isArray(data.media) ? [...data.media] : []; userFavorites = Array.isArray(data.favorites) ? [...data.favorites] : [];
       renderMedia(); renderFavorites();
       const p = data.privacy || {};
-      privShowProfile.checked = p.showProfile !== false; privShowAttrs.checked = p.showAttributes !== false; privShowBio.checked = p.showBio !== false; privShowMedia.checked = p.showMedia !== false; privShowPhone.checked = p.showPhone === true;
-      emailVerifyStatus.textContent = user.emailVerified ? "Verified" : "Not verified";
+      $("privShowProfile").checked = p.showProfile !== false; $("privShowAttrs").checked = p.showAttributes !== false; $("privShowBio").checked = p.showBio !== false; $("privShowMedia").checked = p.showMedia !== false; $("privShowPhone").checked = p.showPhone === true;
+      $("emailVerifyStatus").textContent = user.emailVerified ? "Verified" : "Not verified";
       try { calEvents = await fetchCalendarEvents(user.uid); } catch { calEvents = []; }
       renderCalendar(); runSearch(); loadRequests();
     });
